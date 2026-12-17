@@ -343,17 +343,27 @@
         return h('button', { type: 'button', class: 'seg-btn', 'aria-pressed': it.id === current ? 'true' : 'false', onclick: function () { onPick(it.id); } }, it.label);
       }));
   }
+  /* Skin and theme are rarely changed: on narrow screens they sit behind an "Appearance" disclosure (language stays in view); on wide screens they are open. */
+  function prefsOpen() {
+    if (S.prefsOpen != null) return S.prefsOpen;
+    try { return window.matchMedia ? window.matchMedia('(min-width: 640px)').matches : true; } catch (e) { return true; }
+  }
   function header() {
     var tabs = [{ id: 'home', label: t('nav.home') }, { id: 'karne', label: t('nav.karne') }];
     if (!STATIC) tabs.push({ id: 'team', label: t('nav.team') });
     if (S.isEditor) tabs.push({ id: 'editors', label: t('nav.editors') });
-    return h('header', { class: 'top' },
+    var tabbed = S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors';
+    var compact = !tabbed; /* round, results, hardest: no tagline, the question comes first */
+    return h('header', { class: 'top' + (compact ? ' compact' : '') },
       h('div', { class: 'brand' }, mark(), h('div', null, h('h1', { class: 'brand-name' }, t('app.title')), h('p', { class: 'brand-tag' }, t('app.tagline')))),
       h('div', { class: 'controls' },
         segment(t('lang.label'), I.LANGS.map(function (l) { return { id: l, label: l.toUpperCase() }; }), S.lang, setLang),
-        segment(t('skin.label'), SKINS.map(function (k) { return { id: k, label: t('skin.' + k) }; }), S.skin, setSkin),
-        segment(t('theme.label'), [{ id: 'auto', label: t('theme.auto') }, { id: 'light', label: t('theme.light') }, { id: 'dark', label: t('theme.dark') }], S.theme, setTheme)),
-      (S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors') ? h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tabs.map(function (tb) {
+        h('details', { class: 'prefs', open: prefsOpen() ? true : null, ontoggle: function (e) { S.prefsOpen = e.target.open; } },
+          h('summary', null, t('prefs.title')),
+          h('div', { class: 'prefs-body' },
+            segment(t('skin.label'), SKINS.map(function (k) { return { id: k, label: t('skin.' + k) }; }), S.skin, setSkin),
+            segment(t('theme.label'), [{ id: 'auto', label: t('theme.auto') }, { id: 'light', label: t('theme.light') }, { id: 'dark', label: t('theme.dark') }], S.theme, setTheme)))),
+      tabbed ? h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tabs.map(function (tb) {
         return h('button', { type: 'button', class: 'tab', 'aria-current': S.view === tb.id ? 'page' : null, onclick: function () { go(tb.id); } }, tb.label);
       })) : null);
   }
@@ -379,7 +389,7 @@
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
         h('p', { class: 'sub' }, t('home.mastered', { n: mastered }) + '  ·  ' + (ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
-        h('p', { class: 'note small' }, t('home.masteredHint'))),
+        seen > 0 ? h('p', { class: 'note small' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
         h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t(hadWrong ? 'home.weakCleared' : 'home.weakNone')))));
@@ -408,7 +418,7 @@
               var st = topicStats(tp);
               return h('button', { type: 'button', class: 'topic', 'aria-pressed': S.topic === tp ? 'true' : 'false', onclick: function () { S.topic = S.topic === tp ? null : tp; render(); } },
                 h('strong', null, topicName(tp)),
-                h('span', null, st.seen ? t('home.topicStat', { seen: st.seen, total: st.total, acc: st.acc }) : t('home.topicNew', { total: st.total })));
+                h('span', null, st.seen ? t('home.topicStat', { seen: st.seen, total: st.total, acc: st.acc }) : t(st.total === 1 ? 'home.topicNewOne' : 'home.topicNew', { total: st.total })));
             })))));
     }
 
@@ -516,6 +526,15 @@
     root.appendChild(h('h2', { id: 'q-stem', class: 'stem', tabindex: '-1' }, tx.t.stem));
     if (tx.fallback) root.appendChild(h('p', { class: 'note small' }, t('round.notTranslated')));
     else if (tx.t.machine) root.appendChild(h('p', { class: 'note small' }, t('round.machine')));
+    if (R.answered) { /* feedback first: on a phone the explanations below push anything after them off screen */
+      var last = R.results[R.results.length - 1].result;
+      root.appendChild(h('div', { class: 'verdict ' + (last === 'right' ? 'ok' : 'no'), role: 'status' },
+        h('strong', null, last === 'right' ? t('round.right') : (last === 'dk' ? t('round.dkFeedback') : t('round.wrong')))));
+      var mp = missPct(q.id);
+      if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
+      var cnt = S.stats && S.stats[q.id] && S.stats[q.id].answered;
+      if (mp == null && cnt >= 1) root.appendChild(h('p', { class: 'note small', id: 'count-line' }, t(cnt === 1 ? 'stats.countOne' : 'stats.count', { n: cnt })));
+    }
     var list = h('div', { class: 'opts', role: 'group', 'aria-label': t('round.progress', { i: R.i + 1, n: R.ids.length }) });
     order.forEach(function (orig, pos) {
       var isCorrect = orig === correctIdx, isPicked = R.answered && R.picked === pos;
@@ -525,7 +544,8 @@
         var tags = [];
         if (isCorrect) tags.push(t('round.correctTag'));
         if (isPicked) tags.push(t('round.yourPick'));
-        body.push(h('span', { class: 'opt-why' }, (tags.length ? tags.join(', ') + '. ' : '') + tx.t.why[orig]));
+        var tagText = tags.join(' \u00b7 ');
+        body.push(h('span', { class: 'opt-why' }, tags.length ? [h('strong', { class: 'opt-tag' }, tagText.charAt(0).toLocaleUpperCase(S.lang) + tagText.slice(1)), ' '] : null, tx.t.why[orig]));
       }
       list.appendChild(h('button', { type: 'button', class: cls, disabled: R.answered ? true : null, onclick: function () { answer(pos); } }, body));
     });
@@ -534,17 +554,12 @@
       root.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: function () { answer(3); } }, t('round.dk')));
       root.appendChild(h('p', { class: 'keys' }, t('round.keys')));
     } else {
-      var last = R.results[R.results.length - 1].result;
-      root.appendChild(h('div', { class: 'verdict ' + (last === 'right' ? 'ok' : 'no'), role: 'status' },
-        h('strong', null, last === 'right' ? t('round.right') : (last === 'dk' ? t('round.dkFeedback') : t('round.wrong')))));
-      var mp = missPct(q.id);
-      if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
-      var cnt = S.stats && S.stats[q.id] && S.stats[q.id].answered;
-      if (mp == null && cnt >= 1) root.appendChild(h('p', { class: 'note small', id: 'count-line' }, t(cnt === 1 ? 'stats.countOne' : 'stats.count', { n: cnt })));
       root.appendChild(checkBlock(q, tx));
       if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
-      var actions = h('div', { class: 'actions' },
-        h('button', { type: 'button', id: 'next-btn', class: 'btn primary', onclick: advance }, R.i + 1 >= R.ids.length ? t('round.finish') : t('round.next')));
+      /* The primary action stays reachable: a sticky bar, so it is on screen however long the explanations and the check card are. */
+      root.appendChild(h('div', { class: 'nextbar' },
+        h('button', { type: 'button', id: 'next-btn', class: 'btn primary', onclick: advance }, R.i + 1 >= R.ids.length ? t('round.finish') : t('round.next'))));
+      var actions = h('div', { class: 'actions' });
       if (STATIC) { /* in-app reports need the shared database */ } else if (R.reported[q.id]) actions.appendChild(h('span', { class: 'note small' }, t('round.reported')));
       else actions.appendChild(h('button', { type: 'button', class: 'link', onclick: function () { R.reporting = !R.reporting; render(); } }, t('round.report')));
       actions.appendChild(h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('round.reportIssue')));
@@ -592,8 +607,9 @@
       h('a', { class: 'link', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, t('hardest.ctaLink'))));
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
-      return h('li', null, h('strong', null, textOf(q).t.stem), ' ', h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
-        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer', title: t('hardest.improveTitle'), 'aria-label': t('hardest.improve') + '. ' + t('hardest.improveTitle') }, t('hardest.improve')));
+      return h('li', null, h('strong', null, textOf(q).t.stem),
+        h('div', { class: 'hq-meta' }, h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
+          h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer', title: t('hardest.improveTitle'), 'aria-label': t('hardest.improve') + '. ' + t('hardest.improveTitle') }, t('hardest.improve'))));
     })) : S.stats ? h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')) : h('p', { class: 'note', id: 'hardest-pending' }, t('stats.pending')));  /* never claim 'not enough answers' before stats loaded */
     root.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: function () { go('home'); } }, t('common.back'))));
     return root;
@@ -609,7 +625,7 @@
       return h('div', { class: 'teamrow ' + (c.weak ? 'low' : 'high') },
         h('strong', null, conceptTitle(c.concept)),
         h('span', { class: 'bandtag' }, c.weak ? t('karne.weak') : t('karne.recovered')),
-        h('span', { class: 'sub' }, t('level.' + c.level) + ' · ' + topicName(c.topic) + ' · ' + t('karne.wrong', { n: c.wrong }) + ' · ' + t('karne.variants', { n: c.variants })),
+        h('span', { class: 'sub' }, t('level.' + c.level) + ' · ' + topicName(c.topic) + ' · ' + t('karne.wrong', { n: c.wrong }) + ' · ' + t(c.variants === 1 ? 'karne.variantsOne' : 'karne.variants', { n: c.variants })),
         h('div', { class: 'actions', style: 'grid-column:1/-1' },
           h('button', { type: 'button', class: 'btn small', disabled: c.variants > 1 ? null : true, onclick: function () { startRound('alt', { concept: c.concept }); } }, t('karne.practise'))));
     })));
@@ -708,6 +724,15 @@
     if (focusId && focusId !== 'q-stem') { var f = document.getElementById(focusId); if (f && f.focus) f.focus({ preventScroll: true }); }
   }
 
+  /* Rotating or widening to >= 640 px hides the Appearance summary (CSS), so open the disclosure or skin and theme would be unreachable. */
+  try {
+    var wideMq = window.matchMedia && window.matchMedia('(min-width: 640px)');
+    if (wideMq && wideMq.addEventListener) wideMq.addEventListener('change', function (e) {
+      if (!e.matches) return;
+      S.prefsOpen = null;
+      var p = document.querySelector('details.prefs'); if (p) p.open = true;
+    });
+  } catch (e) { /* matchMedia is a convenience only */ }
   document.addEventListener('keydown', function (e) {
     if (S.view !== 'round' || !S.round || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key.toLowerCase();

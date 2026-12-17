@@ -157,7 +157,7 @@ async function answerFirst(v, which) {
   // after answering: count-only below MIN_SAMPLE, percent at/above
   v = await visit({ url: '/claude-practice/api', rows: all(7, 3) }); await answerFirst(v, 'wrong');
   check(!v.d.getElementById('miss-line') && /Answered 7 times so far/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'below MIN_SAMPLE: count-only line, got ' + (v.d.getElementById('count-line') || {}).textContent);
-  check(v.d.getElementById('count-line') && v.d.getElementById('count-line').nextElementSibling === v.d.getElementById('check-card'), 'count line sits right above the check card');
+  check(v.d.getElementById('count-line') && v.d.getElementById('count-line').previousElementSibling === v.d.querySelector('.verdict') && v.d.getElementById('count-line').nextElementSibling === v.d.querySelector('.opts'), 'count line sits right under the verdict (feedback block above the options, moved 2026-12-17 UX pass)');
   v = await visit({ url: '/claude-practice/api', rows: all(1, 0) }); await answerFirst(v, 'wrong');
   check(/Answered once so far/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'singular count line');
   v = await visit({ url: '/claude-practice/api', rows: all(0, 0) }); await answerFirst(v, 'wrong');

@@ -4,7 +4,7 @@
   "description": "A free practice quiz on Claude and Claude Code best practices. Static site, progress stays in the browser.",
   "private": true,
   "scripts": {
-    "test": "node test_engine.js && node test_static.js && node test_app.js && node test_stats.js && node test_theme.js && node test_check.js && node scripts/validate.js",
+    "test": "node test_engine.js && node test_static.js && node test_app.js && node test_stats.js && node test_theme.js && node test_check.js && node test_ux.js && node scripts/validate.js",
     "validate": "node scripts/validate.js",
     "serve": "python3 -m http.server 8080",
     "check-links": "node scripts/check-links.js"
