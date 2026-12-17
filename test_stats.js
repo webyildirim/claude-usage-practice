@@ -145,6 +145,14 @@ async function answerFirst(v, which) {
 
   // footer: English fallback in the static html, translated at runtime
   check(/Unofficial community project/.test(html) && /Source and contributions/.test(html), 'footer: english fallback missing from index.html');
+  // A browser runs app.js when the parser reaches it, so every [data-i18n] element must come before it in the
+  // source, or it stays untranslated (live bug 2026-12-17: the footer sat after app.js). jsdom loads the whole page
+  // before the tests eval the scripts, so only this source-order check catches it.
+  const raw = fs.readFileSync(DIR + 'index.html', 'utf8');
+  const appAt = raw.indexOf('<script src="app.js"');
+  let m, re = /data-i18n="/g, late = 0;
+  while ((m = re.exec(raw))) if (m.index > appAt) late++;
+  check(appAt > 0 && late === 0, 'i18n: ' + late + ' [data-i18n] element(s) come after app.js and are never translated in a browser');
   for (const lang of ['en', 'tr', 'nl']) {
     v = await visit({ lang });
     const T = require('./i18n.js').make(lang);
