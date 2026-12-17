@@ -3522,7 +3522,7 @@
  },
  {
   "id": "se-10",
-  "rev": 1,
+  "rev": 2,
   "level": "driver",
   "topic": "sessions",
   "concept": "sessions.isolation",
@@ -3532,7 +3532,7 @@
    "en": {
     "stem": "A task touches several modules and nobody knows the root cause yet. What does Claude Code guidance suggest first?",
     "options": [
-     "Start in plan mode, so Claude explores read-only and proposes an approach before editing",
+     "Start in plan mode, so Claude researches and proposes an approach before editing",
      "Skip planning and describe the whole change in one sentence, then let Claude start editing at once",
      "Switch to acceptEdits so it can try fixes quickly"
     ],
@@ -3541,13 +3541,13 @@
      "One-sentence diffs are the case for skipping the plan. This is the opposite case.",
      "That mode lets edits through without a plan. It does not help find a root cause."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
     "stem": "Bir görev birkaç modüle dokunuyor ve kimse henüz kök nedeni bilmiyor. Claude Code rehberi önce ne öneriyor?",
     "options": [
-     "plan mode'da başla, böylece Claude yalnızca okuyarak keşfeder ve düzenlemeden önce bir yaklaşım önerir",
+     "plan mode'da başla, böylece Claude önce araştırır ve düzenlemeden önce bir yaklaşım önerir",
      "Planlamayı atla, tüm değişikliği tek cümleyle anlat ve Claude'un hemen düzenlemeye başlamasına izin ver",
      "Hızlıca düzeltme denemesi yapabilsin diye acceptEdits'e geç"
     ],
@@ -3556,14 +3556,14 @@
      "Tek cümlelik diff'ler planı atlamanın uygun olduğu durumdur. Bu tam tersi bir durumdur.",
      "Bu mod düzenlemelerin plansız geçmesine izin verir. Kök neden bulmaya yardım etmez."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true
    },
    "nl": {
     "stem": "Een taak raakt meerdere modules en niemand kent de oorzaak nog. Wat adviseert de Claude Code-richtlijn als eerste?",
     "options": [
-     "Begin in plan mode, zodat Claude alleen-lezen verkent en een aanpak voorstelt voordat er wordt bewerkt",
+     "Begin in plan mode, zodat Claude eerst onderzoekt en een aanpak voorstelt voordat er wordt bewerkt",
      "Sla plannen over en beschrijf de hele wijziging in één zin, en laat Claude meteen beginnen met bewerken",
      "Schakel over naar acceptEdits zodat het snel fixes kan proberen"
     ],
@@ -3572,7 +3572,7 @@
      "Diffs van één zin zijn het geval om de plan over te slaan. Dit is het tegenovergestelde geval.",
      "Die modus laat bewerkingen door zonder plan. Het helpt niet bij het vinden van een oorzaak."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true
    }
@@ -3783,7 +3783,7 @@
  },
  {
   "id": "nb-04",
-  "rev": 1,
+  "rev": 2,
   "level": "newbie",
   "topic": "basics",
   "concept": "basics.models",
@@ -3792,50 +3792,50 @@
   "status": "reviewed",
   "text": {
    "en": {
-    "stem": "You open a brand new Claude Code session and have not changed any model setting. Which model are you on?",
+    "stem": "You open a brand new Claude Code session on a Pro, Max, Team or Enterprise plan. You have not changed any model setting and your organization has set no default model. Which model are you on?",
     "options": [
      "Opus 5.5",
      "Haiku 5.5, because it is the cheapest tier",
      "Fable 5.2, because it is the most capable"
     ],
     "why": [
-     "Claude Code guidance says Claude Code starts on Opus 5.5.",
-     "Haiku is a tier you can move down to for speed, but it is not the start.",
-     "Fable is for long unattended runs and you move up to it, you do not start on it."
+     "The model config page says the default model on these account types is Opus 5.5.",
+     "Haiku is an alias you can pick explicitly, but it is not the default on these accounts.",
+     "Fable is an alias you can pick explicitly, but it is not the default on these accounts."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
-    "stem": "Yepyeni bir Claude Code session'ı açtın ve hiçbir model ayarını değiştirmedin. Hangi modeldesin?",
+    "stem": "Pro, Max, Team veya Enterprise planında yepyeni bir Claude Code session'ı açtın. Hiçbir model ayarını değiştirmedin ve kuruluşun varsayılan bir model belirlememiş. Hangi modeldesin?",
     "options": [
      "Opus 5.5",
      "Haiku 5.5, çünkü en ucuz kademedir",
      "Fable 5.2, çünkü en yetenekli olandır"
     ],
     "why": [
-     "Claude Code rehberi, Claude Code'un Opus 5.5 ile başladığını söyler.",
-     "Haiku, hız için inebileceğin bir kademedir ama başlangıç değildir.",
-     "Fable uzun gözetimsiz çalıştırmalar içindir, ona çıkarsın, onunla başlamazsın."
+     "Model yapılandırma sayfası, bu hesap türlerinde varsayılan modelin Opus 5.5 olduğunu söyler.",
+     "Haiku açıkça seçebileceğin bir alias'tır ama bu hesaplarda varsayılan değildir.",
+     "Fable açıkça seçebileceğin bir alias'tır ama bu hesaplarda varsayılan değildir."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Modeller ve maliyet"
    },
    "nl": {
-    "stem": "Je opent een gloednieuwe Claude Code-session en hebt geen modelinstelling gewijzigd. Op welk model zit je?",
+    "stem": "Je opent een gloednieuwe Claude Code-session op een Pro-, Max-, Team- of Enterprise-abonnement. Je hebt geen modelinstelling gewijzigd en je organisatie heeft geen standaardmodel ingesteld. Op welk model zit je?",
     "options": [
      "Opus 5.5",
      "Haiku 5.5, omdat het de goedkoopste laag is",
      "Fable 5.2, omdat het het meest capabel is"
     ],
     "why": [
-     "De Claude Code-richtlijn zegt dat Claude Code op Opus 5.5 start.",
-     "Haiku is een laag waar je voor snelheid naartoe kunt zakken, maar het is niet het begin.",
-     "Fable is voor lange runs zonder toezicht en daar ga je naartoe, je begint er niet mee."
+     "De modelconfiguratiepagina zegt dat het standaardmodel op deze accounttypen Opus 5.5 is.",
+     "Haiku is een alias die je expliciet kunt kiezen, maar het is niet de standaard op deze accounts.",
+     "Fable is een alias die je expliciet kunt kiezen, maar het is niet de standaard op deze accounts."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Modellen en kosten"
@@ -4906,7 +4906,7 @@
   "concept": "agents.orchestration-patterns",
   "conceptTitle": "Choosing an orchestration pattern",
   "correct": "a",
-  "status": "reviewed",
+  "status": "retired",
   "text": {
    "en": {
     "stem": "Your team must decide whether to approve a risky database migration proposal. You want a data architect, an SRE and a security reviewer each to evaluate the same proposal on their own, and one parent agent to weigh the opinions into GO, NO-GO or GO WITH CONDITIONS. Which orchestration pattern fits?",
@@ -5094,7 +5094,7 @@
  },
  {
   "id": "ms-04",
-  "rev": 1,
+  "rev": 2,
   "level": "master",
   "topic": "agents",
   "concept": "agents.hook-gates",
@@ -5110,11 +5110,11 @@
      "Move the check into a PostToolUse hook, because only post-call hooks may cancel a command that is already queued."
     ],
     "why": [
-     "In the SDK a refusal goes through hookSpecificOutput.permissionDecision; there is no block flag.",
-     "An empty object lets the call proceed, so this would allow rm -rf instead of blocking it.",
-     "PostToolUse runs after the tool has run, so it can audit but not prevent the command; PreToolUse is the event that can deny."
+     "permissionDecision: 'deny' inside hookSpecificOutput stops the tool call, and permissionDecisionReason tells the model why. { block: true } is not part of the documented output format.",
+     "An empty object means no decision, so the normal permission flow applies. It does not deny the call.",
+     "PostToolUse runs after the tool has returned a result, so it can audit but not prevent the command. PreToolUse is the event that can deny."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
@@ -5125,11 +5125,11 @@
      "Kontrolü bir PostToolUse hook'una taşı, çünkü kuyruğa alınmış bir komutu yalnızca çağrı sonrası hook'lar iptal edebilir."
     ],
     "why": [
-     "SDK'da reddetme hookSpecificOutput.permissionDecision üzerinden yapılır, block diye bir bayrak yoktur.",
-     "Boş bir nesne çağrının devam etmesine izin verir, yani bu rm -rf'yi engellemek yerine izin vermiş olur.",
-     "PostToolUse tool çalıştıktan sonra çalışır, bu yüzden denetleyebilir ama komutu önleyemez. Reddedebilen olay PreToolUse'tur."
+     "hookSpecificOutput içindeki permissionDecision: 'deny' tool çağrısını durdurur ve permissionDecisionReason modele nedenini söyler. { block: true } belgelenmiş çıktı biçiminin parçası değildir.",
+     "Boş bir nesne karar vermemek demektir, yani normal izin akışı uygulanır. Çağrıyı reddetmez.",
+     "PostToolUse, tool sonuç döndürdükten sonra çalışır, bu yüzden denetleyebilir ama komutu önleyemez. Reddedebilen olay PreToolUse'tur."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Hook'larla tool çağrılarını engellemek"
@@ -5142,11 +5142,11 @@
      "Verplaats de check naar een PostToolUse hook, omdat alleen hooks na de aanroep een al ingepland commando mogen annuleren."
     ],
     "why": [
-     "In de SDK loopt een weigering via hookSpecificOutput.permissionDecision, er bestaat geen block-vlag.",
-     "Een leeg object laat de aanroep doorgaan, dus dit zou rm -rf toestaan in plaats van blokkeren.",
-     "PostToolUse draait nadat de tool is uitgevoerd, dus het kan controleren maar het commando niet voorkomen. PreToolUse is de event die kan weigeren."
+     "permissionDecision: 'deny' binnen hookSpecificOutput stopt de tool-aanroep en permissionDecisionReason vertelt het model waarom. { block: true } maakt geen deel uit van het gedocumenteerde uitvoerformaat.",
+     "Een leeg object betekent geen beslissing, dus de normale permissieflow geldt. Het weigert de aanroep niet.",
+     "PostToolUse draait nadat de tool een resultaat heeft teruggegeven, dus het kan controleren maar het commando niet voorkomen. PreToolUse is de event die kan weigeren."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Tool-aanroepen blokkeren met hooks"
@@ -5160,7 +5160,7 @@
  },
  {
   "id": "ms-05",
-  "rev": 1,
+  "rev": 2,
   "level": "master",
   "topic": "tokens",
   "concept": "tokens.tool-schema-overhead",
@@ -5176,11 +5176,11 @@
      "Keep eager loading but add the advanced-tool-use beta header, which compresses every schema automatically."
     ],
     "why": [
-     "Deferred loading keeps schemas out of context until requested; Claude Code guidance reports close to a 90% schema cut on large workspaces.",
-     "Schemas are loaded into context every turn whether or not a tool is called, so a prompt instruction does not remove their cost.",
-     "Tool search is GA and the old beta header is accepted but changes nothing, so it does not compress anything."
+     "Deferred loading keeps schemas out of context until Claude searches for them. The tool search page says it typically cuts this overhead by over 85 percent.",
+     "Tools without defer_loading load into context up front, so a prompt instruction does not remove their cost.",
+     "The saving comes from deferring schemas with defer_loading plus a tool search tool. No header compresses schemas."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
@@ -5191,11 +5191,11 @@
      "Eager loading'i koru ama advanced-tool-use beta header'ını ekle, bu da her şemayı otomatik olarak sıkıştırır."
     ],
     "why": [
-     "Ertelenmiş yükleme, istenene kadar şemaları context'in dışında tutar. Claude Code yönergeleri büyük workspace'lerde şemada yaklaşık %90 azalma bildirir.",
-     "Şemalar bir tool çağrılsın ya da çağrılmasın her turda context'e yüklenir, bu yüzden bir prompt talimatı maliyetlerini ortadan kaldırmaz.",
-     "Tool search GA oldu ve eski beta header kabul edilir ama hiçbir şeyi değiştirmez, yani hiçbir şeyi sıkıştırmaz."
+     "Ertelenmiş yükleme, Claude onları arayana kadar şemaları context'in dışında tutar. Tool search sayfası bu yükü tipik olarak %85'ten fazla azalttığını söyler.",
+     "defer_loading olmayan tool'lar baştan context'e yüklenir, bu yüzden bir prompt talimatı maliyetlerini ortadan kaldırmaz.",
+     "Kazanç, şemaları defer_loading ve bir tool search tool ile ertelemekten gelir. Şemaları sıkıştıran bir header yoktur."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "MCP şema yükünü azaltmak"
@@ -5208,11 +5208,11 @@
      "Houd eager loading aan maar voeg de advanced-tool-use beta header toe, die elk schema automatisch comprimeert."
     ],
     "why": [
-     "Uitgesteld laden houdt schema's buiten de context tot ze worden opgevraagd. De Claude Code-richtlijnen melden een schemareductie van bijna 90% bij grote workspaces.",
-     "Schema's worden elke beurt in de context geladen, of een tool nu wordt aangeroepen of niet, dus een promptinstructie haalt de kosten niet weg.",
-     "Tool search is GA en de oude beta header wordt geaccepteerd maar verandert niets, dus er wordt niets gecomprimeerd."
+     "Uitgesteld laden houdt schema's buiten de context tot Claude ernaar zoekt. De tool search-pagina zegt dat dit de overhead doorgaans met meer dan 85 procent verlaagt.",
+     "Tools zonder defer_loading worden vooraf in de context geladen, dus een promptinstructie haalt hun kosten niet weg.",
+     "De besparing komt van het uitstellen van schema's met defer_loading plus een tool search tool. Geen enkele header comprimeert schema's."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "MCP-schema-overhead terugbrengen"
@@ -5754,7 +5754,7 @@
  },
  {
   "id": "ms-14",
-  "rev": 1,
+  "rev": 2,
   "level": "master",
   "topic": "security",
   "concept": "security.injection-defense-layers",
@@ -5763,50 +5763,50 @@
   "status": "reviewed",
   "text": {
    "en": {
-    "stem": "A security lead worries that an injected README could talk Claude into a bad action and that Claude's own persuasive reasoning might then convince the auto mode classifier to allow it. What does Claude Code guidance say about the classifier's input?",
+    "stem": "A security lead worries that an injected README could talk Claude into a bad action and that Claude's own persuasive reasoning might then convince the auto mode classifier to allow it. What does Anthropic's auto mode article say about the classifier's input?",
     "options": [
-     "It sees only user messages, non-read-only tool calls and CLAUDE.md, with Claude's reasoning stripped.",
+     "It sees only the user messages and the agent's tool calls, with Claude's own messages and the tool outputs stripped.",
      "It sees the full transcript including Claude's own reasoning, so it can judge the intent behind each action before it runs.",
      "It sees every tool output as well, so it can spot injected text directly before any action runs."
     ],
     "why": [
-     "Stripping the reasoning keeps the classifier from being influenced by the agent's own argument.",
-     "Reasoning is deliberately removed to prevent self-influence.",
-     "Screening tool outputs is the job of the separate input probe, while the classifier works on actions."
+     "Stripping Claude's own messages and the tool outputs makes the classifier reasoning-blind, so the agent's own argument cannot sway it.",
+     "Claude's own messages and reasoning are deliberately removed to prevent self-influence.",
+     "Screening tool outputs is the job of a separate prompt-injection probe that only warns the agent, while the classifier works on user messages and tool calls."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
-    "stem": "Bir güvenlik lideri, enjekte edilmiş bir README'nin Claude'u kötü bir eyleme yöneltebileceğinden, Claude'un kendi ikna edici muhakemesinin de auto mode classifier'ını bu eyleme izin vermeye ikna edebileceğinden endişeleniyor. Claude Code yönergeleri classifier'ın girdisi hakkında ne diyor?",
+    "stem": "Bir güvenlik lideri, enjekte edilmiş bir README'nin Claude'u kötü bir eyleme yöneltebileceğinden, Claude'un kendi ikna edici muhakemesinin de auto mode classifier'ını bu eyleme izin vermeye ikna edebileceğinden endişeleniyor. Anthropic'in auto mode makalesi classifier'ın girdisi hakkında ne diyor?",
     "options": [
-     "Yalnızca kullanıcı mesajlarını, salt okunur olmayan tool çağrılarını ve CLAUDE.md'yi görür, Claude'un muhakemesi çıkarılmıştır.",
+     "Yalnızca kullanıcı mesajlarını ve agent'ın tool çağrılarını görür, Claude'un kendi mesajları ve tool çıktıları çıkarılmıştır.",
      "Claude'un kendi muhakemesi dahil tüm transcript'i görür, böylece her eylemin ardındaki niyeti çalışmadan önce değerlendirebilir.",
      "Tüm tool çıktılarını da görür, böylece herhangi bir eylem çalışmadan önce enjekte edilmiş metni doğrudan fark edebilir."
     ],
     "why": [
-     "Muhakemeyi çıkarmak, classifier'ın agent'ın kendi argümanından etkilenmesini önler.",
-     "Muhakeme, kendi kendini etkilemeyi önlemek için bilinçli olarak çıkarılır.",
-     "Tool çıktılarını taramak ayrı input probe'unun işidir, classifier ise eylemler üzerinde çalışır."
+     "Claude'un kendi mesajlarını ve tool çıktılarını çıkarmak classifier'ı muhakemeye kördür hale getirir, böylece agent'ın kendi argümanı onu etkileyemez.",
+     "Claude'un kendi mesajları ve muhakemesi, kendi kendini etkilemeyi önlemek için bilinçli olarak çıkarılır.",
+     "Tool çıktılarını taramak, agent'ı yalnızca uyaran ayrı bir prompt-injection probe'unun işidir. Classifier ise kullanıcı mesajları ve tool çağrıları üzerinde çalışır."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Her enjeksiyon savunmasının gerçekte ne gördüğü"
    },
    "nl": {
-    "stem": "Een security lead is bang dat een geïnjecteerde README Claude kan overhalen tot een slechte actie en dat Claudes eigen overtuigende redenering de auto mode classifier daarna kan overtuigen die toe te staan. Wat zeggen de Claude Code-richtlijnen over de input van de classifier?",
+    "stem": "Een security lead is bang dat een geïnjecteerde README Claude kan overhalen tot een slechte actie en dat Claudes eigen overtuigende redenering de auto mode classifier daarna kan overtuigen die toe te staan. Wat zegt het auto mode-artikel van Anthropic over de input van de classifier?",
     "options": [
-     "Hij ziet alleen gebruikersberichten, tool-aanroepen die niet alleen-lezen zijn en CLAUDE.md, met Claudes redenering eruit gehaald.",
+     "Hij ziet alleen de gebruikersberichten en de tool-aanroepen van de agent, met Claudes eigen berichten en de tool-outputs eruit gehaald.",
      "Hij ziet het volledige transcript inclusief Claudes eigen redenering, zodat hij de intentie achter elke actie kan beoordelen voordat die wordt uitgevoerd.",
      "Hij ziet ook elke tool-output, zodat hij geïnjecteerde tekst direct kan herkennen voordat een actie wordt uitgevoerd."
     ],
     "why": [
-     "Het weghalen van de redenering voorkomt dat de classifier wordt beïnvloed door het eigen betoog van de agent.",
-     "De redenering wordt bewust verwijderd om beïnvloeding door zichzelf te voorkomen.",
-     "Het screenen van tool-outputs is de taak van de aparte input probe, terwijl de classifier op acties werkt."
+     "Doordat Claudes eigen berichten en de tool-outputs worden weggehaald, is de classifier blind voor redeneringen, zodat het eigen betoog van de agent hem niet kan beïnvloeden.",
+     "Claudes eigen berichten en redenering worden bewust verwijderd om beïnvloeding door zichzelf te voorkomen.",
+     "Het screenen van tool-outputs is de taak van een aparte prompt-injection-probe die de agent alleen waarschuwt, terwijl de classifier werkt op gebruikersberichten en tool-aanroepen."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Wat elke injectieverdediging echt ziet"
@@ -6140,7 +6140,7 @@
  },
  {
   "id": "ms-20",
-  "rev": 1,
+  "rev": 2,
   "level": "master",
   "topic": "evals",
   "concept": "evals.judge-reliability",
@@ -6149,50 +6149,50 @@
   "status": "reviewed",
   "text": {
    "en": {
-    "stem": "On a golden set of 50 human-labeled examples, your LLM judge reaches a Spearman correlation of 0.62 with the human scores, below the 0.8 target. What should you do?",
+    "stem": "Your LLM judge's scores often disagree with the scores that human experts gave the same outputs. What should you do?",
     "options": [
-     "Refine the judge rubric and re-measure agreement before trusting the judge at scale.",
+     "Refine the judge rubric and re-measure agreement with the human graders before trusting the judge at scale.",
      "Change the agent's prompt until its outputs score higher with the judge.",
      "Switch to a cheaper judge model, since lower agreement shows the current judge is overqualified."
     ],
     "why": [
-     "A disagreement means fixing the rubric, not the agent, and a recalibration after any rubric or judge change.",
+     "Vague rubrics produce inconsistent judgments, and rubric-based judges should be calibrated against expert human judgment.",
      "Tuning the agent to the judge would optimize for a judge that humans do not agree with.",
-     "Claude Code guidance says not to grade with a weaker model than the agent, and a model change would itself need re-calibration."
+     "Disagreement with humans is a calibration problem. Swapping in another model does not fix it, and the new judge would itself need calibrating against human judgment."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live"
    },
    "tr": {
-    "stem": "İnsan etiketli 50 örnekten oluşan bir golden set üzerinde LLM judge'ın insan puanlarıyla Spearman korelasyonu 0,62, yani 0,8 hedefinin altında. Ne yapmalısın?",
+    "stem": "LLM judge'ının puanları, insan uzmanların aynı çıktılara verdiği puanlarla sık sık çelişiyor. Ne yapmalısın?",
     "options": [
-     "Judge rubriğini iyileştir ve judge'a ölçekte güvenmeden önce uyumu yeniden ölç.",
+     "Judge rubriğini iyileştir ve judge'a ölçekte güvenmeden önce insan değerlendiricilerle uyumu yeniden ölç.",
      "Agent'ın prompt'unu, çıktıları judge'dan daha yüksek puan alana kadar değiştir.",
      "Daha ucuz bir judge modeline geç, çünkü düşük uyum mevcut judge'ın gereğinden fazla nitelikli olduğunu gösterir."
     ],
     "why": [
-     "Bir uyumsuzluk, agent'ı değil rubriği düzeltmek anlamına gelir ve herhangi bir rubrik veya judge değişikliğinden sonra yeniden kalibrasyon gerekir.",
+     "Belirsiz rubrikler tutarsız yargılar üretir ve rubrik tabanlı judge'lar insan uzman yargısına karşı kalibre edilmelidir.",
      "Agent'ı judge'a göre ayarlamak, insanların katılmadığı bir judge için optimize etmek olurdu.",
-     "Claude Code yönergeleri agent'tan daha zayıf bir modelle not vermemeyi söyler ve bir model değişikliği kendi başına yeniden kalibrasyon gerektirir."
+     "İnsanlarla uyumsuzluk bir kalibrasyon sorunudur. Başka bir modele geçmek bunu çözmez ve yeni judge'ın kendisi de insan yargısına karşı kalibre edilmelidir."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Bir LLM judge'ı dürüst tutmak"
    },
    "nl": {
-    "stem": "Op een golden set van 50 door mensen gelabelde voorbeelden haalt je LLM judge een Spearman-correlatie van 0,62 met de menselijke scores, onder de doelwaarde van 0,8. Wat moet je doen?",
+    "stem": "De scores van je LLM judge wijken vaak af van de scores die menselijke experts aan dezelfde outputs gaven. Wat moet je doen?",
     "options": [
-     "Verfijn de judge-rubric en meet de overeenstemming opnieuw voordat je de judge op schaal vertrouwt.",
+     "Verfijn de judge-rubric en meet de overeenstemming met de menselijke beoordelaars opnieuw voordat je de judge op schaal vertrouwt.",
      "Pas de prompt van de agent aan tot de outputs hoger scoren bij de judge.",
      "Stap over op een goedkoper judge-model, omdat lagere overeenstemming laat zien dat de huidige judge overgekwalificeerd is."
     ],
     "why": [
-     "Een afwijking betekent de rubric repareren, niet de agent, en opnieuw kalibreren na elke wijziging van rubric of judge.",
+     "Vage rubrics geven inconsistente oordelen, en op rubrics gebaseerde judges moeten worden gekalibreerd tegen het oordeel van menselijke experts.",
      "De agent afstemmen op de judge zou optimaliseren voor een judge waarmee mensen het niet eens zijn.",
-     "De Claude Code-richtlijnen zeggen niet te beoordelen met een zwakker model dan de agent, en een modelwissel zou zelf opnieuw kalibratie nodig hebben."
+     "Afwijking van mensen is een kalibratieprobleem. Een ander model inzetten lost het niet op, en de nieuwe judge zou zelf ook tegen menselijk oordeel gekalibreerd moeten worden."
     ],
-    "basedOnRev": 1,
+    "basedOnRev": 2,
     "status": "live",
     "machine": true,
     "conceptTitle": "Een LLM-judge eerlijk houden"
