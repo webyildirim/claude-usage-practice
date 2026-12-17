@@ -109,6 +109,65 @@ async function answerFirst(v, which) {
   v.d.getElementById('hardest-btn').click();
   check(!!v.d.getElementById('hardest-empty'), 'hardest: empty state missing');
 
+  // community card (Mustafa 2026-12-17): attention, not just a sentence
+  const served = bank.filter((q) => q.status === 'live' || q.status === 'reviewed').map((q) => q.id);
+  const stem = (id) => bank.find((q) => q.id === id).text.en.stem;
+  assert.deepStrictEqual(E.communityTotals({ questions: [{ id: served[0], answered: 7, wrong: 1 }, { id: served[1], answered: 0, wrong: 0 }, { id: served[2], answered: 5, wrong: 5 }, { id: 'unserved-x', answered: 99, wrong: 0 }] }, served), { answers: 12, questions: 2 }, 'totals: sum of answers, questions with >=1 answer, served only');
+  v = await visit({});
+  check(!v.d.getElementById('community-card'), 'no STATS_URL: community card must not exist');
+  check(!!v.d.querySelector('.privacy p'), 'no STATS_URL: home privacy paragraph must stay');
+  const crows = [{ id: served[0], answered: 100, wrong: 90 }, { id: served[1], answered: 20, wrong: 18 }, { id: served[2], answered: 30, wrong: 20 }, { id: served[3], answered: 40, wrong: 10 }, { id: served[4], answered: 5, wrong: 5 }];
+  v = await visit({ url: '/claude-practice/api', rows: crows });
+  const card = v.d.getElementById('community-card');
+  check(card && card.classList.contains('tool'), 'community card missing or not class tool');
+  if (card) {
+    check(/195/.test(card.querySelector('#community-totals').textContent) && /5/.test(card.querySelector('#community-totals').textContent), 'totals line: ' + card.querySelector('#community-totals').textContent);
+    const top = [...card.querySelectorAll('#community-top li')];
+    check(top.length === 3, 'top 3 expected, got ' + top.length);
+    check(top[0] && /90%/.test(top[0].textContent) && top[0].textContent.includes(stem(served[0]).slice(0, 40)), 'top row 1');
+    check(top[1] && /90%/.test(top[1].textContent) && top[1].textContent.includes(stem(served[1]).slice(0, 40)), 'top row 2 (tie: 20 answers at 90%)');
+    check(top[2] && /67%/.test(top[2].textContent), 'top row 3');
+    check(!top.some((li) => li.textContent.includes(stem(served[4]).slice(0, 40)) && stem(served[4]) !== stem(served[0])), 'under-MIN_SAMPLE question must not rank');
+    check(top.every((li) => li.querySelector('strong').textContent.length <= 90), 'stems truncated to 90');
+    check(!card.querySelector('#community-empty'), 'no empty state when there are rows');
+    const help = card.querySelector('#community-help');
+    check(help && help.href === 'https://github.com/webyildirim/claude-usage-practice/blob/main/CONTRIBUTING.md' && help.target === '_blank' && /noopener/.test(help.rel) && /noreferrer/.test(help.rel), 'help link');
+    check(card.querySelector('#community-privacy').textContent === require('./i18n.js').make('en')('stats.privacy'), 'privacy footnote inside card');
+  }
+  check(v.d.querySelectorAll('#hardest-btn').length === 1, 'exactly one hardest button');
+  check(v.d.querySelectorAll('.privacy p').length === 0 && !/anonymous per-question tally/.test([...v.d.querySelectorAll('main > *:not(#community-card)')].map((e) => e.textContent).join(' ')), 'old bottom privacy paragraph must not duplicate the card footnote');
+  check(!!v.d.getElementById('community-card') && v.d.getElementById('community-card').compareDocumentPosition(v.d.querySelector('.topics')) & 4, 'card sits before the topic grid');
+  // empty / low data: invite, totals still shown
+  for (const lang of ['en', 'tr', 'nl']) {
+    v = await visit({ url: '/claude-practice/api', rows: [{ id: served[0], answered: 3, wrong: 1 }, { id: served[1], answered: 2, wrong: 2 }], lang });
+    const c = v.d.getElementById('community-card'); const T = require('./i18n.js').make(lang);
+    check(c && c.querySelector('#community-empty') && c.querySelector('#community-empty').textContent === T('community.empty', { min: E.MIN_SAMPLE }), lang + ': invite text');
+    check(c && c.querySelector('#community-totals').textContent === T('community.totals', { answers: 5, questions: 2 }), lang + ': totals shown in low-data state');
+    check(c && !c.querySelector('#community-top') && c.querySelector('#community-title').textContent === T('community.title'), lang + ': title / no list');
+  }
+  check(/İlk cevaplar toplanıyor/.test(require('./i18n.js').make('tr')('community.empty', { min: 20 })), 'tr invite wording');
+  // after answering: count-only below MIN_SAMPLE, percent at/above
+  v = await visit({ url: '/claude-practice/api', rows: all(7, 3) }); await answerFirst(v, 'wrong');
+  check(!v.d.getElementById('miss-line') && /7 people/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'below MIN_SAMPLE: count-only line, got ' + (v.d.getElementById('count-line') || {}).textContent);
+  check(v.d.getElementById('count-line') && v.d.getElementById('count-line').nextElementSibling === v.d.getElementById('check-card'), 'count line sits right above the check card');
+  v = await visit({ url: '/claude-practice/api', rows: all(1, 0) }); await answerFirst(v, 'wrong');
+  check(/1 person answered/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'singular count line');
+  v = await visit({ url: '/claude-practice/api', rows: all(0, 0) }); await answerFirst(v, 'wrong');
+  check(!v.d.getElementById('count-line') && !v.d.getElementById('miss-line'), 'zero answers: nothing shown');
+  v = await visit({ url: '/claude-practice/api', rows: all(20, 15) }); await answerFirst(v, 'wrong');
+  check(!v.d.getElementById('count-line') && !!v.d.getElementById('miss-line'), 'at MIN_SAMPLE: percent line, no count line');
+  v = await visit({}); await answerFirst(v, 'wrong');
+  check(!v.d.getElementById('count-line'), 'no STATS_URL: no count line');
+  // hardest view: issue link per row from Engine.issueUrl, CTA on top
+  v = await visit({ url: '/claude-practice/api', rows: crows });
+  v.d.getElementById('hardest-btn').click();
+  const hrow = v.d.querySelector('.hardest li');
+  const wantUrl = E.issueUrl(require('./i18n.js').make('en'), { id: served[0], lang: 'en', stem: stem(served[0]) });
+  const imp = hrow && [...hrow.querySelectorAll('a')].find((a) => a.href === wantUrl);
+  check(!!imp && imp.textContent === require('./i18n.js').make('en')('hardest.improve'), 'hardest row: "Improve this question" link must equal Engine.issueUrl output');
+  const cta = v.d.getElementById('hardest-cta');
+  check(cta && cta.querySelector('a') && cta.querySelector('a').href.endsWith('/blob/main/CONTRIBUTING.md') && cta.compareDocumentPosition(v.d.querySelector('.hardest ol') || cta) & 4, 'hardest view: CTA to CONTRIBUTING above the list');
+
   // prefilled GitHub issue link, also in the static site
   v = await visit({});
   const q = await answerFirst(v, 'wrong');

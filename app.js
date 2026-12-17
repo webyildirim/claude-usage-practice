@@ -384,6 +384,8 @@
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
         h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t(hadWrong ? 'home.weakCleared' : 'home.weakNone')))));
 
+    if (STATS_URL) root.appendChild(communityCard());
+
     var levelBar = h('div', { class: 'levels', role: 'group', 'aria-label': t('home.level') },
       LEVELS.concat(['mixed']).map(function (l) {
         return h('button', { type: 'button', class: 'chip' + (S.level === l ? ' on' : ''), 'aria-pressed': S.level === l ? 'true' : 'false', onclick: function () { S.level = l; S.topic = null; render(); } }, t('level.' + l));
@@ -410,14 +412,38 @@
             })))));
     }
 
-    if (STATS_URL) root.appendChild(h('section', { class: 'hero-actions' },
-      h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('stats.hardest'))));
-    root.appendChild(h('section', { class: 'privacy' },
-      h('p', null, STATS_URL ? t('stats.privacy') : STATIC ? t('home.privacyLocal') : t('home.privacy', { min: MIN_CONTRIB })),
+    var shareToggle = (!STATIC && S.canWrite && S.userLoaded);
+    if (!STATS_URL || shareToggle) root.appendChild(h('section', { class: 'privacy' },
+      STATS_URL ? null : h('p', null, STATIC ? t('home.privacyLocal') : t('home.privacy', { min: MIN_CONTRIB })),
       (!STATIC && S.canWrite && S.userLoaded) ? h('label', { class: 'check', for: 'share-toggle' },
         h('input', { type: 'checkbox', id: 'share-toggle', checked: S.prefs.share !== false ? true : null, onchange: function (e) { setShare(e.target.checked); } }),
         h('span', null, t('home.shareStats'))) : null));
     return root;
+  }
+
+  /* Community card: live totals, the 3 hardest questions, and two ways in (see all, help improve). Shown only when community stats are on.
+   * Placed right after the start area: the first screen shows what to do (start) and why it matters (what others miss) before the topic grid. */
+  var CONTRIBUTING_URL = 'https://github.com/webyildirim/claude-usage-practice/blob/main/CONTRIBUTING.md';
+  function servedIds() { return S.questions.filter(function (q) { return E.served(q, null, null, S.hidden); }).map(function (q) { return q.id; }); }
+  function communityCard() {
+    var ids = servedIds(), payload = S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null;
+    var tot = E.communityTotals(payload, ids), top = E.hardest(payload, ids, 3);
+    var byId = {}; S.questions.forEach(function (q) { byId[q.id] = q; });
+    var body = top.length
+      ? h('ol', { class: 'weaklist', id: 'community-top' }, top.map(function (r) {
+          var stem = textOf(byId[r.id]).t.stem;
+          return h('li', null, h('strong', null, stem.length > 90 ? stem.slice(0, 89).replace(/\s+$/, '') + '\u2026' : stem), ' ',
+            h('span', { class: 'note small' }, t('community.missed', { pct: Math.round(100 * r.rate) })));
+        }))
+      : h('p', { class: 'note', id: 'community-empty' }, t('community.empty', { min: E.MIN_SAMPLE }));
+    return h('section', { class: 'tool', id: 'community-card', 'aria-labelledby': 'community-title' },
+      h('h3', { class: 'tool-title', id: 'community-title' }, t('community.title')),
+      h('p', { class: 'tool-lead', id: 'community-totals' }, t('community.totals', { answers: tot.answers, questions: tot.questions })),
+      body,
+      h('div', { class: 'tool-actions' },
+        h('button', { type: 'button', id: 'hardest-btn', class: 'btn primary', onclick: function () { go('hardest'); } }, t('community.see')),
+        h('a', { class: 'link', id: 'community-help', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer' }, t('community.help'))),
+      h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacy')));
   }
 
   /* "Check my project": copies a ready-to-paste, read-only prompt for Claude Code. A page cannot type into a terminal, so the prompt is
@@ -505,6 +531,8 @@
         h('strong', null, last === 'right' ? t('round.right') : (last === 'dk' ? t('round.dkFeedback') : t('round.wrong')))));
       var mp = missPct(q.id);
       if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
+      var cnt = S.stats && S.stats[q.id] && S.stats[q.id].answered;
+      if (mp == null && cnt >= 1) root.appendChild(h('p', { class: 'note small', id: 'count-line' }, t(cnt === 1 ? 'stats.countOne' : 'stats.count', { n: cnt })));
       root.appendChild(checkBlock(q, tx));
       if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
       var actions = h('div', { class: 'actions' },
@@ -549,14 +577,16 @@
   function hardestView() {
     var root = h('main', { class: 'view hardest' });
     var byId = {}; S.questions.forEach(function (q) { byId[q.id] = q; });
-    var served = S.questions.filter(function (q) { return E.served(q, null, null, S.hidden); }).map(function (q) { return q.id; });
+    var served = servedIds();
     var rows = E.hardest(S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null, served, HARDEST_N);
     root.appendChild(h('h2', null, t('stats.hardestTitle')));
     root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
+    root.appendChild(h('p', { class: 'note', id: 'hardest-cta' }, t('hardest.cta'), ' ',
+      h('a', { class: 'link', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer' }, t('hardest.ctaLink'))));
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
       return h('li', null, h('strong', null, textOf(q).t.stem), ' ', h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
-        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('round.reportIssue')));
+        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('hardest.improve')));
     })) : h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')));
     root.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: function () { go('home'); } }, t('common.back'))));
     return root;

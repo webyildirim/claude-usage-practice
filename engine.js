@@ -246,6 +246,13 @@
     return rows.slice(0, n);
   }
 
+  /* Totals for the community card: sum of answers and number of questions answered at least once (served ids only). */
+  function communityTotals(stats, servedIds) {
+    var byId = statsById(stats), answers = 0, questions = 0;
+    servedIds.forEach(function (id) { var r = byId[id]; if (r && r.answered > 0) { answers += r.answered; questions++; } });
+    return { answers: answers, questions: questions };
+  }
+
   /* One builder for every "Wrong or outdated" link (in the app and in STATS.md). `t` is an I18N translator, `v` is { id, lang, stem }
    * where lang is the language of the stem shown. labels=correction is only honoured by GitHub for people who can triage; for everyone else it is ignored, which is harmless. */
   var ISSUES_URL = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
@@ -272,6 +279,6 @@
     nextState: nextState, nextConcept: nextConcept, isWeak: isWeak, served: served,
     buildRound: buildRound, alternatives: alternatives, mistakeCard: mistakeCard, seen: seen, total: total, mastered: mastered,
     minutesLeft: minutesLeft, clampSec: clampSec, bandOf: bandOf, aggregate: aggregate,
-    distinctReporters: distinctReporters, MIN_SAMPLE: MIN_SAMPLE, missRate: missRate, statsById: statsById, hardest: hardest
+    distinctReporters: distinctReporters, MIN_SAMPLE: MIN_SAMPLE, missRate: missRate, statsById: statsById, hardest: hardest, communityTotals: communityTotals
   };
 });
