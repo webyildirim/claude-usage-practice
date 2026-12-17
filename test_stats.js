@@ -268,6 +268,8 @@ async function answerFirst(v, which) {
   check(v.d.getElementById('community-totals') && v.d.getElementById('community-totals').textContent === TT('en')('community.totals', { answers: 195, questions: 5 }) && !v.d.getElementById('community-empty'), 'stats arriving after questions: home must re-render with real totals, got ' + (v.d.getElementById('community-totals') || {}).textContent);
   v = await visit({ url: '/claude-practice/api', statsFail: true });
   check(!!v.d.getElementById('community-card') && !v.d.getElementById('community-totals') && !v.d.getElementById('community-empty'), 'stats failed: no false zero totals and no invite');
+  v.d.getElementById('hardest-btn').click(); await new Promise((r) => setTimeout(r, 20));
+  check(!v.d.getElementById('hardest-empty') && !!v.d.getElementById('hardest-pending'), 'stats failed: hardest view must not claim not enough answers');
   v = await visit({ url: '/claude-practice/api', statsDelay: 5000, rows: crows });
   check(!v.d.getElementById('community-totals') && !v.d.getElementById('community-empty'), 'stats pending: no totals and no invite');
   for (const lang of ['en', 'tr', 'nl']) {
@@ -283,9 +285,9 @@ async function answerFirst(v, which) {
   check(!/github\.com\/webyildirim/.test(fs.readFileSync(DIR + 'app.js', 'utf8')), 'app.js must not hardcode the repo url');
   check(!/github\.com\/webyildirim/.test(fs.readFileSync(DIR + 'scripts/stats-report.js', 'utf8')), 'stats-report.js must not hardcode the repo url');
   assert.strictEqual(E.truncate('short', 90), 'short');
-  { const long = 'word '.repeat(30).trim() + ' \u{1F600}\u{1F600}end'; const o = E.truncate('a'.repeat(5) + ' ' + '\u{1F600}'.repeat(100), 20);
+  { const o = E.truncate('a'.repeat(5) + ' ' + '\u{1F600}'.repeat(100), 20);
     assert.ok(Array.from(o).length <= 20 && o.endsWith('\u2026') && !/[\ud800-\udbff]\u2026/.test(o) && !/[\ud800-\udbff]$/.test(o.slice(0, -1)), 'truncate by code points: ' + o);
-    const w = E.truncate('alpha beta gamma delta epsilon', 18); assert.strictEqual(w, 'alpha beta gamma\u2026', 'word boundary: ' + w); void long; }
+    const w = E.truncate('alpha beta gamma delta epsilon', 18); assert.strictEqual(w, 'alpha beta gamma\u2026', 'word boundary: ' + w); }
   v = await visit({ url: '/claude-practice/api', rows: crows }); v.d.getElementById('hardest-btn').click();
   { const imp = v.d.querySelector('.hardest li a.link'); const T = TT('en');
     check(imp && imp.getAttribute('title') === T('hardest.improveTitle') && imp.getAttribute('aria-label') === T('hardest.improve') + '. ' + T('hardest.improveTitle') && /GitHub/.test(T('hardest.improveTitle')), 'improve link names GitHub and the new tab'); }

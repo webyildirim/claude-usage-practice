@@ -450,7 +450,7 @@
       body,
       h('div', { class: 'tool-actions' },
         h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('community.see')),
-        h('a', { class: 'link', id: 'community-help', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer' }, t('community.help'))),
+        h('a', { class: 'link', id: 'community-help', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, t('community.help'))),
       h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacy')));
   }
 
@@ -589,12 +589,12 @@
     root.appendChild(h('h2', null, t('stats.hardestTitle')));
     root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
     root.appendChild(h('p', { class: 'note', id: 'hardest-cta' }, t('hardest.cta'), ' ',
-      h('a', { class: 'link', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer' }, t('hardest.ctaLink'))));
+      h('a', { class: 'link', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, t('hardest.ctaLink'))));
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
       return h('li', null, h('strong', null, textOf(q).t.stem), ' ', h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
         ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer', title: t('hardest.improveTitle'), 'aria-label': t('hardest.improve') + '. ' + t('hardest.improveTitle') }, t('hardest.improve')));
-    })) : h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')));
+    })) : S.stats ? h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')) : h('p', { class: 'note', id: 'hardest-pending' }, t('stats.pending')));  /* never claim 'not enough answers' before stats loaded */
     root.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: function () { go('home'); } }, t('common.back'))));
     return root;
   }
