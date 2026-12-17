@@ -1,5 +1,5 @@
 /* Checks questions.json against the contribution rules. Run: node scripts/validate.js */
-const fs = require('fs'); const path = require('path');
+const fs = require('fs'); const path = require('path'); const { printsSecrets } = require('./secret-lint.js');
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'questions.json'), 'utf8'));
 const LEVELS = ['newbie', 'driver', 'master'];
 const STATUSES = ['live', 'reviewed', 'draft', 'retired'];
@@ -18,6 +18,19 @@ for (const q of bank) {
   if (q.status !== 'draft' && q.status !== 'retired') {
     let host = ''; try { host = new URL(q.docUrl).hostname; } catch (e) { /* handled below */ }
     if (!DOC_HOSTS.includes(host)) bad(id, 'docUrl must be a page on ' + DOC_HOSTS.join(', ') + ' (a question without a public source stays status "draft")');
+  }
+  if (q.check !== undefined) { // optional per-question override of the "Check my project" prompt
+    if (!q.check || typeof q.check !== 'object' || Array.isArray(q.check)) bad(id, 'check must be an object of language -> prompt');
+    else for (const [l, p] of Object.entries(q.check)) {
+      if (!LANGS.includes(l)) bad(id, 'check: unknown language ' + l);
+      else if (typeof p !== 'string' || !p.trim()) bad(id, 'check.' + l + ' must be a non-empty string');
+      else {
+        if (p.length > 1000) bad(id, 'check.' + l + ' must stay under 1000 characters');
+        if (!p.includes(q.docUrl)) bad(id, 'check.' + l + ' must contain the docUrl');
+        if (!/\b(secret|geheim|gizli)/i.test(p)) bad(id, 'check.' + l + ' must say not to print secrets');
+        if (printsSecrets(p)) bad(id, 'check.' + l + ' tells Claude to print secrets');
+      }
+    }
   }
   for (const lang of LANGS) {
     const t = q.text && q.text[lang];

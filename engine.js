@@ -254,8 +254,19 @@
     return ISSUES_URL + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
   }
 
+  /* The "Check my project" prompt for Claude Code. `t` is an I18N translator, `o` is { lang, topic, concept, fact } (display strings;
+   * fact is the explanation of the correct answer). A per-question override q.check[lang] wins over the generic template. */
+  var FACT_MAX = 300;
+  function checkPrompt(t, q, o) {
+    var own = q.check && q.check[o.lang];
+    if (typeof own === 'string' && own.trim()) return own;
+    var fact = String(o.fact || '');
+    if (fact.length > FACT_MAX) fact = fact.slice(0, FACT_MAX - 1).replace(/\s+\S*$/, '') + '…';
+    return t('check.prompt', { topic: o.topic, concept: o.concept, fact: fact, url: q.docUrl });
+  }
+
   return {
-    issueUrl: issueUrl,
+    issueUrl: issueUrl, checkPrompt: checkPrompt,
     DAY: DAY, INTERVAL_DAYS: INTERVAL_DAYS, SERVED: SERVED, REPORT_HIDE_AT: REPORT_HIDE_AT,
     dayKey: dayKey, rngFrom: rngFrom, shuffle: shuffle, pickOrder: pickOrder,
     nextState: nextState, nextConcept: nextConcept, isWeak: isWeak, served: served,
