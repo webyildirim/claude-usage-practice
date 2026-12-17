@@ -423,12 +423,22 @@
     var hint = h('p', { class: 'note small', id: 'check-hint', role: 'status' });
     var box = h('details', { class: 'check-prompt', id: 'check-prompt' }, h('summary', null, t('check.show')), h('pre', { id: 'check-text' }, prompt));
     function failed() { hint.textContent = t('check.failed'); box.open = true; }
-    function copy() {
+    function copy(text) {
       var cb = navigator.clipboard;
       if (!cb || typeof cb.writeText !== 'function') { failed(); return; }
-      try { Promise.resolve(cb.writeText(prompt)).then(function () { hint.textContent = t('check.copied'); }, failed); } catch (e) { failed(); }
+      try { Promise.resolve(cb.writeText(text)).then(function () { hint.textContent = t('check.copied'); }, failed); } catch (e) { failed(); }
     }
-    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: copy }, t('check.btn')), hint, box);
+    /* Outside English: recommend English for prompts, CLAUDE.md and skills (other languages usually cost more tokens),
+     * and offer the English prompt with one click. */
+    var en = null;
+    if (S.lang !== 'en') {
+      var tEn = I.make('en'), tk = 'topic.' + q.topic, ck = 'concept.' + q.concept;
+      var enPrompt = E.checkPrompt(tEn, q, { lang: 'en', topic: tEn(tk) === tk ? q.topic : tEn(tk), concept: tEn(ck) === ck ? conceptTitle(q.concept) : tEn(ck),
+        fact: q.text.en.why['abc'.indexOf(q.correct)] });
+      en = h('div', { class: 'check-en' }, h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote')),
+        h('button', { type: 'button', id: 'check-en-btn', class: 'btn small', onclick: function () { copy(enPrompt); } }, t('check.enBtn')));
+    }
+    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: function () { copy(prompt); } }, t('check.btn')), en, hint, box);
   }
 
   function roundView() {

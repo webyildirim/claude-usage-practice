@@ -69,6 +69,15 @@ const currentQ = (d) => bank.find((x) => Object.values(x.text).some((l) => l.ste
     check(v.d.getElementById('check-hint').textContent === I.make(lang)('check.copied'), lang + ': visible hint after copy');
     check(v.d.getElementById('check-text').textContent === p, lang + ': visible prompt must equal the copied prompt');
     check(!v.d.getElementById('check-prompt').open, lang + ': prompt block stays collapsed when copy worked');
+    // English recommendation: shown outside English, with a one-click English prompt
+    const enBtn = v.d.getElementById('check-en-btn');
+    if (lang === 'en') check(!enBtn && !v.d.getElementById('check-en-note'), 'en: no English recommendation in English');
+    else {
+      check(v.d.getElementById('check-en-note') && /CLAUDE\.md/.test(v.d.getElementById('check-en-note').textContent), lang + ': English recommendation note missing');
+      check(enBtn, lang + ': English prompt button missing');
+      if (enBtn) { enBtn.click(); await wait(20); const pe = v.copied[1] || '';
+        check(/Task: inspect/.test(pe) && pe.includes(q.docUrl) && /Do not edit/.test(pe), lang + ': English button must copy the English prompt'); }
+    }
     check(!v.errors.length, lang + ': page errors ' + v.errors.join(' | '));
     check(!v.external.length, lang + ': external requests ' + v.external.join(', '));
     // fallback: no clipboard API, and a rejecting clipboard
