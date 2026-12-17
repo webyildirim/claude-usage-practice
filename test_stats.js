@@ -175,6 +175,9 @@ async function answerFirst(v, which) {
   const priv = readme.slice(readme.indexOf('## Community statistics'), readme.indexOf('## Run it locally'));
   check(priv.includes('No answers are sent when your browser sends Do Not Track or Global Privacy Control'), 'README: DNT/GPC sentence');
   check(I.DICT.en['stats.privacy'].includes('No answers are sent when your browser sends Do Not Track or Global Privacy Control'), 'i18n en: DNT/GPC sentence');
+  // Mustafa 2026-12-17: with the tally on, the text must not claim "no tracking"; it names the anonymous per-question tally instead.
+  check(!/no tracking|geen tracking|takip yok/i.test(['en', 'nl', 'tr'].map((l) => I.DICT[l]['stats.privacy']).join(' ')), 'stats privacy text still says no tracking');
+  check(/anonymous per-question tally/.test(I.DICT.en['stats.privacy']) && /Soru bazında yalnızca anonim bir sayaç/.test(I.DICT.tr['stats.privacy']), 'stats privacy text must name the anonymous per-question tally');
   check(!/Nothing is sent when/.test(priv + I.DICT.en['stats.privacy']), 'old over-claim sentence is still there');
   check(!/UTC day|per day|finer than the day/.test(priv) && !/per day|per dag|gün bazında/.test(['en', 'nl', 'tr'].map((l) => I.DICT[l]['stats.privacy']).join(' ')), 'privacy text still mentions a per-day store');
   check(/question id, the number of answers and the number of wrong answers/.test(priv), 'README must list exactly what is stored');

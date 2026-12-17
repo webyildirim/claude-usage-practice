@@ -10,7 +10,7 @@ Why it exists and how questions are chosen: [MOTIVATION.md](MOTIVATION.md).
 
 ## How it works
 
-- Static site, no build step, no accounts, no tracking, no external requests (system fonts only).
+- Static site, no build step, no accounts, no external requests (system fonts only). Without a stats endpoint nothing leaves the browser; the hosted copy keeps an anonymous per-question tally (see Community statistics and privacy).
 - Your progress is saved only in your own browser (localStorage). It is never sent anywhere.
 - Questions you got wrong come back sooner (Leitner boxes). Answer positions are shuffled, and a repeated question never puts the right answer in the same place twice in a row.
 

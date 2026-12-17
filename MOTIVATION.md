@@ -15,7 +15,7 @@ A quiz that teaches something wrong is worse than no quiz. In one review pass ag
 
 ## Principles
 
-- Free, no accounts, no tracking, no external requests. Progress stays in your browser. The hosted copy adds one anonymous tally per answer (question id and right or wrong, per day, nothing else) so the community can see which questions are missed most; see the privacy section of the README.
+- Free, no accounts, no external requests. Progress stays in your browser. Without a stats endpoint nothing leaves the browser; the hosted copy keeps only an anonymous per-question tally (question id, answered and wrong counts, nothing else) so the community can see which questions are missed most; see the privacy section of the README.
 - Unofficial. It is not affiliated with or endorsed by Anthropic. The documentation is the authority, the quiz is a way to read it.
 - Open. Questions live in one JSON file, so a correction is a small pull request.
 
