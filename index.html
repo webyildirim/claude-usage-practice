@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="warm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
 <meta name="description" content="A free practice quiz on Claude and Claude Code best practices: settings, CLAUDE.md, hooks, permissions, caching, models and more. Every question links to the public Anthropic docs. Unofficial community project.">
 <meta property="og:title" content="Claude usage practice">
 <meta property="og:description" content="Practise Claude and Claude Code best practices, one question at a time. Every answer links to the public docs.">
+<script>try{var k=localStorage.getItem("lp-skin");if(k==="classic"||k==="warm")document.documentElement.setAttribute("data-skin",k);}catch(e){}</script>
 <style>
 /* Layout: one centered column, header with controls, then one view at a time. System fonts only, no external requests. */
 :root {
@@ -36,6 +37,26 @@
   --ok: #6fd39a; --ok-bg: #1b3326; --bad: #f08a77; --bad-bg: #3a2420; --warm: #e0a15c;
   color-scheme: dark;
 }
+/* Skins. "classic" is the original indigo look (the values above, unchanged). "warm" (default) is a warm paper look with
+ * a forest-green primary accent and a terracotta highlight. System fonts only: serif headings use a system serif stack. */
+:root[data-skin="warm"] {
+  --bg: #FFF8F0; --surface: #FFFFFF; --ink: #1C2A22; --muted: #4A5A50; --accent: #2D6A4F; --accent-ink: #FFFFFF; --line: #E6DCCB;
+  --ok: #1F6B45; --ok-bg: #E3F2E8; --bad: #9E3B2B; --bad-bg: #F8E6E1; --warm: #B5470B; --coral: #B5470B;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="warm"]:not([data-theme="light"]) {
+    --bg: #121A16; --surface: #1B2620; --ink: #F1ECE2; --muted: #B9C4BB; --accent: #74C69D; --accent-ink: #0F1A14; --line: #2C3A32;
+    --ok: #6FD39A; --ok-bg: #1B3326; --bad: #F08A77; --bad-bg: #3A2420; --warm: #F4A261; --coral: #F4A261;
+  }
+}
+:root[data-skin="warm"][data-theme="dark"] {
+  --bg: #121A16; --surface: #1B2620; --ink: #F1ECE2; --muted: #B9C4BB; --accent: #74C69D; --accent-ink: #0F1A14; --line: #2C3A32;
+  --ok: #6FD39A; --ok-bg: #1B3326; --bad: #F08A77; --bad-bg: #3A2420; --warm: #F4A261; --coral: #F4A261;
+}
+:root[data-skin="warm"] :focus-visible { outline-color: var(--coral); }
+:root[data-skin="warm"] .bar span { background: var(--coral); }
+:root[data-skin="warm"] .brand-name { letter-spacing: -0.01em; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font-body); }

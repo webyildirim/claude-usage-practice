@@ -4,6 +4,7 @@
   'use strict';
   var E = window.Engine, I = window.I18N;
   var STATIC = !!window.LP_STATIC; /* static site: progress in localStorage, no team view, editors or reports */
+  var SKINS = ['warm', 'classic'];
   var LEVELS = ['newbie', 'driver', 'master'];
   var ROUND_SIZE = 8;
   var MIN_CONTRIB = 3;
@@ -16,7 +17,7 @@
   var FLUSH_EVERY = 20 * 3600 * 1000;
 
   var S = {
-    lang: 'en', theme: 'auto', view: 'home', topic: null, level: 'driver',
+    lang: 'en', theme: 'auto', skin: 'warm', view: 'home', topic: null, level: 'driver',
     questions: [], bank: 'file', hidden: {}, flags: {},
     qstate: {}, cstate: {}, prefs: {},
     db: null, user: null, uid: null, canWrite: false, isEditor: false,
@@ -93,6 +94,11 @@
     document.documentElement.lang = l;
     document.title = t('app.title');
     S.prefs.lang = l; savePrefs();
+    render();
+  }
+  function setSkin(k) {
+    S.skin = k; lsSet('lp-skin', k);
+    document.documentElement.setAttribute('data-skin', k);
     render();
   }
   function setTheme(m) {
@@ -336,6 +342,7 @@
       h('div', { class: 'brand' }, mark(), h('div', null, h('h1', { class: 'brand-name' }, t('app.title')), h('p', { class: 'brand-tag' }, t('app.tagline')))),
       h('div', { class: 'controls' },
         segment(t('lang.label'), I.LANGS.map(function (l) { return { id: l, label: l.toUpperCase() }; }), S.lang, setLang),
+        segment(t('skin.label'), SKINS.map(function (k) { return { id: k, label: t('skin.' + k) }; }), S.skin, setSkin),
         segment(t('theme.label'), [{ id: 'auto', label: t('theme.auto') }, { id: 'light', label: t('theme.light') }, { id: 'dark', label: t('theme.dark') }], S.theme, setTheme)),
       (S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors') ? h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tabs.map(function (tb) {
         return h('button', { type: 'button', class: 'tab', 'aria-current': S.view === tb.id ? 'page' : null, onclick: function () { go(tb.id); } }, tb.label);
@@ -620,6 +627,7 @@
   /* ---------- boot ---------- */
   function boot() {
     S.lang = pickLang(); t = I.make(S.lang); document.documentElement.lang = S.lang; document.title = t('app.title');
+    var sk = lsGet('lp-skin'); S.skin = SKINS.indexOf(sk) >= 0 ? sk : 'warm'; document.documentElement.setAttribute('data-skin', S.skin);
     var th = lsGet('lp-theme'); if (th === 'light' || th === 'dark') { S.theme = th; document.documentElement.setAttribute('data-theme', th); }
     render();
     loadStats();
