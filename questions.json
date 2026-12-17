@@ -6708,5 +6708,1919 @@
    "en": "Review my habits around /compact and long sessions, using https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation. Check settings for idleCompaction and promptCacheTtl, and look at any hooks that run around compaction. The docs say /compact is cheapest while the cache is warm because the summarization request reads the prefix from cache, and best run at a natural break between tasks; after an idle gap longer than the TTL it reprocesses everything uncached. Suggest a concrete routine for my project: when to compact, when to /clear or /rewind, and which settings to review. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
    "tr": "/compact ve uzun oturum alışkanlıklarımı https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation sayfasına göre incele. Ayarlarda idleCompaction ve promptCacheTtl'e, compaction çevresinde çalışan hook'lara bak. Doküman, özetleme isteği ön eki cache'ten okuduğu için /compact'ın cache sıcakken en ucuz olduğunu ve görevler arasındaki doğal bir molada çalıştırılmasının en iyisi olduğunu söyler; TTL'den uzun boşlukta ise her şey cache'siz yeniden işlenir. Projem için somut bir rutin öner: ne zaman compact, ne zaman /clear veya /rewind yapılmalı ve hangi ayarlar gözden geçirilmeli. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
+ },
+ {
+  "id": "bp-01",
+  "rev": 1,
+  "level": "driver",
+  "topic": "claudemd",
+  "concept": "claudemd.when-to-add",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "Every new session Claude runs the wrong test command in your repo, and every time you type the right one into chat. Your CLAUDE.md is empty. What does Claude Code guidance suggest?",
+    "options": [
+     "Add the correct test command to CLAUDE.md, because repeating the same correction every session is a signal it belongs there",
+     "Keep correcting in chat, because CLAUDE.md is only for rules that are never broken",
+     "Wait until Claude has made the mistake ten times before writing anything down"
+    ],
+    "why": [
+     "The memory guide says to add to CLAUDE.md when Claude makes the same mistake a second time or you type the same correction again.",
+     "CLAUDE.md is for facts Claude should hold in every session, such as build and test commands. It is not limited to unbreakable rules.",
+     "There is no such threshold. The guidance points at the second repeat, and waiting only costs you more corrections."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude her yeni oturumda repoda yanlış test komutunu çalıştırıyor ve sen her seferinde doğrusunu sohbete yazıyorsun. CLAUDE.md boş. Claude Code rehberi ne öneriyor?",
+    "options": [
+     "Doğru test komutunu CLAUDE.md'ye ekle, çünkü aynı düzeltmeyi her oturum tekrarlamak onun oraya ait olduğunun işaretidir",
+     "Sohbette düzeltmeye devam et, çünkü CLAUDE.md yalnızca asla çiğnenmeyen kurallar içindir",
+     "Bir şey yazmadan önce Claude hatayı on kez yapana kadar bekle"
+    ],
+    "why": [
+     "Bellek rehberi, Claude aynı hatayı ikinci kez yaptığında ya da aynı düzeltmeyi yeniden yazdığında CLAUDE.md'ye eklemeyi söyler.",
+     "CLAUDE.md, build ve test komutları gibi Claude'un her oturumda bilmesi gereken bilgiler içindir. Yalnızca bozulmaz kurallarla sınırlı değildir.",
+     "Böyle bir eşik yok. Rehber ikinci tekrarı işaret eder, beklemek sana yalnızca daha çok düzeltme yazdırır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "CLAUDE.md'ye ne zaman eklenir",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Elke nieuwe sessie voert Claude het verkeerde testcommando uit in je repo en elke keer typ je het juiste in de chat. Je CLAUDE.md is leeg. Wat adviseert de Claude Code-richtlijn?",
+    "options": [
+     "Voeg het juiste testcommando toe aan CLAUDE.md, want dezelfde correctie elke sessie herhalen is een teken dat het daar thuishoort",
+     "Blijf in de chat corrigeren, want CLAUDE.md is alleen voor regels die nooit worden overtreden",
+     "Wacht tot Claude de fout tien keer heeft gemaakt voordat je iets opschrijft"
+    ],
+    "why": [
+     "De memory-gids zegt dat je iets aan CLAUDE.md toevoegt wanneer Claude dezelfde fout voor de tweede keer maakt of je dezelfde correctie opnieuw typt.",
+     "CLAUDE.md is voor feiten die Claude in elke sessie moet kennen, zoals build- en testcommando's. Het is niet beperkt tot onbreekbare regels.",
+     "Zo'n drempel bestaat niet. De richtlijn wijst op de tweede herhaling en wachten kost je alleen meer correcties."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Wanneer je iets aan CLAUDE.md toevoegt"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+  "check": {
+   "en": "Inspect this project's CLAUDE.md files (project, CLAUDE.local.md, ~/.claude/CLAUDE.md) against https://code.claude.com/docs/en/memory#when-to-add-to-claude-md . Check whether the exact build, test, lint and single-test commands from package.json, Makefile or CI config appear there, and whether any correction I repeat (see recent transcripts only if I allow it) is still missing. List missing commands and entries that Claude could find by reading the code. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin CLAUDE.md dosyalarını (proje, CLAUDE.local.md, ~/.claude/CLAUDE.md) https://code.claude.com/docs/en/memory#when-to-add-to-claude-md sayfasına göre incele. package.json, Makefile veya CI yapılandırmasındaki build, test, lint ve tek test komutlarının orada olup olmadığına bak. Eksik komutları ve Claude'un kodu okuyarak zaten bulabileceği girdileri listele. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "When to add to CLAUDE.md"
+ },
+ {
+  "id": "bp-02",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "workflows",
+  "concept": "workflows.verification",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "Claude finishes a change and says it is done, but the feature is broken. Your repo has a test suite Claude was never told about. What does Claude Code guidance suggest?",
+    "options": [
+     "Give Claude a check it can run that comes back pass or fail, such as the test command, and ask for the command output as evidence",
+     "Ask Claude to try harder and be more thorough on the next attempt, since effort is what separates a passing result from a failing one",
+     "Run the tests yourself each time and report back, since only a person can judge when the work is really done"
+    ],
+    "why": [
+     "The guide says Claude stops when work looks done. With a pass or fail check it can run, it fixes failures itself, and asking for evidence shows what actually ran.",
+     "Phrases like be thorough are ordinary prompt text and do not give Claude a way to check its work.",
+     "Doing it yourself works but makes you the test suite. The guide recommends letting Claude close the loop with a check it can run."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude bir değişikliği bitirip işin tamam olduğunu söylüyor ama özellik bozuk. Repoda Claude'a hiç söylenmemiş bir test paketi var. Claude Code rehberi ne öneriyor?",
+    "options": [
+     "Claude'a çalıştırabileceği, geçti ya da kaldı döndüren bir kontrol ver (örneğin test komutu) ve kanıt olarak komut çıktısını iste",
+     "Claude'dan bir sonraki denemede daha çok çabalamasını ve daha titiz olmasını iste, çünkü geçen ile kalan sonuç arasındaki fark çabadır",
+     "Testleri her seferinde kendin çalıştırıp sonucu ona bildir, çünkü işin gerçekten bittiğine yalnızca bir insan karar verebilir"
+    ],
+    "why": [
+     "Rehber, Claude'un iş bitmiş göründüğünde durduğunu söyler. Çalıştırabileceği geçti ya da kaldı döndüren bir kontrol varsa hataları kendisi düzeltir, kanıt istemek de gerçekte ne çalıştığını gösterir.",
+     "Titiz ol gibi ifadeler sıradan prompt metnidir ve Claude'a işini kontrol etme yolu vermez.",
+     "Kendin çalıştırmak işe yarar ama seni test paketi yapar. Rehber, Claude'un çalıştırabileceği bir kontrolle döngüyü kendisinin kapatmasını önerir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Claude'un çalıştırabileceği doğrulama",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Claude rondt een wijziging af en zegt dat het klaar is, maar de feature is kapot. Je repo heeft een testsuite waar Claude nooit over is verteld. Wat adviseert de Claude Code-richtlijn?",
+    "options": [
+     "Geef Claude een check die het kan uitvoeren en die slaagt of faalt, zoals het testcommando, en vraag de uitvoer van het commando als bewijs",
+     "Vraag Claude om bij de volgende poging harder te proberen en grondiger te zijn, omdat inspanning het verschil maakt tussen slagen en falen",
+     "Draai de tests elke keer zelf en geef het resultaat door, omdat alleen een mens kan beoordelen wanneer het werk echt klaar is"
+    ],
+    "why": [
+     "De gids zegt dat Claude stopt wanneer het werk klaar lijkt. Met een check die slaagt of faalt en die het kan uitvoeren, herstelt het fouten zelf, en om bewijs vragen laat zien wat er echt is uitgevoerd.",
+     "Uitdrukkingen als wees grondig zijn gewone prompttekst en geven Claude geen manier om zijn werk te controleren.",
+     "Het zelf doen werkt, maar maakt jou de testsuite. De gids raadt aan Claude de cirkel te laten sluiten met een check die het kan uitvoeren."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Verificatie die Claude kan uitvoeren"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+  "check": {
+   "en": "Check whether this project gives Claude a way to verify its work, per https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run . Find the test, typecheck, lint and build commands (package.json scripts, Makefile, CI files) and check whether CLAUDE.md lists them, including how to run one test file. List commands that exist but are not documented for Claude. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin Claude'a işini doğrulama yolu verip vermediğini https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run sayfasına göre kontrol et. Test, typecheck, lint ve build komutlarını bul (package.json script'leri, Makefile, CI dosyaları) ve CLAUDE.md'de, tek test dosyasının nasıl çalıştırılacağı dahil, listelenip listelenmediğine bak. Var olup Claude için belgelenmemiş komutları listele. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Verification Claude can run"
+ },
+ {
+  "id": "bp-03",
+  "rev": 1,
+  "level": "master",
+  "topic": "workflows",
+  "concept": "workflows.review-scope",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You asked Claude to review its own diff with \"find every problem\" and fixed every finding. The code now has extra abstraction layers and tests for cases that cannot happen. What went wrong, according to Claude Code guidance?",
+    "options": [
+     "A reviewer asked to find problems will always find something, so review against the spec for correctness gaps and skip style",
+     "The reviewer was too lenient, so the prompt should demand even more findings",
+     "Reviews should never be run in a subagent, because it lacks the context to judge"
+    ],
+    "why": [
+     "The guide warns that if you fix every finding from an open-ended review you end up with extra layers and tests for impossible cases. It suggests reviewing against SPEC.md and skipping style.",
+     "The problem is the opposite: an open-ended request guarantees findings, useful or not. Asking for more makes it worse.",
+     "The guide recommends a fresh subagent or second session as reviewer exactly because it has not seen your reasoning."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude'dan kendi diff'ini \"her sorunu bul\" diye incelemesini istedin ve tüm bulguları düzelttin. Kodda artık fazladan soyutlama katmanları ve imkansız durumlar için testler var. Claude Code rehberine göre ne yanlış gitti?",
+    "options": [
+     "Sorun bulmakla görevli bir inceleyici her zaman bir şey bulur. Bu yüzden spec'e göre doğruluk açıklarını incele ve stili atla",
+     "İnceleyici fazla hoşgörülüydü, bu yüzden prompt daha da çok bulgu talep etmeli",
+     "İnceleme asla subagent'ta yapılmamalı, çünkü yargılamak için bağlamı yoktur"
+    ],
+    "why": [
+     "Rehber, açık uçlu bir incelemenin her bulgusunu düzeltirsen fazladan katmanlar ve imkansız durum testleri elde edeceğini söyler. İncelemeyi SPEC.md'ye göre yapıp stili atlamayı önerir.",
+     "Sorun tersi: açık uçlu istek, işe yarasın yaramasın bulgu garanti eder. Daha fazlasını istemek kötüleştirir.",
+     "Rehber tam da düşünce zincirini görmediği için temiz bir subagent'ı ya da ikinci bir oturumu inceleyici olarak önerir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Kendi kendine incelemenin kapsamı",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je vroeg Claude zijn eigen diff te reviewen met \"vind elk probleem\" en loste elke bevinding op. De code heeft nu extra abstractielagen en tests voor gevallen die niet kunnen voorkomen. Wat ging er mis volgens de Claude Code-richtlijn?",
+    "options": [
+     "Een reviewer die problemen moet zoeken, vindt altijd iets, dus review tegen de spec op correctheidslacunes en sla stijl over",
+     "De reviewer was te mild, dus de prompt moet nog meer bevindingen eisen",
+     "Reviews mogen nooit in een subagent draaien, omdat die de context mist om te oordelen"
+    ],
+    "why": [
+     "De gids waarschuwt dat je extra lagen en tests voor onmogelijke gevallen krijgt als je elke bevinding van een open review oplost. Hij stelt voor te reviewen tegen SPEC.md en stijl over te slaan.",
+     "Het probleem is het omgekeerde: een open verzoek levert gegarandeerd bevindingen op, nuttig of niet. Om meer vragen maakt het erger.",
+     "De gids raadt juist een verse subagent of tweede sessie als reviewer aan, omdat die jouw redenering niet heeft gezien."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Reikwijdte van een zelfreview"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#review-against-your-spec",
+  "check": {
+   "en": "Look at how this project reviews Claude's work, against https://code.claude.com/docs/en/best-practices#review-against-your-spec . Inspect .claude/agents, .claude/skills and .claude/commands for review prompts, and CLAUDE.md for review rules. Flag any open-ended prompt like find all problems that lacks a spec reference or a skip style instruction, and propose a spec-scoped rewrite. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin Claude'un işini nasıl incelediğine https://code.claude.com/docs/en/best-practices#review-against-your-spec sayfasına göre bak. İnceleme prompt'ları için .claude/agents, .claude/skills ve .claude/commands, inceleme kuralları için CLAUDE.md dosyasını tara. Spec'e referans vermeyen ya da stili atla talimatı içermeyen her sorunu bul türü açık uçlu prompt'ları işaretle ve spec kapsamlı bir yeniden yazım öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Scope of a self-review"
+ },
+ {
+  "id": "bp-04",
+  "rev": 1,
+  "level": "master",
+  "topic": "permissions",
+  "concept": "permissions.plan-mode-shell",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You start a session in plan mode on an important repo and assume nothing can change until you approve the plan. What does Claude Code documentation say about that assumption?",
+    "options": [
+     "It is not fully safe: edits through file tools are usually blocked, but a shell command that runs during planning can change your files",
+     "It is safe: plan mode blocks every tool that writes, including shell commands, so nothing can change before you approve the plan",
+     "It is safe only if you also pass the --dangerously-skip-permissions flag, which turns planning into a sandboxed dry run"
+    ],
+    "why": [
+     "The permission modes page says file-tool edits are usually blocked until approval, but shell commands run while planning can still change files, depending on the session setup.",
+     "Plan mode lets Claude run shell commands to explore. They are not all blocked, so a command with side effects is possible.",
+     "That flag removes checks and would make planning less safe, not safer."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Önemli bir repoda oturumu plan modunda başlatıyorsun ve planı onaylayana kadar hiçbir şeyin değişemeyeceğini varsayıyorsun. Claude Code dokümantasyonu bu varsayım hakkında ne diyor?",
+    "options": [
+     "Tam güvenli değil: dosya araçlarıyla yapılan düzenlemeler genelde engellenir ama planlama sırasında çalışan bir shell komutu dosyalarını değiştirebilir",
+     "Güvenli: plan modu shell komutları dahil yazan her aracı engeller, bu yüzden planı onaylayana kadar hiçbir şey değişemez",
+     "Yalnızca --dangerously-skip-permissions bayrağını da verirsen güvenli, çünkü bu bayrak planlamayı korumalı bir deneme çalıştırmasına çevirir"
+    ],
+    "why": [
+     "İzin modları sayfası, dosya aracı düzenlemelerinin onaya kadar genelde engellendiğini ama planlama sırasında çalışan shell komutlarının oturum ayarına göre dosyaları yine de değiştirebileceğini söyler.",
+     "Plan modu Claude'un keşif için shell komutu çalıştırmasına izin verir. Hepsi engellenmez, yan etkili bir komut mümkündür.",
+     "Bu bayrak kontrolleri kaldırır, planlamayı daha güvenli değil daha riskli yapar."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Plan mode ve shell komutları",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je start een sessie in plan mode op een belangrijke repo en gaat ervan uit dat niets kan veranderen totdat je het plan goedkeurt. Wat zegt de Claude Code-documentatie over die aanname?",
+    "options": [
+     "Het is niet helemaal veilig: bewerkingen via bestandstools worden meestal geblokkeerd, maar een shell-commando dat tijdens het plannen draait kan je bestanden wijzigen",
+     "Het is veilig: plan mode blokkeert elke tool die schrijft, ook shell-commando's, dus er kan niets veranderen voordat je het plan goedkeurt",
+     "Het is alleen veilig als je ook de vlag --dangerously-skip-permissions meegeeft, die plannen verandert in een afgeschermde proefrun"
+    ],
+    "why": [
+     "De pagina over permission modes zegt dat bewerkingen via bestandstools meestal worden geblokkeerd tot goedkeuring, maar dat shell-commando's tijdens het plannen bestanden nog steeds kunnen wijzigen, afhankelijk van de sessie-instelling.",
+     "Plan mode laat Claude shell-commando's uitvoeren om te verkennen. Ze worden niet allemaal geblokkeerd, dus een commando met bijwerkingen is mogelijk.",
+     "Die vlag haalt controles weg en maakt plannen minder veilig, niet veiliger."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Plan mode en shell-commando's"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode",
+  "check": {
+   "en": "Review how plan mode is set up here, per https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode . Check .claude/settings.json and settings.local.json for defaultMode, useAutoModeDuringPlan, permissions.allow entries for Bash, and any sandbox settings. Report whether a shell command could change files while planning, and propose deny or ask rules for risky commands such as rm, git checkout and sed -i. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Burada plan modunun nasıl kurulduğunu https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode sayfasına göre incele. .claude/settings.json ve settings.local.json içinde defaultMode, useAutoModeDuringPlan, Bash için permissions.allow girdileri ve sandbox ayarlarına bak. Planlama sırasında bir shell komutunun dosyaları değiştirip değiştiremeyeceğini raporla ve rm, git checkout, sed -i gibi riskli komutlar için deny veya ask kuralları öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Plan mode and shell commands"
+ },
+ {
+  "id": "bp-05",
+  "rev": 1,
+  "level": "driver",
+  "topic": "sessions",
+  "concept": "sessions.rewind-limits",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "Claude ran a Bash script that rewrote several config files you had not asked it to touch. You run /rewind expecting the files back, but they stay changed. Why?",
+    "options": [
+     "Files that only Bash commands changed are not tracked by checkpoints, so use version control such as git to revert them",
+     "Rewind only works within the first 10 prompts of a session",
+     "Rewind restores conversation only and never files"
+    ],
+    "why": [
+     "The checkpointing page says a file that only Bash commands changed is not tracked and stays as it is. Checkpoints work alongside git, not instead of it.",
+     "There is no 10 prompt limit. Claude Code keeps snapshots for the 100 most recent checkpoints.",
+     "Rewind can restore code, conversation or both, but only for files edited with Claude's file tools."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude, dokunmasını istemediğin birkaç yapılandırma dosyasını yeniden yazan bir Bash betiği çalıştırdı. Dosyaların geri gelmesini bekleyerek /rewind çalıştırıyorsun ama dosyalar değişmiş kalıyor. Neden?",
+    "options": [
+     "Yalnızca Bash komutlarının değiştirdiği dosyalar checkpoint'lerce izlenmez, bu yüzden onları geri almak için git gibi sürüm kontrolü kullan",
+     "Rewind yalnızca bir oturumun ilk 10 prompt'unda çalışır",
+     "Rewind yalnızca konuşmayı geri yükler, dosyaları asla"
+    ],
+    "why": [
+     "Checkpoint sayfası, yalnızca Bash komutlarının değiştirdiği bir dosyanın izlenmediğini ve olduğu gibi kaldığını söyler. Checkpoint'ler git'in yerine değil yanında çalışır.",
+     "10 prompt sınırı yok. Claude Code en son 100 checkpoint için anlık kopya tutar.",
+     "Rewind kodu, konuşmayı ya da ikisini geri yükleyebilir ama yalnızca Claude'un dosya araçlarıyla düzenlediği dosyalar için."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "/rewind'ın sınırları",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Claude draaide een Bash-script dat meerdere configbestanden herschreef die je niet had gevraagd aan te raken. Je voert /rewind uit in de verwachting dat de bestanden terugkomen, maar ze blijven gewijzigd. Waarom?",
+    "options": [
+     "Bestanden die alleen door Bash-commando's zijn gewijzigd worden niet door checkpoints bijgehouden, dus draai ze terug met versiebeheer zoals git",
+     "Rewind werkt alleen binnen de eerste 10 prompts van een sessie",
+     "Rewind herstelt alleen het gesprek en nooit bestanden"
+    ],
+    "why": [
+     "De checkpointing-pagina zegt dat een bestand dat alleen door Bash-commando's is gewijzigd niet wordt bijgehouden en blijft zoals het is. Checkpoints werken naast git, niet in plaats ervan.",
+     "Er is geen limiet van 10 prompts. Claude Code bewaart snapshots van de 100 meest recente checkpoints.",
+     "Rewind kan code, gesprek of beide herstellen, maar alleen voor bestanden die met Claudes bestandstools zijn bewerkt."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Grenzen van /rewind"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked",
+  "check": {
+   "en": "Check how safe rewind is in this project, per https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked . Look at .claude/settings.json and settings.local.json for Bash allow rules that write files (sed -i, tee, redirects, rm, mv), hooks that modify files, and whether the repo has a clean git state habit (pre-commit hooks, .gitignore for build output). Propose where I should commit before risky stretches. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projede rewind'in ne kadar güvenli olduğunu https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked sayfasına göre kontrol et. .claude/settings.json ve settings.local.json içinde dosya yazan Bash allow kurallarına (sed -i, tee, yönlendirme, rm, mv), dosya değiştiren hook'lara ve repoda temiz git durumu alışkanlığı olup olmadığına (pre-commit hook'ları, build çıktısı için .gitignore) bak. Riskli aşamalardan önce nerede commit atmam gerektiğini öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Limits of /rewind"
+ },
+ {
+  "id": "bp-06",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "sessions",
+  "concept": "sessions.clear-between-tasks",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "In one session you fixed a CSS bug, then wrote a migration, then started on an unrelated email template. Replies feel slower and usage climbs. What does Claude Code guidance suggest between unrelated tasks?",
+    "options": [
+     "Run /clear, so the next task does not keep re-reading and paying for the previous tasks' history",
+     "Keep going, because auto-compaction means history never costs anything",
+     "Close the terminal and reopen it, which is the only way to reset context"
+    ],
+    "why": [
+     "The guide says every request sends the whole conversation, so unrelated tasks are re-read every turn. /clear between unrelated tasks costs nothing and avoids that.",
+     "Auto-compaction prevents running out of context, but you still pay for context you do not need, at full price once the cache expires.",
+     "Reopening works but is unnecessary. /clear starts over in place, and /clear with a name lets you return to the old session later."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Tek oturumda önce bir CSS hatası düzelttin, sonra bir migration yazdın, sonra ilgisiz bir e-posta şablonuna başladın. Cevaplar yavaşlıyor ve kullanım artıyor. Claude Code rehberi ilgisiz işler arasında ne öneriyor?",
+    "options": [
+     "/clear çalıştır, böylece sıradaki iş önceki işlerin geçmişini yeniden okumaya ve ödemeye devam etmez",
+     "Devam et, çünkü otomatik compact sayesinde geçmiş hiçbir maliyet yaratmaz",
+     "Terminali kapatıp yeniden aç, bağlamı sıfırlamanın tek yolu bu"
+    ],
+    "why": [
+     "Rehber, her isteğin tüm konuşmayı gönderdiğini, bu yüzden ilgisiz işlerin her turda yeniden okunduğunu söyler. İlgisiz işler arasında /clear ücretsizdir ve bunu önler.",
+     "Otomatik compact bağlamın dolmasını önler ama ihtiyacın olmayan bağlam için yine ödersin, cache bitince tam fiyattan.",
+     "Yeniden açmak işe yarar ama gereksizdir. /clear yerinde sıfırlar, ad verirsen eski oturuma sonra dönebilirsin."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Görevler arasında bağlamı temizleme",
+    "machine": true
+   },
+   "nl": {
+    "stem": "In één sessie loste je een CSS-bug op, schreef je een migratie en begon je aan een niet-gerelateerd e-mailsjabloon. Antwoorden voelen trager en het verbruik loopt op. Wat adviseert de Claude Code-richtlijn tussen niet-gerelateerde taken?",
+    "options": [
+     "Voer /clear uit, zodat de volgende taak de geschiedenis van eerdere taken niet steeds opnieuw leest en betaalt",
+     "Ga gewoon door, want door auto-compaction kost geschiedenis nooit iets",
+     "Sluit de terminal en open hem opnieuw, de enige manier om de context te resetten"
+    ],
+    "why": [
+     "De gids zegt dat elk verzoek het hele gesprek meestuurt, dus niet-gerelateerde taken worden elke beurt opnieuw gelezen. /clear tussen niet-gerelateerde taken kost niets en voorkomt dat.",
+     "Auto-compaction voorkomt dat je context opraakt, maar je betaalt nog steeds voor context die je niet nodig hebt, tegen volle prijs zodra de cache verlopen is.",
+     "Opnieuw openen werkt maar is onnodig. /clear begint ter plekke opnieuw, en met /clear plus een naam kun je later naar de oude sessie terug."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Context wissen tussen taken"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down",
+  "check": {
+   "en": "Check how this project's sessions tend to accumulate context, per https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down . Look at CLAUDE.md and .claude/settings.json for a long always-loaded context (large CLAUDE.md, many rules without paths, many MCP servers), and at hooks or skills that mention /clear or /compact. Suggest where a /clear habit or a trimmed context would help. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projedeki oturumların bağlamı nasıl biriktirdiğini https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down sayfasına göre kontrol et. CLAUDE.md ve .claude/settings.json içinde uzun, her zaman yüklenen bağlam (büyük CLAUDE.md, paths olmayan çok kural, çok sayıda MCP sunucusu) ve /clear ya da /compact'tan bahseden hook veya skill'lere bak. /clear alışkanlığı veya kısaltılmış bağlamın nerede işe yarayacağını öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Clearing context between tasks"
+ },
+ {
+  "id": "bp-07",
+  "rev": 1,
+  "level": "driver",
+  "topic": "workflows",
+  "concept": "workflows.interview-spec",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You want to add rate limiting but have not decided per-user versus per-key limits or what happens to excess requests. You type \"add rate limiting\" and get something you did not want. What does Claude Code guidance suggest instead?",
+    "options": [
+     "Ask Claude to interview you until it could write the spec, save it to SPEC.md, then build from it in a fresh session",
+     "Write a longer prompt guessing every detail up front before talking to Claude",
+     "Let Claude pick the design, then correct it five times in the same session"
+    ],
+    "why": [
+     "The guide shows exactly this: have Claude interview you with multiple-choice questions, write SPEC.md, then start a fresh session with a clean context and a written definition of done.",
+     "You do not have to work everything out before prompting. Guessing undecided details just bakes in guesses.",
+     "Repeated corrections pile failed attempts into the context. The guide advises a fresh start with a better prompt."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Rate limiting eklemek istiyorsun ama kullanıcı başına mı anahtar başına mı olacağına ve limit aşımında ne olacağına karar vermedin. \"rate limiting ekle\" yazıyorsun ve istemediğin bir sonuç alıyorsun. Claude Code rehberi bunun yerine ne öneriyor?",
+    "options": [
+     "Claude'dan spec'i yazabilecek hale gelene kadar sana sorular sorarak seni röportaj gibi dinlemesini iste, SPEC.md'ye kaydettir, sonra yeni bir oturumda ondan inşa et",
+     "Claude'la konuşmadan önce her ayrıntıyı tahmin eden daha uzun bir prompt yaz",
+     "Tasarımı Claude seçsin, sonra aynı oturumda beş kez düzelt"
+    ],
+    "why": [
+     "Rehber tam bunu gösterir: Claude çoktan seçmeli sorularla sana mülakat yapar, SPEC.md'yi yazar, sonra temiz bağlam ve yazılı bir bitti tanımıyla yeni oturum başlar.",
+     "Prompt yazmadan önce her şeyi çözmek zorunda değilsin. Karar verilmemiş ayrıntıları tahmin etmek tahminleri koda gömer.",
+     "Tekrarlı düzeltmeler başarısız denemeleri bağlamda biriktirir. Rehber daha iyi bir prompt'la yeniden başlamayı önerir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Önce röportaj, sonra spec",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je wilt rate limiting toevoegen maar hebt nog niet besloten tussen limieten per gebruiker of per sleutel, of wat er met overtollige verzoeken gebeurt. Je typt \"voeg rate limiting toe\" en krijgt iets wat je niet wilde. Wat adviseert de Claude Code-richtlijn in plaats daarvan?",
+    "options": [
+     "Vraag Claude je te interviewen tot het de spec kan schrijven, bewaar die in SPEC.md en bouw er daarna vanuit in een verse sessie",
+     "Schrijf vooraf een langere prompt waarin je elk detail raadt, voordat je met Claude praat",
+     "Laat Claude het ontwerp kiezen en corrigeer het vijf keer in dezelfde sessie"
+    ],
+    "why": [
+     "De gids toont precies dit: laat Claude je interviewen met meerkeuzevragen, SPEC.md schrijven en start dan een verse sessie met een schone context en een opgeschreven definitie van klaar.",
+     "Je hoeft niet alles uit te zoeken voordat je prompt. Onbeslist gebleven details raden bakt alleen gokken in.",
+     "Herhaalde correcties stapelen mislukte pogingen in de context. De gids raadt een frisse start met een betere prompt aan."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Eerst interview, dan spec"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first",
+  "check": {
+   "en": "Look for how this project captures requirements before building, per https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first . Check for a SPEC.md, docs/specs, ADRs or issue templates, and CLAUDE.md lines about planning or specs. List features in recent branches or TODO files that have no written spec, and propose a short interview prompt for one of them. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin geliştirmeden önce gereksinimleri nasıl yakaladığına https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first sayfasına göre bak. SPEC.md, docs/specs, ADR'ler veya issue şablonları ile CLAUDE.md içindeki planlama ya da spec satırlarını ara. Son branch'lerdeki veya TODO dosyalarındaki yazılı spec'i olmayan özellikleri listele ve bunlardan biri için kısa bir mülakat prompt'u öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Interview first, then spec"
+ },
+ {
+  "id": "bp-08",
+  "rev": 1,
+  "level": "driver",
+  "topic": "workflows",
+  "concept": "workflows.pr-session",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "Claude opened a pull request for you with gh pr create last week. Reviewers have commented, and you want the session that made it back. What does Claude Code documentation suggest?",
+    "options": [
+     "Run claude --from-pr with the PR number, which opens the session picker filtered to sessions linked to that PR",
+     "Run claude --continue, which always reopens the session behind your latest PR",
+     "Start a new session and paste the PR description, since sessions are never linked to PRs"
+    ],
+    "why": [
+     "Claude Code links the session to the PR when Claude creates it with gh pr create. claude --from-pr 1234 opens the picker filtered to those sessions.",
+     "claude --continue resumes the most recent session in the current directory, which may be unrelated to that PR.",
+     "Sessions are linked when Claude creates the PR, so you do not have to rebuild the context by hand."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude geçen hafta gh pr create ile senin için bir pull request açtı. Gözden geçirenler yorum yaptı ve PR'ı üreten oturumu geri istiyorsun. Claude Code dokümantasyonu ne öneriyor?",
+    "options": [
+     "PR numarasıyla claude --from-pr çalıştır, bu PR'a bağlı oturumlara filtrelenmiş oturum seçiciyi açar",
+     "claude --continue çalıştır, bu her zaman son PR'ının arkasındaki oturumu açar",
+     "Yeni oturum aç ve PR açıklamasını yapıştır, çünkü oturumlar PR'lara hiç bağlanmaz"
+    ],
+    "why": [
+     "Claude Code, Claude PR'ı gh pr create ile açtığında oturumu PR'a bağlar. claude --from-pr 1234 seçiciyi bu oturumlara filtreler.",
+     "claude --continue, geçerli dizindeki en son oturumu açar ve bu o PR ile ilgisiz olabilir.",
+     "Claude PR'ı açtığında oturum bağlanır, bu yüzden bağlamı elle yeniden kurmana gerek yok."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Bir PR'dan oturumu sürdürme",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Claude opende vorige week met gh pr create een pull request voor je. Reviewers hebben commentaar gegeven en je wilt de sessie die het maakte terug. Wat stelt de Claude Code-documentatie voor?",
+    "options": [
+     "Voer claude --from-pr uit met het PR-nummer, wat de sessiekiezer opent gefilterd op sessies die aan die PR zijn gekoppeld",
+     "Voer claude --continue uit, wat altijd de sessie achter je laatste PR heropent",
+     "Start een nieuwe sessie en plak de PR-beschrijving, want sessies zijn nooit aan PR's gekoppeld"
+    ],
+    "why": [
+     "Claude Code koppelt de sessie aan de PR wanneer Claude hem met gh pr create maakt. claude --from-pr 1234 opent de kiezer gefilterd op die sessies.",
+     "claude --continue hervat de meest recente sessie in de huidige map, die niets met die PR te maken hoeft te hebben.",
+     "Sessies worden gekoppeld wanneer Claude de PR maakt, dus je hoeft de context niet met de hand opnieuw op te bouwen."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Een sessie hervatten vanuit een PR"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/common-workflows#create-pull-requests",
+  "check": {
+   "en": "Check this project's PR flow against https://code.claude.com/docs/en/common-workflows#create-pull-requests . Verify gh (or glab) is installed and authenticated without showing tokens, look for .github/pull_request_template.md, and look in CLAUDE.md and .claude/settings.json for commit or PR rules and git permission entries. List gaps and propose a short CLAUDE.md section for branch, commit and PR conventions. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin PR akışını https://code.claude.com/docs/en/common-workflows#create-pull-requests sayfasına göre kontrol et. gh (veya glab) kurulu ve oturum açık mı bak, token gösterme. .github/pull_request_template.md dosyasını ara ve CLAUDE.md ile .claude/settings.json içinde commit veya PR kuralları ve git izin girdilerine bak. Eksikleri listele ve branch, commit ve PR kuralları için kısa bir CLAUDE.md bölümü öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Resuming a session from a PR"
+ },
+ {
+  "id": "bp-09",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "workflows",
+  "concept": "workflows.specific-prompt",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You type \"fix the login bug\" and Claude changes the wrong module. Which prompt does Claude Code guidance recommend instead?",
+    "options": [
+     "Say what users see, where to look, and what fixed means, for example login fails after session timeout, check token refresh in src/auth/, write a failing test first",
+     "Fix the login bug. Be thorough, think step by step, and do not make mistakes, because a firm tone and general care make Claude find the right cause",
+     "Fix the login bug. IMPORTANT: choose the correct module, and write IMPORTANT in capitals so Claude does not touch any other file"
+    ],
+    "why": [
+     "The guide says naming the file, describing the symptom and stating what fixed looks like usually saves a round of corrections.",
+     "Phrases like be thorough or think step by step are ordinary prompt text. They add no information about where the bug is.",
+     "Emphasis does not tell Claude which module you mean. Specific information does."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "\"login hatasını düzelt\" yazıyorsun ve Claude yanlış modülü değiştiriyor. Claude Code rehberi bunun yerine hangi prompt'u öneriyor?",
+    "options": [
+     "Kullanıcıların ne gördüğünü, nereye bakılacağını ve düzelmiş olmanın ne demek olduğunu söyle, örneğin oturum zaman aşımından sonra giriş başarısız, src/auth/ içindeki token yenilemeye bak, önce başarısız bir test yaz",
+     "Login hatasını düzelt. Titiz ol, adım adım düşün ve hata yapma, çünkü kararlı bir ton ve genel özen Claude'un doğru nedeni bulmasını sağlar",
+     "Login hatasını düzelt. IMPORTANT: doğru modülü seç ve IMPORTANT'ı büyük harfle yaz ki Claude başka hiçbir dosyaya dokunmasın"
+    ],
+    "why": [
+     "Rehber, dosyayı adlandırmanın, belirtiyi tarif etmenin ve düzelmiş halin neye benzediğini söylemenin genelde bir düzeltme turunu kazandırdığını söyler.",
+     "Titiz ol ya da adım adım düşün gibi ifadeler sıradan prompt metnidir. Hatanın nerede olduğu hakkında bilgi eklemezler.",
+     "Vurgu Claude'a hangi modülü kastettiğini söylemez. Bunu somut bilgi söyler."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Spesifik prompt'lar",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je typt \"fix de loginbug\" en Claude wijzigt de verkeerde module. Welke prompt raadt de Claude Code-richtlijn in plaats daarvan aan?",
+    "options": [
+     "Zeg wat gebruikers zien, waar je moet kijken en wat opgelost betekent, bijvoorbeeld inloggen mislukt na sessie-timeout, kijk naar token-refresh in src/auth/, schrijf eerst een falende test",
+     "Fix de loginbug. Wees grondig, denk stap voor stap en maak geen fouten, want een stevige toon en algemene zorgvuldigheid laten Claude de juiste oorzaak vinden",
+     "Fix de loginbug. IMPORTANT: kies de juiste module, en schrijf IMPORTANT in hoofdletters zodat Claude geen ander bestand aanraakt"
+    ],
+    "why": [
+     "De gids zegt dat het benoemen van het bestand, het beschrijven van het symptoom en aangeven hoe opgelost eruitziet meestal een correctieronde bespaart.",
+     "Uitdrukkingen als wees grondig of denk stap voor stap zijn gewone prompttekst. Ze voegen geen informatie toe over waar de bug zit.",
+     "Nadruk vertelt Claude niet welke module je bedoelt. Specifieke informatie wel."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Specifieke prompts"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#write-a-specific-prompt",
+  "check": {
+   "en": "Look at how prompts and tasks are described in this project, per https://code.claude.com/docs/en/best-practices#write-a-specific-prompt . Inspect issue templates, .claude/commands and .claude/skills for vague prompts such as fix the bug that name no file, symptom or success check, and CLAUDE.md for the repro and test commands a good prompt could point to. Propose a better template with symptom, location and definition of fixed. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projede prompt ve görevlerin nasıl tarif edildiğine https://code.claude.com/docs/en/best-practices#write-a-specific-prompt sayfasına göre bak. Issue şablonlarını, .claude/commands ve .claude/skills dosyalarını dosya, belirti veya başarı kontrolü belirtmeyen belirsiz prompt'lar (örneğin hatayı düzelt) için, CLAUDE.md'yi de iyi bir prompt'un işaret edebileceği repro ve test komutları için tara. Belirti, konum ve düzelmiş tanımı içeren daha iyi bir şablon öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  },
+  "conceptTitle": "Specific prompts"
+ },
+ {
+  "id": "bp-10",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "permissions",
+  "concept": "permissions.bash-arguments",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A team wants Claude to fetch only from GitHub, so it adds the allow rule Bash(curl http://github.com/*). Why is this a weak control?",
+    "options": [
+     "Argument patterns are fragile: curl -X GET http://github.com/... or an https URL does not match, and variables or redirects get around it",
+     "Allow rules for curl are ignored completely, so the rule never has any effect",
+     "The rule works, but only when Claude Code runs in auto mode"
+    ],
+    "why": [
+     "The docs warn that Bash patterns constraining arguments are fragile and suggest deny rules for curl/wget plus WebFetch(domain:...) or a sandbox allowlist.",
+     "Allow rules for curl do work; the problem is what they fail to match.",
+     "Matching does not depend on the permission mode."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir ekip Claude'un yalnızca GitHub'dan veri çekmesini istiyor ve Bash(curl http://github.com/*) allow kuralını ekliyor. Bu neden zayıf bir kontrol?",
+    "options": [
+     "Argüman desenleri kırılgandır: curl -X GET http://github.com/... veya bir https URL'si eşleşmez; değişkenler ve yönlendirmeler de kuralı aşar",
+     "curl için allow kuralları tamamen yok sayılır, kural hiçbir etki yapmaz",
+     "Kural çalışır, ama yalnızca Claude Code auto modda çalışırken"
+    ],
+    "why": [
+     "Doküman, komut argümanlarını kısıtlamaya çalışan Bash desenlerinin kırılgan olduğunu söyler; curl/wget için deny kuralı ile WebFetch(domain:...) kullanmayı ve sandbox ağ allowlist'i ile birleştirmeyi önerir.",
+     "curl için allow kuralları çalışır; sorun, neleri eşleştirmediğidir.",
+     "Eşleşme izin moduna bağlı değildir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Bash argüman desenleri kırılgandır",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een team wil dat Claude alleen van GitHub ophaalt en voegt de allow-regel Bash(curl http://github.com/*) toe. Waarom is dit een zwakke controle?",
+    "options": [
+     "Argumentpatronen zijn kwetsbaar: curl -X GET http://github.com/... of een https-URL komt niet overeen, en variabelen of redirects omzeilen de regel",
+     "Allow-regels voor curl worden volledig genegeerd, dus de regel heeft nooit effect",
+     "De regel werkt, maar alleen wanneer Claude Code in auto mode draait"
+    ],
+    "why": [
+     "De docs waarschuwen dat Bash-patronen die argumenten beperken kwetsbaar zijn en raden deny-regels voor curl/wget plus WebFetch(domain:...) of een sandbox-allowlist aan.",
+     "Allow-regels voor curl werken wel; het probleem is wat ze niet matchen.",
+     "Matching hangt niet af van de permission mode."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Bash-argumentpatronen zijn kwetsbaar"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permissions#bash",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Look in .claude/settings.json, .claude/settings.local.json and ~/.claude/settings.json for Bash allow rules that pin a URL, domain or other argument (curl, wget, gh api, ssh). Never print secret values, only key names. Reference: https://code.claude.com/docs/en/permissions#bash . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. .claude/settings.json, .claude/settings.local.json ve ~/.claude/settings.json içinde URL, alan adı veya başka bir argümanı sabitleyen Bash allow kurallarını (curl, wget, gh api, ssh) bul. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/permissions#bash . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Bash argument patterns are fragile"
+ },
+ {
+  "id": "bp-11",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "permissions",
+  "concept": "permissions.claudeignore",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A developer lists .env and secrets/ in a .claudeignore file at the repo root and assumes Claude can no longer read them. What is the situation?",
+    "options": [
+     "The file has no effect; the entries must become Read deny rules such as Read(./.env) and Read(./secrets/**)",
+     "It works like .gitignore, so Claude skips those paths in every tool",
+     "It works only for Grep and Glob, not for the Read tool"
+    ],
+    "why": [
+     "The docs state .claudeignore has no effect and tell you to move its entries into Read deny rules.",
+     "Claude Code does not read .claudeignore at all.",
+     "It is not honored by any tool."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir geliştirici repo kökündeki .claudeignore dosyasına .env ve secrets/ yazıyor ve Claude'un artık bunları okuyamayacağını varsayıyor. Durum nedir?",
+    "options": [
+     "Dosyanın etkisi yoktur; girdiler Read(./.env) ve Read(./secrets/**) gibi Read deny kurallarına taşınmalıdır",
+     "Tıpkı .gitignore gibi çalışır, Claude bu yolları her araçta atlar",
+     "Yalnızca Grep ve Glob için çalışır, Read aracı için değil"
+    ],
+    "why": [
+     "Doküman, .claudeignore'un etkisi olmadığını ve girdilerin Read deny kurallarına taşınması gerektiğini söyler.",
+     "Claude Code .claudeignore dosyasını hiç okumaz.",
+     "Hiçbir araç tarafından dikkate alınmaz."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Read deny kuralları, .claudeignore değil",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een ontwikkelaar zet .env en secrets/ in een .claudeignore-bestand in de root van de repo en gaat ervan uit dat Claude ze niet meer kan lezen. Wat is de situatie?",
+    "options": [
+     "Het bestand heeft geen effect; de regels moeten Read-deny-regels worden, zoals Read(./.env) en Read(./secrets/**)",
+     "Het werkt zoals .gitignore, dus Claude slaat die paden over in elke tool",
+     "Het werkt alleen voor Grep en Glob, niet voor de Read-tool"
+    ],
+    "why": [
+     "De docs stellen dat .claudeignore geen effect heeft en zeggen de regels naar Read-deny-regels te verplaatsen.",
+     "Claude Code leest .claudeignore helemaal niet.",
+     "Geen enkele tool houdt er rekening mee."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Read-deny-regels, geen .claudeignore"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permissions#read-and-edit",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Check whether a .claudeignore file exists, and whether permissions.deny in the settings files holds Read(...) rules for .env files, key files and credential folders. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/permissions#read-and-edit . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Bir .claudeignore dosyası var mı ve ayar dosyalarındaki permissions.deny, .env dosyaları, anahtar dosyaları ve kimlik bilgisi klasörleri için Read(...) kuralları içeriyor mu kontrol et. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/permissions#read-and-edit . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Read deny rules, not .claudeignore"
+ },
+ {
+  "id": "bp-12",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "permissions",
+  "concept": "permissions.wildcard-position",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A team wants Claude to run any git log variant without asking, but never other git commands. Which allow rule fits?",
+    "options": [
+     "Bash(git log *)",
+     "Bash(git *)",
+     "Bash(git * log)"
+    ],
+    "why": [
+     "Everything before the first * is matched as written, so only git log commands are allowed.",
+     "Bash(git *) allows every git command, including push and reset.",
+     "A * before the subcommand makes the rule match unintended commands; Claude Code warns about it at startup."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir ekip Claude'un her git log varyantını sormadan çalıştırmasını ama başka git komutlarını çalıştırmamasını istiyor. Hangi allow kuralı uygun?",
+    "options": [
+     "Bash(git log *)",
+     "Bash(git *)",
+     "Bash(git * log)"
+    ],
+    "why": [
+     "İlk *'tan önceki her şey yazıldığı gibi eşleştirilir, bu yüzden yalnızca git log komutlarına izin verilir.",
+     "Bash(git *) push ve reset dahil her git komutuna izin verir.",
+     "Alt komuttan önce * koymak kuralın istenmeyen komutlarla eşleşmesine yol açar; Claude Code bu tür kurallar için başlangıçta uyarır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Joker karakter nereye konur",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een team wil dat Claude elke git log-variant zonder te vragen uitvoert, maar nooit andere git-commando's. Welke allow-regel past?",
+    "options": [
+     "Bash(git log *)",
+     "Bash(git *)",
+     "Bash(git * log)"
+    ],
+    "why": [
+     "Alles vóór de eerste * wordt letterlijk gematcht, dus alleen git log-commando's zijn toegestaan.",
+     "Bash(git *) staat elk git-commando toe, inclusief push en reset.",
+     "Een * vóór het subcommando laat de regel ongewenste commando's matchen; Claude Code waarschuwt hiervoor bij het opstarten."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Waar het jokerteken staat"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permissions#wildcard-patterns",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. List every Bash allow rule in the settings files. Flag rules that end in a bare program wildcard such as Bash(git *), Bash(docker *), Bash(npm *), or put * before the subcommand. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/permissions#wildcard-patterns . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Ayar dosyalarındaki tüm Bash allow kurallarını listele. Bash(git *), Bash(docker *), Bash(npm *) gibi yalın program jokerli kuralları veya * işareti alt komuttan önce gelen kuralları işaretle. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/permissions#wildcard-patterns . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Where the wildcard goes"
+ },
+ {
+  "id": "bp-13",
+  "rev": 1,
+  "level": "master",
+  "topic": "permissions",
+  "concept": "permissions.runner-wrappers",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "The allow list contains Bash(devbox run *) so Claude can run project scripts. A reviewer says this quietly allows far more than scripts. Why?",
+    "options": [
+     "devbox run is not stripped as a wrapper, so the rule matches whatever follows run, including devbox run rm -rf .",
+     "Wildcards after run are ignored, so the rule matches nothing and Claude always prompts",
+     "The rule is limited to scripts defined in devbox.json"
+    ],
+    "why": [
+     "The docs say runners like devbox run, npx and docker exec execute their arguments as a command, so the rule covers any command after run.",
+     "The rule matches; it is not ignored.",
+     "Claude Code does not describe narrowing the rule by reading devbox.json; the docs say to write a specific rule such as Bash(devbox run npm test)."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Allow listesinde, Claude proje scriptlerini çalıştırsın diye Bash(devbox run *) var. Bir gözden geçirici bunun scriptlerden çok daha fazlasına sessizce izin verdiğini söylüyor. Neden?",
+    "options": [
+     "devbox run sarmalayıcı olarak soyulmaz, bu yüzden kural run'dan sonra gelen her şeyle eşleşir; devbox run rm -rf . dahil",
+     "run'dan sonraki joker karakterler yok sayılır, kural hiçbir şeyle eşleşmez ve Claude hep sorar",
+     "Kural yalnızca devbox.json'da tanımlı scriptlerle sınırlıdır"
+    ],
+    "why": [
+     "Doküman, devbox run, npx ve docker exec gibi çalıştırıcıların argümanlarını komut olarak çalıştırdığını, bu yüzden kuralın run'dan sonraki her komutu kapsadığını söyler.",
+     "Kural eşleşir, yok sayılmaz.",
+     "Doküman, kuralları daraltmak için devbox.json'un okunduğunu anlatmaz; böyle bir daraltma yoktur."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Allow kurallarında çalıştırıcı sarmalayıcılar",
+    "machine": true
+   },
+   "nl": {
+    "stem": "De allow-lijst bevat Bash(devbox run *) zodat Claude projectscripts kan uitvoeren. Een reviewer zegt dat dit stilletjes veel meer toestaat dan scripts. Waarom?",
+    "options": [
+     "devbox run wordt niet als wrapper weggestript, dus de regel matcht alles wat na run komt, inclusief devbox run rm -rf .",
+     "Jokertekens na run worden genegeerd, dus de regel matcht niets en Claude vraagt altijd",
+     "De regel is beperkt tot scripts die in devbox.json zijn gedefinieerd"
+    ],
+    "why": [
+     "De docs zeggen dat runners als devbox run, npx en docker exec hun argumenten als commando uitvoeren, dus de regel dekt elk commando na run.",
+     "De regel matcht; hij wordt niet genegeerd.",
+     "Claude Code beschrijft niet dat de regel wordt versmald door devbox.json te lezen; de docs zeggen een specifieke regel te schrijven zoals Bash(devbox run npm test)."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Runner-wrappers in allow-regels"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permissions#wrappers",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Search the Bash allow rules for runner prefixes such as devbox run, mise exec, direnv exec, npx, docker exec and make. Flag broad rules and propose narrower, specific commands. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/permissions#wrappers . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Bash allow kurallarında devbox run, mise exec, direnv exec, npx, docker exec ve make gibi çalıştırıcı önekleri ara. Geniş kuralları işaretle ve daha dar, belirli komutlar öner. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/permissions#wrappers . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Runner wrappers in allow rules"
+ },
+ {
+  "id": "bp-14",
+  "rev": 1,
+  "level": "master",
+  "topic": "hooks",
+  "concept": "hooks.vs-permission-rules",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A PreToolUse hook returns permissionDecision \"allow\" for npm publish. The project settings have a deny rule Bash(npm publish *). What happens?",
+    "options": [
+     "The deny rule still blocks the call; hook decisions do not bypass permission rules",
+     "The hook wins, because hooks run before rules are evaluated",
+     "Claude Code reports a conflict and asks the user to pick one"
+    ],
+    "why": [
+     "The docs say a matching deny rule blocks the call regardless of what a PreToolUse hook returns.",
+     "Hooks cannot override deny-first precedence, including managed deny rules.",
+     "There is no conflict prompt; deny simply holds."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir PreToolUse hook'u npm publish için permissionDecision \"allow\" döndürüyor. Proje ayarlarında Bash(npm publish *) deny kuralı var. Ne olur?",
+    "options": [
+     "Deny kuralı çağrıyı yine engeller; hook kararları izin kurallarını aşamaz",
+     "Hook kazanır, çünkü hook'lar kurallar değerlendirilmeden önce çalışır",
+     "Claude Code bir çakışma bildirir ve kullanıcıdan birini seçmesini ister"
+    ],
+    "why": [
+     "Doküman, eşleşen bir deny kuralının PreToolUse hook'u ne döndürürse döndürsün çağrıyı engellediğini söyler.",
+     "Hook'lar, yönetilen ayarlardaki deny kuralları dahil deny-first önceliğini aşamaz.",
+     "Çakışma sorusu yoktur; deny geçerli kalır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Hook'lar deny kurallarını aşamaz",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een PreToolUse-hook geeft permissionDecision \"allow\" terug voor npm publish. De projectinstellingen hebben een deny-regel Bash(npm publish *). Wat gebeurt er?",
+    "options": [
+     "De deny-regel blokkeert de aanroep nog steeds; hookbeslissingen omzeilen permissieregels niet",
+     "De hook wint, omdat hooks draaien voordat regels worden geëvalueerd",
+     "Claude Code meldt een conflict en vraagt de gebruiker er een te kiezen"
+    ],
+    "why": [
+     "De docs zeggen dat een passende deny-regel de aanroep blokkeert, ongeacht wat een PreToolUse-hook teruggeeft.",
+     "Hooks kunnen de deny-eerst-voorrang niet opheffen, ook niet voor managed deny-regels.",
+     "Er is geen conflictvraag; deny blijft gewoon gelden."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Hooks kunnen deny-regels niet overrulen"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Find every PreToolUse hook that returns allow decisions and compare them with the deny and ask rules in the settings files. Check that safety-critical commands are blocked by deny rules, not only by hook logic. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. allow kararı döndüren her PreToolUse hook'unu bul ve ayar dosyalarındaki deny ve ask kurallarıyla karşılaştır. Güvenlik açısından kritik komutların yalnızca hook mantığıyla değil, deny kurallarıyla da engellendiğini kontrol et. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Hooks cannot override deny rules"
+ },
+ {
+  "id": "bp-15",
+  "rev": 1,
+  "level": "driver",
+  "topic": "security",
+  "concept": "security.sandbox-limits",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A team turns on Bash sandboxing and then runs a cloned, unreviewed repository with Claude Code, expecting the sandbox to contain any malicious instructions. What does the documentation say?",
+    "options": [
+     "Sandboxing is not a security boundary: whoever controls the commands can have one rerun outside it, so use a container or VM for untrusted code",
+     "The sandbox is a hard boundary, so untrusted repositories are safe as long as it is on",
+     "The sandbox is only bypassed when the user passes --dangerously-skip-permissions"
+    ],
+    "why": [
+     "The docs warn that a malicious repository can get around the sandbox and recommend a container or virtual machine.",
+     "The docs explicitly say it is not a security boundary.",
+     "Reruns outside the sandbox can also be approved by auto mode or a matching allow rule."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir ekip Bash sandbox'ını açıp incelenmemiş, klonlanmış bir repoyu Claude Code ile çalıştırıyor ve sandbox'ın kötü niyetli talimatları kapsamasını bekliyor. Doküman ne diyor?",
+    "options": [
+     "Sandbox bir güvenlik sınırı değildir: komutları belirleyen biri, bir komutu sandbox dışında yeniden çalıştırtabilir; güvenilmeyen kod için konteyner veya VM kullan",
+     "Sandbox sert bir sınırdır, açık olduğu sürece güvenilmeyen repolar güvenlidir",
+     "Sandbox yalnızca kullanıcı --dangerously-skip-permissions verdiğinde aşılır"
+    ],
+    "why": [
+     "Doküman, kötü niyetli bir reponun sandbox'ı aşabileceğini söyler ve konteyner veya sanal makine önerir.",
+     "Doküman bunun bir güvenlik sınırı olmadığını açıkça söyler.",
+     "Sandbox dışında yeniden çalıştırma, auto mod, bypassPermissions modu veya eşleşen bir allow kuralıyla da onaylanabilir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Sandbox'ın sınırları",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een team zet Bash-sandboxing aan en draait daarna een gekloonde, niet-gereviewde repository met Claude Code, in de verwachting dat de sandbox kwaadaardige instructies insluit. Wat zegt de documentatie?",
+    "options": [
+     "Sandboxing is geen beveiligingsgrens: wie de commando's beheert kan er een buiten laten herstarten, dus gebruik een container of VM voor onvertrouwde code",
+     "De sandbox is een harde grens, dus onvertrouwde repositories zijn veilig zolang hij aan staat",
+     "De sandbox wordt alleen omzeild wanneer de gebruiker --dangerously-skip-permissions meegeeft"
+    ],
+    "why": [
+     "De docs waarschuwen dat een kwaadaardige repository de sandbox kan omzeilen en raden een container of virtuele machine aan.",
+     "De docs zeggen expliciet dat het geen beveiligingsgrens is.",
+     "Herstarts buiten de sandbox kunnen ook door auto mode of een passende allow-regel worden goedgekeurd."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Grenzen van de sandbox"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/sandboxing",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Check settings files for the sandbox key and note whether sandboxing is on. Check for a devcontainer or VM setup used for untrusted repos and for excluded commands or permitted unsandboxed runs. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/sandboxing . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Ayar dosyalarında sandbox anahtarını kontrol et ve sandbox'ın açık olup olmadığını belirt. Güvenilmeyen repolar için devcontainer veya VM kurulumu, dışlanan komutlar ve sandbox dışı çalıştırmaya izin olup olmadığına bak. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/sandboxing . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Limits of the sandbox"
+ },
+ {
+  "id": "bp-16",
+  "rev": 1,
+  "level": "driver",
+  "topic": "settings",
+  "concept": "settings.mcp-secrets",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A team commits .mcp.json with a remote server and pastes the API key straight into the headers value. What is the documented better practice?",
+    "options": [
+     "Reference the key as ${VAR} in .mcp.json and set the variable in each developer's environment",
+     "Rename the file to .mcp.local.json so it stays private",
+     "Keep the key in .mcp.json but add the file to deny rules"
+    ],
+    "why": [
+     "Variable expansion lets teams share configuration while keeping sensitive values like API keys out of the file.",
+     "The docs do not describe a .mcp.local.json file for this purpose.",
+     "The key would still sit inside the committed file; a deny rule does not remove it from the file, it only limits what Claude reads."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir ekip uzak sunuculu bir .mcp.json'u commit'liyor ve API anahtarını doğrudan headers değerine yapıştırıyor. Dokümandaki daha iyi uygulama nedir?",
+    "options": [
+     "Anahtarı .mcp.json'da ${VAR} olarak referansla ve değişkeni her geliştiricinin ortamında tanımla",
+     "Dosyayı .mcp.local.json olarak yeniden adlandır, böylece özel kalır",
+     "Anahtarı .mcp.json'da bırak ama dosyayı deny kurallarına ekle"
+    ],
+    "why": [
+     "Değişken genişletme, ekiplerin yapılandırmayı paylaşırken API anahtarı gibi hassas değerleri dosyanın dışında tutmasını sağlar.",
+     "Doküman bu amaçla bir .mcp.local.json dosyası tanımlamaz.",
+     "Anahtar yine commit'lenen dosyanın içinde kalır; deny kuralı onu dosyadan çıkarmaz, yalnızca Claude'un okumasını sınırlar."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Secret'lar .mcp.json içinde",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een team commit .mcp.json met een externe server en plakt de API-sleutel direct in de headers-waarde. Wat is de gedocumenteerde betere werkwijze?",
+    "options": [
+     "Verwijs naar de sleutel als ${VAR} in .mcp.json en stel de variabele in de omgeving van elke ontwikkelaar in",
+     "Hernoem het bestand naar .mcp.local.json zodat het privé blijft",
+     "Laat de sleutel in .mcp.json staan maar voeg het bestand toe aan deny-regels"
+    ],
+    "why": [
+     "Variabele-expansie laat teams configuratie delen terwijl gevoelige waarden zoals API-sleutels buiten het bestand blijven.",
+     "De docs beschrijven hiervoor geen .mcp.local.json-bestand.",
+     "De sleutel zou nog steeds in het gecommitte bestand staan; een deny-regel haalt hem niet uit het bestand, hij beperkt alleen wat Claude leest."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Geheimen in .mcp.json"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Inspect .mcp.json and the mcpServers entries for hard-coded tokens in env, headers or args. Propose ${VAR} references instead and list which servers are third-party. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. env, headers veya args içinde sabit yazılmış tokenlar için .mcp.json ve mcpServers girdilerini incele. Yerine ${VAR} referansları öner ve hangi sunucuların üçüncü taraf olduğunu listele. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Secrets in .mcp.json"
+ },
+ {
+  "id": "bp-17",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "basics",
+  "concept": "skills.manual-only",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You wrote a /deploy skill that pushes to production. You want it to run only when you type /deploy, never because Claude decided the moment was right. What do you set?",
+    "options": [
+     "disable-model-invocation: true in the skill's frontmatter",
+     "A stricter description so Claude rarely matches it",
+     "allowed-tools: Bash in the frontmatter"
+    ],
+    "why": [
+     "That field prevents Claude from loading the skill automatically, so only a manual /name call runs it.",
+     "A description only steers when Claude applies a skill; it does not forbid automatic use.",
+     "allowed-tools pre-approves tools once the skill is invoked; it does not control who invokes it."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Production'a push eden bir /deploy skill'i yazdın. Yalnızca sen /deploy yazınca çalışmasını, Claude'un uygun an diye kendi başına çalıştırmamasını istiyorsun. Neyi ayarlarsın?",
+    "options": [
+     "Skill'in frontmatter'ında disable-model-invocation: true",
+     "Claude'un nadiren eşleştireceği daha sıkı bir description",
+     "Frontmatter'da allowed-tools: Bash"
+    ],
+    "why": [
+     "Bu alan Claude'un skill'i otomatik yüklemesini engeller; yalnızca elle /ad çağrısı çalıştırır.",
+     "Description yalnızca Claude'un skill'i ne zaman uygulayacağını yönlendirir; otomatik kullanımı yasaklamaz.",
+     "allowed-tools, skill çağrılınca araçları önceden onaylar; kimin çağırabileceğini kontrol etmez."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Yalnızca elle çalışan skill'ler",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je schreef een /deploy-skill die naar productie pusht. Je wilt dat hij alleen draait wanneer jij /deploy typt, nooit omdat Claude vond dat het moment goed was. Wat stel je in?",
+    "options": [
+     "disable-model-invocation: true in de frontmatter van de skill",
+     "Een strengere description zodat Claude hem zelden matcht",
+     "allowed-tools: Bash in de frontmatter"
+    ],
+    "why": [
+     "Dat veld voorkomt dat Claude de skill automatisch laadt, dus alleen een handmatige /naam-aanroep voert hem uit.",
+     "Een description stuurt alleen wanneer Claude een skill toepast; het verbiedt automatisch gebruik niet.",
+     "allowed-tools keurt tools vooraf goed zodra de skill is aangeroepen; het bepaalt niet wie hem aanroept."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Skills alleen handmatig"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/skills#control-who-invokes-a-skill",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. List skills in .claude/skills and ~/.claude/skills and commands in .claude/commands. Flag side-effect workflows (deploy, publish, delete, migrate) whose frontmatter lacks disable-model-invocation: true. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/skills#control-who-invokes-a-skill . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Yan etkili iş akışları (deploy, publish, delete, migrate) için .claude/skills, ~/.claude/skills ve .claude/commands içindekileri listele; frontmatter'ında disable-model-invocation: true olmayanları işaretle. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/skills#control-who-invokes-a-skill . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Manual-only skills"
+ },
+ {
+  "id": "bp-18",
+  "rev": 1,
+  "level": "driver",
+  "topic": "agents",
+  "concept": "agents.subagent-tools",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A subagent definition for code review has no tools line in its frontmatter. The author assumes it is read-only because it only reviews. What is true?",
+    "options": [
+     "It inherits every tool available, including edit and shell tools, so a tools allowlist is needed to make it read-only",
+     "It gets read-only tools by default",
+     "It has no tools at all and can only answer from the prompt"
+    ],
+    "why": [
+     "When tools is omitted the subagent inherits every tool; list e.g. Read, Grep, Glob to restrict it.",
+     "Read-only is not the default.",
+     "Omitting the field does not remove tools."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Kod inceleme için bir subagent tanımında frontmatter'da tools satırı yok. Yazar yalnızca incelediği için salt okunur olduğunu varsayıyor. Doğru olan nedir?",
+    "options": [
+     "Kullanılabilir her aracı, düzenleme ve shell araçları dahil, miras alır; salt okunur yapmak için tools izin listesi gerekir",
+     "Varsayılan olarak salt okunur araçlar alır",
+     "Hiç aracı yoktur ve yalnızca prompt'tan cevap verebilir"
+    ],
+    "why": [
+     "tools atlanırsa subagent kullanılabilir her aracı miras alır; kısıtlamak için Read, Grep, Glob gibi bir liste ver.",
+     "Salt okunur varsayılan değildir.",
+     "Alanı atlamak araçları kaldırmaz."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Subagent tool erişimi",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een subagent-definitie voor code review heeft geen tools-regel in de frontmatter. De auteur gaat ervan uit dat hij alleen-lezen is omdat hij alleen reviewt. Wat klopt?",
+    "options": [
+     "Hij erft elke beschikbare tool, inclusief bewerk- en shell-tools, dus een tools-allowlist is nodig om hem alleen-lezen te maken",
+     "Hij krijgt standaard alleen-lezen tools",
+     "Hij heeft helemaal geen tools en kan alleen antwoorden vanuit de prompt"
+    ],
+    "why": [
+     "Als tools ontbreekt erft de subagent elke tool; som bijvoorbeeld Read, Grep, Glob op om hem te beperken.",
+     "Alleen-lezen is niet de standaard.",
+     "Het veld weglaten haalt geen tools weg."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Toolrechten van een subagent"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/sub-agents",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Read each file in .claude/agents and ~/.claude/agents. Flag agents without a tools or disallowedTools field and agents with permissionMode bypassPermissions. Propose minimal tool lists. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/sub-agents . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. .claude/agents ve ~/.claude/agents içindeki her dosyayı oku. tools veya disallowedTools alanı olmayan ve permissionMode'u bypassPermissions olan agent'ları işaretle. Minimal araç listeleri öner. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/sub-agents . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Subagent tool access"
+ },
+ {
+  "id": "bp-19",
+  "rev": 1,
+  "level": "master",
+  "topic": "hooks",
+  "concept": "hooks.json-output-level",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A PreToolUse hook prints {\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"no force push\"} at the top level of its JSON, exits 0, and the force push still runs. What is the likely cause?",
+    "options": [
+     "The fields belong inside hookSpecificOutput; at the top level they are silently ignored",
+     "JSON output is only read from hooks that exit with code 1",
+     "permissionDecision accepts only \"ask\", never \"deny\""
+    ],
+    "why": [
+     "The JSON parses, but misplaced fields are ignored without an error; claude --debug shows an unrecognized-keys message.",
+     "Exit 0 with JSON is the documented structured route; exit 1 is a non-blocking error.",
+     "\"deny\" is a valid value that cancels the call."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir PreToolUse hook'u JSON'unun üst seviyesine {\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"no force push\"} yazıyor, 0 ile çıkıyor ve force push yine de çalışıyor. Olası neden nedir?",
+    "options": [
+     "Alanlar hookSpecificOutput içinde olmalıdır; üst seviyede sessizce yok sayılırlar",
+     "JSON çıktısı yalnızca 1 koduyla çıkan hook'lardan okunur",
+     "permissionDecision yalnızca \"ask\" kabul eder, \"deny\" kabul etmez"
+    ],
+    "why": [
+     "JSON ayrıştırılır ama yanlış yerdeki alanlar hata verilmeden yok sayılır; claude --debug, tanınmayan anahtarlar için bir mesaj gösterir.",
+     "JSON ile 0 çıkışı belgelenmiş yapısal yoldur; 1 ile çıkış engellemeyen bir hatadır.",
+     "\"deny\" geçerli bir değerdir ve çağrıyı iptal eder."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Hook JSON alanları nereye aittir",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een PreToolUse-hook print {\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"no force push\"} op het hoogste niveau van zijn JSON, eindigt met exit 0 en de force push draait toch. Wat is de waarschijnlijke oorzaak?",
+    "options": [
+     "De velden horen binnen hookSpecificOutput; op het hoogste niveau worden ze stilzwijgend genegeerd",
+     "JSON-uitvoer wordt alleen gelezen van hooks die met exitcode 1 eindigen",
+     "permissionDecision accepteert alleen \"ask\", nooit \"deny\""
+    ],
+    "why": [
+     "De JSON wordt geparsed, maar verkeerd geplaatste velden worden zonder fout genegeerd; claude --debug toont een melding over onbekende sleutels.",
+     "Exit 0 met JSON is de gedocumenteerde gestructureerde route; exit 1 is een niet-blokkerende fout.",
+     "\"deny\" is een geldige waarde die de aanroep annuleert."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Waar hook-JSON-velden thuishoren"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/hooks-guide#fields-at-the-wrong-level",
+  "check": {
+   "en": "Read-only audit, do not edit, create or delete anything until I approve. Read every hook script and hooks entry in the settings files. Check that JSON output nests permissionDecision under hookSpecificOutput, and that blocking hooks use exit 2 or valid JSON. Never print secret values, only key names. Reference: https://code.claude.com/docs/en/hooks-guide#fields-at-the-wrong-level . Report each finding as file:line with a proposed change, then wait for my approval.",
+   "tr": "Salt okunur denetim: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Ayar dosyalarındaki her hook scriptini ve hooks girdisini oku. JSON çıktısının permissionDecision'ı hookSpecificOutput altına yerleştirdiğini ve engelleyen hook'ların exit 2 veya geçerli JSON kullandığını kontrol et. Gizli değerleri asla yazdırma, yalnızca anahtar adlarını göster. Kaynak: https://code.claude.com/docs/en/hooks-guide#fields-at-the-wrong-level . Her bulguyu dosya:satır ve önerilen değişiklikle raporla, sonra onayımı bekle."
+  },
+  "conceptTitle": "Where hook JSON fields belong"
+ },
+ {
+  "id": "bp-20",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "cicd",
+  "concept": "cicd.noninteractive-permissions",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A CI job runs claude -p \"Run the test suite and fix any failures\" with no other flags. The log shows Claude saying it could not run the tests or edit files. What is the cause and the right fix?",
+    "options": [
+     "Nobody can answer permission prompts in a non-interactive run, so calls that need approval are denied. Pre-approve what the job needs with --allowedTools, for example \"Bash,Read,Edit\"",
+     "Claude Code ignores -p when it runs in CI. Add a line to the prompt saying that Claude may run commands without asking",
+     "Claude Code only edits files in an interactive terminal, so the job must run the fixes with a separate script"
+    ],
+    "why": [
+     "In a Manual mode -p run a call that needs approval is denied unless something approves it. --allowedTools lets named tools run without a prompt.",
+     "-p is exactly how scripts run Claude Code. Permission behaviour comes from rules, modes and flags, not from wording in the prompt.",
+     "Non-interactive runs can edit files and run commands once those tools are allowed. The documentation example does exactly this with Bash, Read and Edit."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Bir CI işi hiçbir ek flag olmadan claude -p \"Run the test suite and fix any failures\" çalıştırıyor. Log'da Claude'un testleri çalıştıramadığını veya dosyaları düzenleyemediğini söylediği görünüyor. Neden ve doğru çözüm nedir?",
+    "options": [
+     "Etkileşimsiz bir çalıştırmada izin sorularını yanıtlayacak kimse yoktur, bu yüzden onay isteyen çağrılar reddedilir. İşin ihtiyacı olan araçları --allowedTools ile önceden onayla, örneğin \"Bash,Read,Edit\"",
+     "Claude Code, CI'da çalışırken -p'yi yok sayar. Prompt'a Claude'un sormadan komut çalıştırabileceğini söyleyen bir satır ekle",
+     "Claude Code dosyaları yalnızca etkileşimli bir terminalde düzenler, bu yüzden düzeltmeleri ayrı bir betikle yaptırmalısın"
+    ],
+    "why": [
+     "Manual modda bir -p çalıştırmasında onay gerektiren çağrı, onu onaylayan bir şey yoksa reddedilir. --allowedTools adı geçen araçların soru sorulmadan çalışmasını sağlar.",
+     "-p, betiklerin Claude Code'u çalıştırma biçimidir. İzin davranışı kurallardan, modlardan ve flag'lerden gelir, prompt'taki cümleden gelmez.",
+     "Araçlar izinli olduğunda etkileşimsiz çalıştırmalar da dosya düzenleyip komut çalıştırabilir. Dokümandaki örnek tam olarak Bash, Read ve Edit ile bunu yapar."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Etkileşimsiz çalıştırmalarda izinler",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een CI-job draait claude -p \"Run the test suite and fix any failures\" zonder andere vlaggen. In het log zegt Claude dat het de tests niet kon draaien of bestanden niet kon bewerken. Wat is de oorzaak en de juiste oplossing?",
+    "options": [
+     "Niemand kan permissievragen beantwoorden in een niet-interactieve run, dus aanroepen die goedkeuring nodig hebben worden geweigerd. Keur vooraf goed wat de job nodig heeft met --allowedTools, bijvoorbeeld \"Bash,Read,Edit\"",
+     "Claude Code negeert -p wanneer het in CI draait. Voeg een regel aan de prompt toe die zegt dat Claude commando's zonder te vragen mag uitvoeren",
+     "Claude Code bewerkt bestanden alleen in een interactieve terminal, dus de job moet de fixes met een apart script uitvoeren"
+    ],
+    "why": [
+     "In een -p-run in Manual mode wordt een aanroep die goedkeuring nodig heeft geweigerd tenzij iets hem goedkeurt. --allowedTools laat genoemde tools zonder vraag draaien.",
+     "-p is precies hoe scripts Claude Code draaien. Permissiegedrag komt uit regels, modes en vlaggen, niet uit formuleringen in de prompt.",
+     "Niet-interactieve runs kunnen bestanden bewerken en commando's uitvoeren zodra die tools zijn toegestaan. Het voorbeeld in de documentatie doet precies dit met Bash, Read en Edit."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Permissies in niet-interactieve runs"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/headless#auto-approve-tools",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: a CI job runs claude -p and Claude is denied tools. Docs: https://code.claude.com/docs/en/headless#auto-approve-tools Inspect only: CI workflow or script files that call claude -p, and .claude/settings.json permissions.allow. Look for --allowedTools or --permission-mode and note which tools the job needs but lacks. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: CI işi claude -p çalıştırıyor ve Claude'a araçlar reddediliyor. Doküman: https://code.claude.com/docs/en/headless#auto-approve-tools Yalnızca şunlara bak: claude -p çağıran CI workflow veya betik dosyaları ve .claude/settings.json içindeki permissions.allow. --allowedTools veya --permission-mode ara, işin ihtiyaç duyup eksik olan araçlarını belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Permissions in non-interactive runs"
+ },
+ {
+  "id": "bp-21",
+  "rev": 1,
+  "level": "driver",
+  "topic": "cicd",
+  "concept": "cicd.unattended-limits",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You wrap claude -p in a shell loop to migrate 400 files overnight. The prompt is untested and the loop sets no limits. What does Claude Code guidance say to do before you leave it running?",
+    "options": [
+     "Cap each run with --max-turns or --max-budget-usd, and try the loop on about three files first to see what goes wrong",
+     "Run it with the highest effort level so that no file needs a second attempt, then check /usage in the morning",
+     "Add a sentence to the prompt telling Claude to stop if it spends too much, since Claude tracks its own spend"
+    ],
+    "why": [
+     "The guidance asks what stops an unattended run and names --max-turns, --max-budget-usd and spend limits. It also says to try three files first, fix the prompt, then run the rest.",
+     "Higher effort spends more tokens, it does not bound them. Checking /usage afterwards shows the bill but cannot prevent it.",
+     "A sentence in a prompt is not a cap. The documented stops are flags and spend limits that Claude Code enforces."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "400 dosyayı gece boyunca taşımak için claude -p'yi bir shell döngüsüne sarıyorsun. Prompt denenmemiş ve döngüde hiçbir limit yok. Claude Code rehberi, çalışmayı başıboş bırakmadan önce ne yapmanı söylüyor?",
+    "options": [
+     "Her çalıştırmayı --max-turns veya --max-budget-usd ile sınırla ve neyin ters gittiğini görmek için döngüyü önce yaklaşık üç dosyada dene",
+     "Hiçbir dosya ikinci denemeye ihtiyaç duymasın diye en yüksek effort seviyesiyle çalıştır, sabah /usage'a bak",
+     "Prompt'a, çok harcarsa durmasını söyleyen bir cümle ekle, çünkü Claude kendi harcamasını takip eder"
+    ],
+    "why": [
+     "Rehber, gözetimsiz bir çalışmayı neyin durduracağını sorar ve --max-turns, --max-budget-usd ile harcama limitlerini sayar. Ayrıca önce üç dosyada dene, prompt'u düzelt, sonra gerisini çalıştır der.",
+     "Yüksek effort daha çok token harcar, harcamayı sınırlamaz. Sonradan /usage'a bakmak faturayı gösterir ama önlemez.",
+     "Prompt'taki bir cümle limit değildir. Dokümandaki durdurucular, Claude Code'un uyguladığı flag'ler ve harcama limitleridir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Gözetimsiz çalıştırmalar için sınırlar",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je wikkelt claude -p in een shell-lus om 's nachts 400 bestanden te migreren. De prompt is niet getest en de lus stelt geen limieten in. Wat zegt de Claude Code-richtlijn te doen voordat je hem laat draaien?",
+    "options": [
+     "Begrens elke run met --max-turns of --max-budget-usd en probeer de lus eerst op ongeveer drie bestanden om te zien wat misgaat",
+     "Draai hem met het hoogste effortniveau zodat geen bestand een tweede poging nodig heeft en controleer 's ochtends /usage",
+     "Voeg een zin aan de prompt toe dat Claude moet stoppen als het te veel uitgeeft, want Claude houdt zijn eigen uitgaven bij"
+    ],
+    "why": [
+     "De richtlijn vraagt wat een onbeheerde run stopt en noemt --max-turns, --max-budget-usd en bestedingslimieten. Ook zegt hij eerst drie bestanden te proberen, de prompt te verbeteren en daarna de rest te draaien.",
+     "Hogere effort verbruikt meer tokens, het begrenst ze niet. Achteraf /usage bekijken toont de rekening maar kan haar niet voorkomen.",
+     "Een zin in een prompt is geen limiet. De gedocumenteerde stops zijn vlaggen en bestedingslimieten die Claude Code afdwingt."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Limieten voor onbeheerde runs"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#let-claude-run-without-you",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: limits on unattended claude -p runs. Docs: https://code.claude.com/docs/en/best-practices#let-claude-run-without-you Inspect only: shell scripts, package.json scripts and CI workflows that call claude -p in a loop. Check each for --max-turns, --max-budget-usd, --allowedTools and a job timeout, and say which are missing. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: gözetimsiz claude -p çalıştırmalarındaki limitler. Doküman: https://code.claude.com/docs/en/best-practices#let-claude-run-without-you Yalnızca şunlara bak: claude -p'yi döngüde çağıran shell betikleri, package.json script'leri ve CI workflow'ları. Her birinde --max-turns, --max-budget-usd, --allowedTools ve iş zaman aşımı var mı bak, hangileri eksik söyle. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Limits for unattended runs"
+ },
+ {
+  "id": "bp-22",
+  "rev": 1,
+  "level": "driver",
+  "topic": "cicd",
+  "concept": "cicd.bare-mode",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "On your laptop you are signed in with your claude.ai subscription. You add --bare to a claude -p call in CI to skip hooks, MCP servers and CLAUDE.md auto-discovery, and the job now fails to authenticate even though CLAUDE_CODE_OAUTH_TOKEN is set. What is the fix?",
+    "options": [
+     "Bare mode does not use claude.ai login or the OAuth token variable. Set ANTHROPIC_API_KEY, or supply an apiKeyHelper in the --settings JSON",
+     "Remove --bare, because scripted runs must always load hooks and CLAUDE.md to authenticate",
+     "Pass --append-system-prompt with the token, because bare mode reads credentials from the system prompt"
+    ],
+    "why": [
+     "The headless page says bare mode skips the subscription login and the CLAUDE_CODE_OAUTH_TOKEN variable, so you need an API key or an apiKeyHelper.",
+     "Authentication does not depend on hooks or CLAUDE.md. The page even calls --bare the recommended mode for scripted calls that need no hooks.",
+     "System prompt flags add instructions, they are not a credential channel, and putting a token in a prompt would leak it."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Dizüstünde claude.ai aboneliğinle giriş yapmışsın. CI'daki bir claude -p çağrısına hook, MCP sunucusu ve CLAUDE.md otomatik keşfini atlamak için --bare ekliyorsun ve CLAUDE_CODE_OAUTH_TOKEN tanımlı olmasına rağmen iş artık kimlik doğrulayamıyor. Çözüm nedir?",
+    "options": [
+     "Bare mod claude.ai girişini ve OAuth token değişkenini kullanmaz. ANTHROPIC_API_KEY ayarla veya --settings JSON'unda bir apiKeyHelper ver",
+     "--bare'i kaldır, çünkü betikle çalışan işler kimlik doğrulamak için hook'ları ve CLAUDE.md'yi yüklemek zorundadır",
+     "Token'ı --append-system-prompt ile geç, çünkü bare mod kimlik bilgilerini system prompt'tan okur"
+    ],
+    "why": [
+     "Headless sayfası, bare modun abonelik girişini ve CLAUDE_CODE_OAUTH_TOKEN değişkenini atladığını söyler, bu yüzden API anahtarı veya apiKeyHelper gerekir.",
+     "Kimlik doğrulama hook'lara veya CLAUDE.md'ye bağlı değildir. Sayfa ayrıca --bare'i, hook gerektirmeyen betikli çağrılar için önerilen mod olarak adlandırır.",
+     "System prompt flag'leri talimat ekler, kimlik bilgisi kanalı değildir ve token'ı prompt'a koymak onu sızdırır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Bare mode kimlik doğrulaması",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Op je laptop ben je ingelogd met je claude.ai-abonnement. Je voegt --bare toe aan een claude -p-aanroep in CI om hooks, MCP-servers en automatische CLAUDE.md-detectie over te slaan, en de job kan nu niet meer authenticeren terwijl CLAUDE_CODE_OAUTH_TOKEN is ingesteld. Wat is de oplossing?",
+    "options": [
+     "Bare mode gebruikt geen claude.ai-login of de OAuth-tokenvariabele. Stel ANTHROPIC_API_KEY in, of geef een apiKeyHelper op in de --settings-JSON",
+     "Verwijder --bare, want gescripte runs moeten altijd hooks en CLAUDE.md laden om te authenticeren",
+     "Geef --append-system-prompt mee met het token, want bare mode leest inloggegevens uit de system prompt"
+    ],
+    "why": [
+     "De headless-pagina zegt dat bare mode de abonnementslogin en de variabele CLAUDE_CODE_OAUTH_TOKEN overslaat, dus je hebt een API-sleutel of een apiKeyHelper nodig.",
+     "Authenticatie hangt niet af van hooks of CLAUDE.md. De pagina noemt --bare zelfs de aanbevolen modus voor gescripte aanroepen die geen hooks nodig hebben.",
+     "System-prompt-vlaggen voegen instructies toe, ze zijn geen kanaal voor inloggegevens, en een token in een prompt zetten zou het lekken."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Authenticatie in bare mode"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/headless#start-faster-with-bare-mode",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: claude -p calls in scripts and CI that use or need --bare. Docs: https://code.claude.com/docs/en/headless#start-faster-with-bare-mode Inspect only: CI workflow files and scripts calling claude -p, and how credentials reach them. Check for --bare together with ANTHROPIC_API_KEY or apiKeyHelper, and for CLAUDE_CODE_OAUTH_TOKEN used where --bare is set. Note hooks the run depends on, since bare mode skips them. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: betik ve CI'daki claude -p çağrıları ve --bare kullanımı. Doküman: https://code.claude.com/docs/en/headless#start-faster-with-bare-mode Yalnızca şunlara bak: claude -p çağıran CI workflow dosyaları ve betikler, kimlik bilgilerinin onlara nasıl ulaştığı. --bare ile birlikte ANTHROPIC_API_KEY veya apiKeyHelper var mı, --bare varken CLAUDE_CODE_OAUTH_TOKEN kullanılıyor mu bak. Bare mod atladığı için çalışmanın bağlı olduğu hook'ları not et. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Bare mode authentication"
+ },
+ {
+  "id": "bp-23",
+  "rev": 1,
+  "level": "newbie",
+  "topic": "cicd",
+  "concept": "cicd.action-credentials",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "To get the Claude Code GitHub Action running quickly, a teammate pastes the real API key into the workflow file as anthropic_api_key: followed by the key text. How does the documentation say to supply it?",
+    "options": [
+     "Store it as a GitHub secret and reference it, for example anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}",
+     "Keep the literal key in the workflow file, as long as the repository is private",
+     "Put the key in CLAUDE.md so Claude can read it when the workflow starts"
+    ],
+    "why": [
+     "The documentation says never to commit API keys or OAuth tokens to the repository and always to store them as GitHub Secrets.",
+     "The page makes no exception for private repositories. A committed key stays in history and is visible to everyone with read access.",
+     "CLAUDE.md is a committed instruction file and not a credential store. The action reads its credential from the workflow input."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude Code GitHub Action'ı hızlıca çalıştırmak için bir ekip arkadaşın gerçek API anahtarını workflow dosyasına anthropic_api_key: ardından anahtar metni olarak yapıştırıyor. Doküman anahtarın nasıl verilmesini söylüyor?",
+    "options": [
+     "GitHub secret olarak sakla ve ona referans ver, örneğin anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}",
+     "Depo özel olduğu sürece düz anahtarı workflow dosyasında tut",
+     "Workflow başlarken Claude okuyabilsin diye anahtarı CLAUDE.md'ye koy"
+    ],
+    "why": [
+     "Doküman, API anahtarlarını veya OAuth token'larını asla depoya commit etmemeyi ve her zaman GitHub Secrets olarak saklamayı söyler.",
+     "Sayfa özel depolar için bir istisna tanımaz. Commit edilen anahtar geçmişte kalır ve okuma erişimi olan herkes görebilir.",
+     "CLAUDE.md commit edilen bir talimat dosyasıdır, kimlik bilgisi deposu değildir. Action kimlik bilgisini workflow girdisinden okur."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "GitHub Action'da API anahtarları",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Om de Claude Code GitHub Action snel draaiend te krijgen plakt een collega de echte API-sleutel in het workflowbestand als anthropic_api_key: gevolgd door de sleuteltekst. Hoe zegt de documentatie dat je hem moet aanleveren?",
+    "options": [
+     "Sla hem op als GitHub-secret en verwijs ernaar, bijvoorbeeld anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}",
+     "Houd de letterlijke sleutel in het workflowbestand, zolang de repository privé is",
+     "Zet de sleutel in CLAUDE.md zodat Claude hem kan lezen wanneer de workflow start"
+    ],
+    "why": [
+     "De documentatie zegt nooit API-sleutels of OAuth-tokens in de repository te committen en ze altijd als GitHub Secrets op te slaan.",
+     "De pagina maakt geen uitzondering voor privérepository's. Een gecommitte sleutel blijft in de geschiedenis en is zichtbaar voor iedereen met leestoegang.",
+     "CLAUDE.md is een gecommit instructiebestand en geen opslag voor inloggegevens. De action leest zijn inloggegevens uit de workflow-input."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "API-sleutels in de GitHub Action"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/github-actions#protect-your-credentials",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: how the Claude Code GitHub Action gets its credential. Docs: https://code.claude.com/docs/en/github-actions#protect-your-credentials Inspect only: files under .github/workflows that use anthropics/claude-code-action. Check that anthropic_api_key or claude_code_oauth_token comes from ${{ secrets.* }} and not a literal, and that the workflow permissions are no wider than needed. Search git history names only for a leaked key. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: Claude Code GitHub Action kimlik bilgisini nereden alıyor. Doküman: https://code.claude.com/docs/en/github-actions#protect-your-credentials Yalnızca şunlara bak: .github/workflows altında anthropics/claude-code-action kullanan dosyalar. anthropic_api_key veya claude_code_oauth_token düz metin değil ${{ secrets.* }} üzerinden mi geliyor, workflow izinleri gerekenden geniş mi bak. Sızmış anahtar için git geçmişinde yalnızca dosya adlarını ara. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "API keys in the GitHub Action"
+ },
+ {
+  "id": "bp-24",
+  "rev": 1,
+  "level": "master",
+  "topic": "cicd",
+  "concept": "cicd.action-triggers",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "Claude pushes a fix to a pull request through the Claude Code GitHub Action, but your test workflow never starts on that commit. The step passes github_token: ${{ secrets.GITHUB_TOKEN }}. What is going on?",
+    "options": [
+     "GitHub does not trigger workflows for commits made with the default GITHUB_TOKEN. Remove that input so the action authenticates as the Claude GitHub App, or pass a custom app token",
+     "Claude commits are skipped by design, so you must start the test workflow by hand every time",
+     "The action needs a larger --max-turns value before its commits count as pushes"
+    ],
+    "why": [
+     "The troubleshooting page states this GitHub behaviour and gives the two fixes: drop the input or use a custom app token.",
+     "Nothing in the documentation exempts Claude commits. Commits made as the Claude GitHub App trigger your normal push or pull_request workflows.",
+     "--max-turns limits iterations. It has no effect on whether a pushed commit triggers workflows."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude, Claude Code GitHub Action üzerinden bir pull request'e düzeltme push'luyor ama test workflow'un o commit için hiç başlamıyor. Adım github_token: ${{ secrets.GITHUB_TOKEN }} veriyor. Ne oluyor?",
+    "options": [
+     "GitHub, varsayılan GITHUB_TOKEN ile yapılan commit'ler için workflow tetiklemez. O girdiyi kaldır ki action Claude GitHub App olarak kimlik doğrulasın, ya da özel bir app token ver",
+     "Claude commit'leri tasarım gereği atlanır, bu yüzden test workflow'unu her seferinde elle başlatmalısın",
+     "Action'ın commit'lerinin push sayılması için daha büyük bir --max-turns değeri gerekir"
+    ],
+    "why": [
+     "Sorun giderme sayfası bu GitHub davranışını belirtir ve iki çözüm verir: girdiyi kaldırmak veya özel bir app token kullanmak.",
+     "Dokümanda Claude commit'lerini muaf tutan bir şey yoktur. Claude GitHub App olarak yapılan commit'ler normal push veya pull_request workflow'larını tetikler.",
+     "--max-turns iterasyonu sınırlar. Push edilen bir commit'in workflow tetikleyip tetiklemediğini etkilemez."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Action commit'leri neden workflow'ları tetiklemez",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Claude pusht via de Claude Code GitHub Action een fix naar een pull request, maar je testworkflow start nooit op die commit. De stap geeft github_token: ${{ secrets.GITHUB_TOKEN }} mee. Wat is er aan de hand?",
+    "options": [
+     "GitHub start geen workflows voor commits die met de standaard GITHUB_TOKEN zijn gemaakt. Verwijder die input zodat de action authenticeert als de Claude GitHub App, of geef een eigen app-token mee",
+     "Claude-commits worden bewust overgeslagen, dus je moet de testworkflow elke keer met de hand starten",
+     "De action heeft een grotere --max-turns-waarde nodig voordat zijn commits als pushes tellen"
+    ],
+    "why": [
+     "De troubleshooting-pagina beschrijft dit GitHub-gedrag en geeft de twee oplossingen: laat de input weg of gebruik een eigen app-token.",
+     "Niets in de documentatie neemt Claude-commits uit. Commits die als de Claude GitHub App zijn gemaakt starten je gewone push- of pull_request-workflows.",
+     "--max-turns beperkt iteraties. Het heeft geen effect op of een gepushte commit workflows start."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Waarom Action-commits geen workflows starten"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/github-actions#ci-not-running-on-claudes-commits",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: why CI does not run on commits made by the Claude Code GitHub Action. Docs: https://code.claude.com/docs/en/github-actions#ci-not-running-on-claudes-commits Inspect only: files under .github/workflows. Check whether the claude-code-action step passes github_token: secrets.GITHUB_TOKEN, and whether the test workflows trigger on push or pull_request events. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: CI neden Claude Code GitHub Action'ın yaptığı commit'lerde çalışmıyor. Doküman: https://code.claude.com/docs/en/github-actions#ci-not-running-on-claudes-commits Yalnızca şunlara bak: .github/workflows altındaki dosyalar. claude-code-action adımı github_token: secrets.GITHUB_TOKEN veriyor mu, test workflow'ları push veya pull_request olaylarında tetikleniyor mu bak. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Why Action commits do not trigger workflows"
+ },
+ {
+  "id": "bp-25",
+  "rev": 1,
+  "level": "driver",
+  "topic": "tokens",
+  "concept": "tokens.action-cost-control",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "The @claude workflow on a busy repository is using many more tokens than expected. Comments are vague, such as \"@claude fix stuff\", and nothing limits a run. Which set of changes matches the documentation?",
+    "options": [
+     "Ask for specific changes, keep CLAUDE.md concise, and set --max-turns in claude_args plus workflow timeouts and concurrency controls",
+     "Grow CLAUDE.md into a full architecture manual so Claude needs fewer turns, and leave runs uncapped",
+     "Switch the claude_args --model value to the largest model, which finishes in fewer turns, and drop the workflow timeout"
+    ],
+    "why": [
+     "These are the cost levers the page lists: specific requests, issue templates, a concise CLAUDE.md, --max-turns, workflow timeouts and concurrency controls.",
+     "Claude reads CLAUDE.md on every run, so the page says to keep it concise. A long file raises cost on every call.",
+     "Model size is not among the listed levers, and removing the timeout removes a guard against runaway jobs."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Yoğun bir depodaki @claude workflow'u beklenenden çok daha fazla token harcıyor. Yorumlar belirsiz, örneğin \"@claude fix stuff\", ve hiçbir şey bir çalıştırmayı sınırlamıyor. Hangi değişiklik kümesi dokümana uygun?",
+    "options": [
+     "Belirli değişiklikler iste, CLAUDE.md'yi kısa tut ve claude_args'ta --max-turns ile birlikte workflow zaman aşımı ve eşzamanlılık kontrolleri ayarla",
+     "Claude daha az tur harcasın diye CLAUDE.md'yi tam bir mimari kılavuzuna dönüştür ve çalıştırmaları limitsiz bırak",
+     "claude_args içindeki --model değerini en büyük modele çevir, daha az turda biter, ve workflow zaman aşımını kaldır"
+    ],
+    "why": [
+     "Sayfanın saydığı maliyet kolları bunlardır: belirli istekler, issue şablonları, kısa bir CLAUDE.md, --max-turns, workflow zaman aşımları ve eşzamanlılık kontrolleri.",
+     "Claude CLAUDE.md'yi her çalıştırmada okur, bu yüzden sayfa kısa tutmayı söyler. Uzun dosya her çağrıda maliyeti artırır.",
+     "Model büyüklüğü listelenen kollar arasında değildir ve zaman aşımını kaldırmak kaçak işlere karşı bir korumayı kaldırır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "@claude workflow'u için maliyet kontrolü",
+    "machine": true
+   },
+   "nl": {
+    "stem": "De @claude-workflow op een drukke repository gebruikt veel meer tokens dan verwacht. Opmerkingen zijn vaag, zoals \"@claude fix stuff\", en niets begrenst een run. Welke set wijzigingen komt overeen met de documentatie?",
+    "options": [
+     "Vraag om specifieke wijzigingen, houd CLAUDE.md beknopt en stel --max-turns in claude_args in, plus workflow-timeouts en concurrency-controles",
+     "Laat CLAUDE.md uitgroeien tot een volledige architectuurhandleiding zodat Claude minder beurten nodig heeft, en laat runs onbegrensd",
+     "Zet de claude_args --model-waarde op het grootste model, dat in minder beurten klaar is, en schrap de workflow-timeout"
+    ],
+    "why": [
+     "Dit zijn de kostenhefbomen die de pagina noemt: specifieke verzoeken, issuesjablonen, een beknopte CLAUDE.md, --max-turns, workflow-timeouts en concurrency-controles.",
+     "Claude leest CLAUDE.md bij elke run, dus de pagina zegt hem beknopt te houden. Een lang bestand verhoogt de kosten bij elke aanroep.",
+     "Modelgrootte staat niet tussen de genoemde hefbomen, en de timeout schrappen haalt een beveiliging tegen op hol geslagen jobs weg."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Kostenbeheersing voor de @claude-workflow"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/github-actions#manage-costs",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: cost controls on the Claude Code GitHub Action. Docs: https://code.claude.com/docs/en/github-actions#manage-costs Inspect only: files under .github/workflows using claude-code-action, and CLAUDE.md. Check claude_args for --max-turns, job timeout-minutes, a concurrency block, and the length of CLAUDE.md. Note any vague prompt input. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: Claude Code GitHub Action maliyet kontrolleri. Doküman: https://code.claude.com/docs/en/github-actions#manage-costs Yalnızca şunlara bak: claude-code-action kullanan .github/workflows dosyaları ve CLAUDE.md. claude_args içinde --max-turns, iş timeout-minutes, concurrency bloğu var mı ve CLAUDE.md ne kadar uzun bak. Belirsiz prompt girdilerini not et. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Cost control for the @claude workflow"
+ },
+ {
+  "id": "bp-26",
+  "rev": 1,
+  "level": "driver",
+  "topic": "sessions",
+  "concept": "sessions.parallel-worktrees",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "You start claude --worktree feature-auth for a parallel task, and the app fails because .env, which is gitignored, is missing in the new worktree. How should you fix this for every future worktree?",
+    "options": [
+     "Add a .worktreeinclude file at the repo root that lists .env, which Claude Code copies into each new worktree it creates",
+     "Remove .env from .gitignore and commit it so that every checkout contains it",
+     "Run the sessions in the main checkout instead, because worktrees can never receive local files"
+    ],
+    "why": [
+     "A worktree is a fresh checkout, so untracked files are absent. .worktreeinclude uses .gitignore syntax, and only matching files that are gitignored are copied.",
+     "Committing a gitignored env file puts local configuration, often secrets, into history. .worktreeinclude exists so you do not have to.",
+     "Two sessions in one checkout can collide on edits. The documented answer is to copy the needed files into the worktree."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Paralel bir görev için claude --worktree feature-auth başlatıyorsun ve gitignore'daki .env yeni worktree'de olmadığı için uygulama çöküyor. Bunu gelecekteki her worktree için nasıl çözersin?",
+    "options": [
+     "Depo köküne .env'i listeleyen bir .worktreeinclude dosyası ekle, Claude Code onu oluşturduğu her yeni worktree'ye kopyalar",
+     ".env'i .gitignore'dan çıkar ve commit et ki her checkout onu içersin",
+     "Oturumları bunun yerine ana checkout'ta çalıştır, çünkü worktree'ler yerel dosya alamaz"
+    ],
+    "why": [
+     "Worktree yeni bir checkout'tur, bu yüzden izlenmeyen dosyalar yoktur. .worktreeinclude .gitignore sözdizimini kullanır ve yalnızca eşleşen ve gitignore'daki dosyalar kopyalanır.",
+     "Gitignore'daki bir env dosyasını commit etmek, çoğu zaman gizli değerler içeren yerel yapılandırmayı geçmişe sokar. .worktreeinclude bunu yapmana gerek kalmasın diye vardır.",
+     "Aynı checkout'taki iki oturum düzenlemelerde çakışabilir. Dokümandaki cevap, gereken dosyaları worktree'ye kopyalamaktır."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Yeni worktree'lerde yerel dosyalar",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Je start claude --worktree feature-auth voor een parallelle taak en de app faalt omdat .env, dat in .gitignore staat, ontbreekt in de nieuwe worktree. Hoe los je dit op voor elke toekomstige worktree?",
+    "options": [
+     "Voeg een .worktreeinclude-bestand toe in de root van de repo dat .env noemt, dat Claude Code kopieert naar elke nieuwe worktree die het maakt",
+     "Haal .env uit .gitignore en commit het zodat elke checkout het bevat",
+     "Draai de sessies in plaats daarvan in de hoofdcheckout, want worktrees kunnen nooit lokale bestanden krijgen"
+    ],
+    "why": [
+     "Een worktree is een verse checkout, dus niet-gevolgde bestanden ontbreken. .worktreeinclude gebruikt .gitignore-syntaxis en alleen overeenkomende bestanden die ook in .gitignore staan worden gekopieerd.",
+     "Een genegeerd env-bestand committen zet lokale configuratie, vaak geheimen, in de geschiedenis. .worktreeinclude bestaat zodat dat niet hoeft.",
+     "Twee sessies in één checkout kunnen elkaars bewerkingen kruisen. Het gedocumenteerde antwoord is de benodigde bestanden naar de worktree kopiëren."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Lokale bestanden in nieuwe worktrees"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: parallel worktree sessions and gitignored files they need. Docs: https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees Inspect only: the repo root .gitignore and .worktreeinclude, and README or CLAUDE.md setup steps. List gitignored files the app needs (env files, local config) that .worktreeinclude lacks, and check that every pattern in .worktreeinclude matches a gitignored file. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: paralel worktree oturumları ve ihtiyaç duydukları gitignore'daki dosyalar. Doküman: https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees Yalnızca şunlara bak: depo kökündeki .gitignore ve .worktreeinclude, README veya CLAUDE.md kurulum adımları. Uygulamanın ihtiyaç duyduğu ama .worktreeinclude'da olmayan gitignore'daki dosyaları (env dosyaları, yerel yapılandırma) listele ve .worktreeinclude'daki her desenin gitignore'daki bir dosyayla eşleştiğini kontrol et. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Local files in new worktrees"
+ },
+ {
+  "id": "bp-27",
+  "rev": 1,
+  "level": "master",
+  "topic": "sessions",
+  "concept": "sessions.worktree-cleanup",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "A nightly script runs claude -p --worktree on many tasks. After a week, git worktree list shows dozens of leftover worktrees, some locked. Why, and what is the documented cleanup?",
+    "options": [
+     "Non-interactive -p runs have no exit prompt, so Claude does not clean up their worktrees. Remove each with git worktree remove, running git worktree unlock first if git refuses because of the lock",
+     "Claude removes -p worktrees automatically at exit, so the leftovers mean the script crashed. Delete the .claude/worktrees folder by hand",
+     "Worktrees only persist when the session is named. Drop --worktree and the leftovers disappear on their own"
+    ],
+    "why": [
+     "The worktrees page says -p runs exit without a prompt, leave Claude's creation lock in place, and are removed with git worktree remove, after unlock if needed.",
+     "The page says the opposite for -p: Claude does not clean those worktrees up. Deleting the folder by hand also leaves git's records behind.",
+     "Naming affects interactive exit prompts. It does not apply to -p runs, and dropping --worktree would give up the isolation."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Gece çalışan bir betik pek çok görev için claude -p --worktree çalıştırıyor. Bir hafta sonra git worktree list düzinelerce artık worktree gösteriyor, bazıları kilitli. Neden böyle ve dokümandaki temizlik yolu nedir?",
+    "options": [
+     "Etkileşimsiz -p çalıştırmalarında çıkış sorusu yoktur, bu yüzden Claude onların worktree'lerini temizlemez. Her birini git worktree remove ile sil, git kilit yüzünden reddederse önce git worktree unlock çalıştır",
+     "Claude -p worktree'lerini çıkışta otomatik siler, yani artıklar betiğin çöktüğü anlamına gelir. .claude/worktrees klasörünü elle sil",
+     "Worktree'ler yalnızca oturum isimlendirilmişse kalır. --worktree'yi bırak, artıklar kendiliğinden kaybolur"
+    ],
+    "why": [
+     "Worktrees sayfası, -p çalıştırmalarının soru sormadan çıktığını, Claude'un oluşturma kilidini yerinde bıraktığını ve git worktree remove ile, gerekirse önce unlock ile silindiğini söyler.",
+     "Sayfa -p için tersini söyler: Claude o worktree'leri temizlemez. Klasörü elle silmek git'in kayıtlarını da geride bırakır.",
+     "İsimlendirme etkileşimli çıkış sorularını etkiler. -p çalıştırmaları için geçerli değildir ve --worktree'yi bırakmak izolasyondan vazgeçmek olur."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "-p çalıştırmalarının worktree'lerini temizleme",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een nachtelijk script draait claude -p --worktree op veel taken. Na een week toont git worktree list tientallen achtergebleven worktrees, sommige vergrendeld. Waarom, en wat is de gedocumenteerde opruiming?",
+    "options": [
+     "Niet-interactieve -p-runs hebben geen afsluitvraag, dus Claude ruimt hun worktrees niet op. Verwijder elke met git worktree remove, en draai eerst git worktree unlock als git weigert vanwege het slot",
+     "Claude verwijdert -p-worktrees automatisch bij afsluiten, dus de resten betekenen dat het script crashte. Verwijder de map .claude/worktrees met de hand",
+     "Worktrees blijven alleen bestaan als de sessie een naam heeft. Laat --worktree weg en de resten verdwijnen vanzelf"
+    ],
+    "why": [
+     "De worktrees-pagina zegt dat -p-runs zonder vraag afsluiten, het aanmaakslot van Claude laten staan en worden verwijderd met git worktree remove, zo nodig na unlock.",
+     "De pagina zegt het tegenovergestelde voor -p: Claude ruimt die worktrees niet op. De map met de hand verwijderen laat ook de administratie van git achter.",
+     "Een naam geven beïnvloedt interactieve afsluitvragen. Het geldt niet voor -p-runs, en --worktree weglaten zou de isolatie opgeven."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Worktrees van -p-runs opruimen"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/worktrees#clean-up-worktrees",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: leftover worktrees from non-interactive Claude runs. Docs: https://code.claude.com/docs/en/worktrees#clean-up-worktrees Inspect only: scripts and CI files that call claude -p --worktree, the output of git worktree list, and .claude/worktrees. Check whether any script removes its worktree afterwards with git worktree remove, and whether .claude/worktrees/ is in .gitignore. List worktrees that look abandoned. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: etkileşimsiz Claude çalıştırmalarından kalan worktree'ler. Doküman: https://code.claude.com/docs/en/worktrees#clean-up-worktrees Yalnızca şunlara bak: claude -p --worktree çağıran betikler ve CI dosyaları, git worktree list çıktısı ve .claude/worktrees. Bir betiğin sonradan worktree'sini git worktree remove ile silip silmediğine ve .claude/worktrees/ yolunun .gitignore'da olup olmadığına bak. Terk edilmiş görünen worktree'leri listele. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Cleaning up worktrees from -p runs"
+ },
+ {
+  "id": "bp-28",
+  "rev": 1,
+  "level": "master",
+  "topic": "evals",
+  "concept": "evals.reviewer-scope",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "After Claude writes a feature, you ask a review subagent to \"find problems in this diff\" and then fix every finding. The code ends up with extra abstraction layers and tests for cases that cannot happen. What does Claude Code guidance recommend for the review prompt?",
+    "options": [
+     "Review the diff against SPEC.md, check each requirement and edge case, report only gaps that affect correctness, and skip style",
+     "Ask the same session that wrote the code to review itself, since it knows the intent best",
+     "Make the prompt broader, asking for every possible issue, so that nothing slips through"
+    ],
+    "why": [
+     "The guidance says to review against the plan and to keep the \"skip style\" part, because a reviewer asked to find problems will always find something.",
+     "The page's reviewer example is a subagent told \"You're reviewing code you didn't write\", and it presents a subagent as a fresh pair of eyes. Having the writing session grade its own work is not what the page recommends.",
+     "A broader ask makes the over-reporting worse. Fixing all of it yields the extra layers the question describes."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Claude bir özelliği yazdıktan sonra bir inceleme subagent'ından \"bu diff'teki sorunları bul\" diye istiyorsun ve her bulguyu düzeltiyorsun. Kod fazladan soyutlama katmanları ve olması imkansız durumlar için testlerle doluyor. Claude Code rehberi inceleme prompt'u için ne öneriyor?",
+    "options": [
+     "Diff'i SPEC.md'ye karşı incele, her gereksinimi ve uç durumu kontrol et, yalnızca doğruluğu etkileyen boşlukları raporla ve stili atla",
+     "Kodu yazan oturuma kendini incelettir, çünkü niyeti en iyi o bilir",
+     "Hiçbir şey kaçmasın diye prompt'u genişlet ve olası her sorunu iste"
+    ],
+    "why": [
+     "Rehber, incelemeyi plana karşı yapmayı ve \"skip style\" kısmını bırakmamayı söyler, çünkü sorun bulması istenen bir inceleyici her zaman bir şey bulur.",
+     "Sayfadaki inceleyici örneği, \"yazmadığın kodu inceliyorsun\" denen bir subagent'tır ve sayfa subagent'ı yeni bir çift göz olarak sunar. Kodu yazan oturumun kendi işini notlaması sayfanın önerdiği şey değildir.",
+     "Daha geniş istek aşırı raporlamayı kötüleştirir. Hepsini düzeltmek sorunun anlattığı fazladan katmanları üretir."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "İnceleme prompt'unun kapsamı",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Nadat Claude een feature heeft geschreven, vraag je een review-subagent om \"problemen in deze diff te vinden\" en los je elke bevinding op. De code krijgt extra abstractielagen en tests voor gevallen die niet kunnen voorkomen. Wat raadt de Claude Code-richtlijn aan voor de review-prompt?",
+    "options": [
+     "Review de diff tegen SPEC.md, controleer elke eis en elk randgeval, meld alleen lacunes die de correctheid raken en sla stijl over",
+     "Vraag dezelfde sessie die de code schreef zichzelf te reviewen, want die kent de bedoeling het best",
+     "Maak de prompt breder en vraag om elk mogelijk probleem, zodat niets ontsnapt"
+    ],
+    "why": [
+     "De richtlijn zegt te reviewen tegen het plan en het deel \"sla stijl over\" te behouden, omdat een reviewer die problemen moet zoeken altijd iets vindt.",
+     "Het reviewervoorbeeld op de pagina is een subagent die te horen krijgt \"je reviewt code die je niet hebt geschreven\", en de pagina presenteert een subagent als een frisse blik. De schrijvende sessie zijn eigen werk laten beoordelen is niet wat de pagina aanbeveelt.",
+     "Een bredere vraag maakt het te veel melden erger. Alles oplossen levert de extra lagen op die de vraag beschrijft."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Reikwijdte van de review-prompt"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#review-against-your-spec",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: how my project reviews agent-written code. Docs: https://code.claude.com/docs/en/best-practices#review-against-your-spec Inspect only: CLAUDE.md, .claude/agents/*.md (a reviewer subagent should have read-only tools), .claude/skills, and any SPEC.md or plan file. Check that review prompts compare against a spec, limit findings to correctness gaps and say to skip style. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: projemin ajan tarafından yazılan kodu nasıl incelediği. Doküman: https://code.claude.com/docs/en/best-practices#review-against-your-spec Yalnızca şunlara bak: CLAUDE.md, .claude/agents/*.md (inceleyici subagent'ın salt okunur araçları olmalı), .claude/skills ve varsa SPEC.md veya plan dosyası. İnceleme prompt'larının bir spec'e karşı karşılaştırıp bulguları doğruluk boşluklarıyla sınırladığını ve stili atla dediğini kontrol et. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Review prompt scope"
+ },
+ {
+  "id": "bp-29",
+  "rev": 1,
+  "level": "driver",
+  "topic": "evals",
+  "concept": "evals.enforce-check",
+  "correct": "a",
+  "status": "reviewed",
+  "text": {
+   "en": {
+    "stem": "An unattended run ends with \"Done, all tests pass\", but the typecheck fails when you look in the morning. You want Claude Code itself to stop Claude from finishing while the check fails. What do you set up?",
+    "options": [
+     "A Stop hook that runs the typecheck, writes its output to stderr and exits with code 2, which sends Claude back to work",
+     "A line in CLAUDE.md saying never to finish before the typecheck passes",
+     "A PostToolUse hook that exits 0 after each edit, so Claude sees the check as passing"
+    ],
+    "why": [
+     "Exit code 2 is what blocks the stop, and stderr goes back to Claude as the reason it cannot finish. This is enforced by Claude Code, not requested in a prompt.",
+     "CLAUDE.md is guidance that Claude weighs. The page contrasts it with hooks that enforce a check. Claude decides for itself when it is satisfied.",
+     "Exiting 0 reports success and blocks nothing. A hook that always passes enforces no check."
+    ],
+    "basedOnRev": 1,
+    "status": "live"
+   },
+   "tr": {
+    "stem": "Gözetimsiz bir çalıştırma \"Done, all tests pass\" diyerek bitiyor ama sabah baktığında typecheck başarısız. Kontrol geçmezken Claude'un bitirmesini Claude Code'un kendisinin engellemesini istiyorsun. Ne kurarsın?",
+    "options": [
+     "Typecheck'i çalıştıran, çıktısını stderr'e yazan ve 2 koduyla çıkan bir Stop hook'u, bu Claude'u işe geri gönderir",
+     "CLAUDE.md'ye typecheck geçmeden asla bitirme diyen bir satır",
+     "Her düzenlemeden sonra 0 ile çıkan bir PostToolUse hook'u, böylece Claude kontrolü geçiyor görür"
+    ],
+    "why": [
+     "Durdurmayı engelleyen 2 çıkış kodudur ve stderr, Claude'a neden bitiremediği olarak geri gider. Bunu Claude Code uygular, prompt ile istenmez.",
+     "CLAUDE.md, Claude'un tarttığı bir rehberdir. Sayfa bunu, kontrolü zorlayan hook'larla karşılaştırır. Claude ne zaman tatmin olduğuna kendisi karar verir.",
+     "0 ile çıkmak başarı bildirir ve hiçbir şeyi engellemez. Hep geçen bir hook hiçbir kontrolü zorlamaz."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "conceptTitle": "Stop hook ile bir kontrolü zorunlu kılma",
+    "machine": true
+   },
+   "nl": {
+    "stem": "Een onbeheerde run eindigt met \"Done, all tests pass\", maar de typecheck faalt wanneer je 's ochtends kijkt. Je wilt dat Claude Code zelf voorkomt dat Claude afrondt terwijl de check faalt. Wat zet je op?",
+    "options": [
+     "Een Stop-hook die de typecheck draait, de uitvoer naar stderr schrijft en met exitcode 2 eindigt, waardoor Claude weer aan het werk gaat",
+     "Een regel in CLAUDE.md die zegt nooit af te ronden voordat de typecheck slaagt",
+     "Een PostToolUse-hook die na elke bewerking met 0 eindigt, zodat Claude de check als geslaagd ziet"
+    ],
+    "why": [
+     "Exitcode 2 blokkeert het stoppen en stderr gaat terug naar Claude als reden waarom het niet kan afronden. Dit wordt door Claude Code afgedwongen, niet in een prompt gevraagd.",
+     "CLAUDE.md is richtlijn die Claude afweegt. De pagina zet het tegenover hooks die een check afdwingen. Claude beslist zelf wanneer het tevreden is.",
+     "Eindigen met 0 meldt succes en blokkeert niets. Een hook die altijd slaagt dwingt geen check af."
+    ],
+    "basedOnRev": 1,
+    "status": "live",
+    "machine": true,
+    "conceptTitle": "Een check afdwingen met een Stop-hook"
+   }
+  },
+  "docUrl": "https://code.claude.com/docs/en/best-practices#enforce-the-check-with-a-stop-hook",
+  "check": {
+   "en": "Read-only check of my project against this Claude Code best practice: enforcing a pass or fail check before Claude may finish. Docs: https://code.claude.com/docs/en/best-practices#enforce-the-check-with-a-stop-hook Inspect only: hooks in .claude/settings.json and ~/.claude/settings.json (look for a Stop hook and its exit codes), the test, lint and typecheck commands in package.json or the Makefile, and CLAUDE.md. Note whether any check Claude must pass is only requested in prose. Report each finding as file:line with a proposed change. Do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Projemi şu Claude Code en iyi pratiğine göre salt okunur kontrol et: Claude bitirmeden önce geç veya kal kontrolünü zorlamak. Doküman: https://code.claude.com/docs/en/best-practices#enforce-the-check-with-a-stop-hook Yalnızca şunlara bak: .claude/settings.json ve ~/.claude/settings.json içindeki hook'lar (Stop hook'una ve çıkış kodlarına bak), package.json veya Makefile'daki test, lint ve typecheck komutları ve CLAUDE.md. Claude'un geçmesi gereken bir kontrolün yalnızca metinle istenip istenmediğini not et. Her bulguyu dosya:satır ve önerilen değişiklikle raporla. Ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: bir tane görürsen yalnızca dosya ve satırı belirt."
+  },
+  "conceptTitle": "Enforcing a check with a Stop hook"
  }
 ]
