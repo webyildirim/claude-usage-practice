@@ -75,6 +75,8 @@ const currentQ = (d) => bank.find((x) => Object.values(x.text).some((l) => l.ste
     else {
       check(v.d.getElementById('check-en-note') && /CLAUDE\.md/.test(v.d.getElementById('check-en-note').textContent), lang + ': English recommendation note missing');
       check(enBtn, lang + ': English prompt button missing');
+      const srcs = [...v.d.querySelectorAll('#check-en-note a')].map((x) => x.href);
+      check(srcs.length === 2 && srcs.every((u) => u.startsWith('https://platform.claude.com/docs/')), lang + ': English note must cite the two Anthropic pages, got ' + srcs.join(' '));
       if (enBtn) { enBtn.click(); await wait(20); const pe = v.copied[1] || '';
         check(/Task: inspect/.test(pe) && pe.includes(q.docUrl) && /Do not edit/.test(pe), lang + ': English button must copy the English prompt'); }
     }

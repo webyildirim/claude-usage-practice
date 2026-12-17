@@ -418,6 +418,9 @@
 
   /* "Check my project": copies a ready-to-paste, read-only prompt for Claude Code. A page cannot type into a terminal, so the prompt is
    * also shown in a collapsible block (the fallback when the Clipboard API is unavailable or refuses). */
+  /* Anthropic pages behind the English recommendation (token counts depend on language; other languages are scored relative to English). */
+  var EN_SRC_TOKENS = 'https://platform.claude.com/docs/en/about-claude/pricing';
+  var EN_SRC_LANGS = 'https://platform.claude.com/docs/en/build-with-claude/multilingual-support';
   function checkBlock(q, tx) {
     var prompt = E.checkPrompt(t, q, { lang: S.lang, topic: topicName(q.topic), concept: conceptTitle(q.concept), fact: tx.t.why['abc'.indexOf(q.correct)] });
     var hint = h('p', { class: 'note small', id: 'check-hint', role: 'status' });
@@ -435,7 +438,9 @@
       var tEn = I.make('en'), tk = 'topic.' + q.topic, ck = 'concept.' + q.concept;
       var enPrompt = E.checkPrompt(tEn, q, { lang: 'en', topic: tEn(tk) === tk ? q.topic : tEn(tk), concept: tEn(ck) === ck ? conceptTitle(q.concept) : tEn(ck),
         fact: q.text.en.why['abc'.indexOf(q.correct)] });
-      en = h('div', { class: 'check-en' }, h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote')),
+      en = h('div', { class: 'check-en' }, h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
+          h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener' }, t('check.enSrcTokens')), ', ',
+          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener' }, t('check.enSrcLangs')), '.'),
         h('button', { type: 'button', id: 'check-en-btn', class: 'btn small', onclick: function () { copy(enPrompt); } }, t('check.enBtn')));
     }
     return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: function () { copy(prompt); } }, t('check.btn')), en, hint, box);
