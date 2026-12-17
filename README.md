@@ -39,6 +39,10 @@ npm run check-links  # every documentation link still opens (needs network)
 
 Opening `index.html` directly from disk does not work because the page loads `questions.json` with `fetch`. Use any static file server.
 
+## Development
+
+Run `npm run typo` before every push that touches the UI, CSS or UI strings. It is a typography gate (not part of `npm test` or CI because it needs a local Chrome, set `CHROME=/path` if it is not found). It serves the working tree with a stub stats endpoint, renders home (rich, low and empty stats), a round, the check card, results and the hardest view in en, tr and nl at 1600, 1280, 768 and 390 px in light and dark, and fails on a widow (last line of a text block is a single word), a short heading that wraps on desktop, and horizontal overflow. `npm run typo -- tr-dark-1280` limits it to one combination. No extra npm dependency.
+
 ## Contribute a question
 
 Questions live in `questions.json`. Read [CONTRIBUTING.md](CONTRIBUTING.md): every question needs a public documentation link, exactly three options and three explanations, and text in all three languages. `npm test` checks the rules.

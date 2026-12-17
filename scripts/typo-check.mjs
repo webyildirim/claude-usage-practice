@@ -1,0 +1,155 @@
+// Typography gate. Renders the main screens in en/tr/nl at 4 widths, light and dark, in headless Chrome (CDP, no npm dependency,
+// Node 22 global WebSocket/fetch) against a local server with a stub /api/stats, and fails on:
+//   widow    last rendered line of a text block (p, li, h*, .note, button, ...) holds a single word, block has 3+ words
+//   wrap     a short heading (<= 40 chars) wraps at >= 1024 px
+//   overflow horizontal overflow of the page
+// Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
+// Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CANDIDATES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean);
+const CHROME = CANDIDATES.find(p => fs.existsSync(p));
+if (!CHROME) { console.error('typo-check: no Chrome found; set CHROME=/path/to/chrome'); process.exit(2); }
+
+const Q = JSON.parse(fs.readFileSync(path.join(ROOT, 'questions.json')));
+const ids = Q.map(q => q.id);
+let mode = 'rich';
+function stats() {
+  if (mode === 'low') return ids.slice(0, 3).map((id, i) => ({ id, answered: 2 + i, wrong: 1 }));
+  if (mode === 'empty') return [];
+  return ids.slice(0, 15).map((id, i) => ({ id, answered: 20 + (i * 37 % 61), wrong: Math.round((20 + (i * 37 % 61)) * (0.15 + ((i * 13) % 10) / 14)) }));
+}
+const server = http.createServer((req, res) => {
+  if (req.url === '/api/stats') { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ questions: stats() })); return; }
+  if (req.url.startsWith('/api/a')) { res.end('{}'); return; }
+  let p = req.url.split('?')[0]; if (p === '/') p = '/index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; res.end(); return; }
+  let b = fs.readFileSync(f);
+  if (p === '/index.html') b = Buffer.from(b.toString().replace('<script src="localdb.js">', '<script>window.LP_STATS_URL=\'/api\'</script><script src="localdb.js">'));
+  res.setHeader('content-type', { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' }[path.extname(f)] || 'text/plain');
+  res.end(b);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const PORT = server.address().port;
+const DP = 9500 + (PORT % 400);
+const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'typo-chrome-'));
+const chrome = spawn(CHROME, ['--headless=new', '--mute-audio', '--remote-debugging-port=' + DP, '--user-data-dir=' + prof, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function shutdown() {
+  const gone = new Promise(r => chrome.once('exit', r));
+  try { chrome.kill(); await Promise.race([gone, sleep(3000)]); } catch (e) { /* already gone */ }
+  server.close();
+  try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { /* temp dir, best effort */ }
+}
+for (let i = 0; ; i++) { try { await (await fetch(`http://127.0.0.1:${DP}/json/version`)).json(); break; } catch (e) { if (i > 60) { await shutdown(); console.error('typo-check: Chrome did not start'); process.exit(2); } await sleep(200); } }
+
+// Runs inside the page. Returns findings for the current screen.
+const MEASURE = `(() => {
+  const out = [];
+  const W = window.innerWidth;
+  const sel = el => { let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (el.className && typeof el.className === 'string') s += '.' + el.className.trim().split(/\\s+/).join('.'); return s; };
+  const SKIP = 'pre,code,script,style,svg,.dots,.toast';
+  const blocks = new Map();
+  const walker = document.createTreeWalker(document.getElementById('app') || document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    if (!n.textContent.trim()) continue;
+    let el = n.parentElement;
+    if (!el || el.closest(SKIP) || el.closest('details:not([open]) > :not(summary)')) continue;
+    while (el && getComputedStyle(el).display === 'inline') el = el.parentElement;
+    if (!el || !el.getClientRects().length) continue;
+    if (!blocks.has(el)) blocks.set(el, []);
+    blocks.get(el).push(n);
+  }
+  const HEAD = el => /^H[1-6]$/.test(el.tagName) || el.matches('.big,.brand-name,.tool-title');
+  for (const [el, nodes] of blocks) {
+    const words = [];
+    for (const n of nodes) {
+      const re = /\\S+/g; let m;
+      while ((m = re.exec(n.textContent))) {
+        if (!/[\\p{L}\\p{N}]/u.test(m[0])) continue;
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        const rects = r.getClientRects(); if (!rects.length) continue;
+        words.push({ w: m[0], top: Math.round(rects[0].top / 4), y: rects[0].top });
+      }
+    }
+    if (!words.length) continue;
+    const text = words.map(x => x.w).join(' ');
+    const lines = []; // group by vertical position (words on one line share a top within a few px)
+    for (const x of words) { const l = lines.find(l => Math.abs(l.y - x.y) < 6); if (l) l.n++; else lines.push({ y: x.y, n: 1 }); }
+    lines.sort((a, b) => a.y - b.y);
+    if (words.length >= 3 && lines.length > 1 && lines[lines.length - 1].n === 1) out.push({ kind: 'widow', sel: sel(el), text: text.slice(0, 90) });
+    if (W >= 1024 && HEAD(el) && text.length <= 40 && lines.length > 1) out.push({ kind: 'wrap', sel: sel(el), text });
+  }
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push({ kind: 'overflow', sel: 'html', text: document.documentElement.scrollWidth + ' > ' + document.documentElement.clientWidth });
+  return out;
+})()`;
+
+async function open(lang, theme, w) {
+  const t = await (await fetch(`http://127.0.0.1:${DP}/json/new?about:blank`, { method: 'PUT' })).json();
+  const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; });
+  let id = 0; const pend = {};
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
+  const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+  for (const d of ['Runtime', 'Page']) await send(d + '.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: w < 600 });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{if(!sessionStorage.getItem('init')){localStorage.clear();sessionStorage.setItem('init','1');}localStorage.setItem('lp-lang','${lang}');localStorage.setItem('lp-theme','${theme}');}catch(e){}` });
+  const ev = async ex => (await send('Runtime.evaluate', { expression: ex, returnByValue: true, awaitPromise: true })).result?.result?.value;
+  const close = async () => { ws.close(); await fetch(`http://127.0.0.1:${DP}/json/close/` + t.id); };
+  return { send, ev, close };
+}
+
+const findings = []; let screens = 0;
+async function session(lang, theme, w) {
+  const { send, ev, close } = await open(lang, theme, w);
+  const measure = async screen => { screens++; for (const f of (await ev(MEASURE)) || []) findings.push({ screen, lang, theme, w, ...f }); };
+  const nav = async () => { await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` }); await sleep(1500); };
+  const answer = kind => ev(`(async()=>{
+    if(${JSON.stringify(kind)}==='dk'){document.querySelector('button.btn.ghost').click();return 'dk'}
+    const Q=await (await fetch('questions.json')).json();
+    const stem=document.getElementById('q-stem').textContent, lang=document.documentElement.lang;
+    const q=Q.find(q=>[q.text.en,q.text[lang]].some(x=>x&&x.stem===stem));
+    const tx=[q.text[lang],q.text.en].find(x=>x&&x.stem===stem), ci='abc'.indexOf(q.correct);
+    const btns=[...document.querySelectorAll('.opt')], isC=b=>b.querySelector('.opt-text').textContent===tx.options[ci];
+    (${JSON.stringify(kind)}==='right'?btns.find(isC):btns.find(b=>!isC(b))).click();return 'ok'})()`);
+  const next = async () => { await ev(`document.getElementById('next-btn').click()`); await sleep(250); };
+  for (const m of ['low', 'empty', 'rich']) { mode = m; await nav(); await measure('home-' + m); }
+  await ev(`document.querySelector('.hero .btn.primary').click()`); await sleep(350);
+  await measure('round-question');
+  await answer('right'); await sleep(350); await measure('round-answered');
+  await ev(`document.querySelector('#check-prompt summary').click()`); await sleep(200); await measure('check-card');
+  await next(); await answer('wrong'); await sleep(300); await measure('round-wrong');
+  await next(); await answer('dk'); await sleep(300);
+  for (let k = 0; k < 5; k++) { await next(); await answer(k % 2 ? 'wrong' : 'right'); await sleep(200); }
+  await next(); await sleep(300); await measure('results');
+  await ev(`[...document.querySelectorAll('.btn.ghost')].pop().click()`); await sleep(400);
+  await ev(`document.getElementById('hardest-btn').click()`); await sleep(400); await measure('hardest');
+  await close();
+}
+
+
+const only = process.argv[2];
+try {
+  for (const lang of ['en', 'tr', 'nl']) for (const theme of ['light', 'dark']) for (const w of [1600, 1280, 768, 390]) {
+    if (only && !`${lang}-${theme}-${w}`.includes(only)) continue;
+    let timer;
+    const guard = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`typo-check: session ${lang}-${theme}-${w} hung for 150 s`)), 150000); });
+    try { await Promise.race([session(lang, theme, w), guard]); } finally { clearTimeout(timer); }
+  }
+} finally { await shutdown(); }
+
+const seen = new Set(); let n = 0;
+for (const f of findings) {
+  const k = [f.screen, f.lang, f.theme, f.w, f.kind, f.sel, f.text].join('|');
+  if (seen.has(k)) continue; seen.add(k); n++;
+  console.log(`${f.kind.toUpperCase().padEnd(8)} screen=${f.screen} lang=${f.lang} theme=${f.theme} width=${f.w} selector=${f.sel} text="${f.text}"`);
+}
+console.log(`typo-check: ${screens} screens measured, ${n} finding(s)`);
+process.exit(n ? 1 : 0);

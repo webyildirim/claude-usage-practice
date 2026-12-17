@@ -388,8 +388,8 @@
       h('div', { class: 'hero-stat' },
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
-        h('p', { class: 'sub' }, t('home.mastered', { n: mastered }) + '  ·  ' + (ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
-        seen > 0 ? h('p', { class: 'note small' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
+        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
+        seen > 0 ? h('p', { class: 'hero-hint' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
         h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t(hadWrong ? 'home.weakCleared' : 'home.weakNone')))));
