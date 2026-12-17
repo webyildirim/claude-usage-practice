@@ -52,3 +52,12 @@ async function visit(stored, runInline) {
   console.log(failures ? failures + ' FAILED' : 'theme tests passed');
   process.exit(failures ? 1 : 0);
 })();
+
+// Mustafa 2026-12-17: the warm skin's main accent is the Claude-like terracotta (site cream background kept).
+{
+  const css = require('fs').readFileSync(require('path').join(__dirname, 'index.html'), 'utf8');
+  const warm = css.slice(css.indexOf(':root[data-skin="warm"] {'));
+  const acc = (warm.match(/--accent:\s*(#[0-9A-Fa-f]{6})/) || [])[1], dk = (warm.match(/--dk-accent:\s*(#[0-9A-Fa-f]{6})/) || [])[1];
+  if (!acc || acc.toUpperCase() !== '#B5470B' || !dk || dk.toUpperCase() !== '#F4A261') { console.error('FAIL warm accent must be terracotta (#B5470B light, #F4A261 dark), got ' + acc + ' / ' + dk); process.exit(1); }
+  console.log('warm accent terracotta ok');
+}

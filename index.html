@@ -38,12 +38,12 @@
   color-scheme: dark;
 }
 /* Skins. "classic" is the original indigo look (the values above, unchanged). "warm" (default) is a warm paper look with
- * a forest-green primary accent and a terracotta highlight. System fonts only: serif headings use a system serif stack.
+ * a terracotta primary accent (site cream background, serif headings). System fonts only: serif headings use a system serif stack.
  * The warm dark values are written once (--dk-*); the auto-dark block and the explicit dark block only map them. */
 :root[data-skin="warm"] {
-  --bg: #FFF8F0; --surface: #FFFFFF; --ink: #1C2A22; --muted: #4A5A50; --accent: #2D6A4F; --accent-ink: #FFFFFF; --line: #E6DCCB;
+  --bg: #FFF8F0; --surface: #FFFFFF; --ink: #1C2A22; --muted: #4A5A50; --accent: #B5470B; --accent-ink: #FFFFFF; --line: #E6DCCB;
   --ok: #1F6B45; --ok-bg: #E3F2E8; --bad: #9E3B2B; --bad-bg: #F8E6E1; --warm: #B5470B;
-  --dk-bg: #121A16; --dk-surface: #1B2620; --dk-ink: #F1ECE2; --dk-muted: #B9C4BB; --dk-accent: #74C69D; --dk-accent-ink: #0F1A14; --dk-line: #2C3A32;
+  --dk-bg: #121A16; --dk-surface: #1B2620; --dk-ink: #F1ECE2; --dk-muted: #B9C4BB; --dk-accent: #F4A261; --dk-accent-ink: #1A120C; --dk-line: #2C3A32;
   --dk-ok: #6FD39A; --dk-ok-bg: #1B3326; --dk-bad: #F08A77; --dk-bad-bg: #3A2420; --dk-warm: #F4A261;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
 }
@@ -57,7 +57,7 @@
   --bg: var(--dk-bg); --surface: var(--dk-surface); --ink: var(--dk-ink); --muted: var(--dk-muted); --accent: var(--dk-accent); --accent-ink: var(--dk-accent-ink); --line: var(--dk-line);
   --ok: var(--dk-ok); --ok-bg: var(--dk-ok-bg); --bad: var(--dk-bad); --bad-bg: var(--dk-bad-bg); --warm: var(--dk-warm);
 }
-:root[data-skin="warm"] :focus-visible { outline-color: var(--warm); }
+:root[data-skin="warm"] :focus-visible { outline-color: var(--ink); } /* the accent fills buttons, so the focus ring uses the text colour to stay visible */
 :root[data-skin="warm"] .bar span { background: var(--warm); }
 :root[data-skin="warm"] .brand-name { letter-spacing: -0.01em; }
 /* Links never fall back to the browser's blue and purple: the accent in every skin and mode, visited and hovered too. */
@@ -135,8 +135,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .verdict { padding: 10px 14px; border-radius: 12px; }
 .verdict.ok { background: var(--ok-bg); color: var(--ok); } .verdict.no { background: var(--bad-bg); color: var(--bad); }
 .source { color: var(--muted); font-size: .88rem; }
-.check { margin: 10px 0; } .check pre { white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .85rem; user-select: all; }
-.check summary { color: var(--accent); cursor: pointer; padding: 6px 0; }
+.tool { margin: 18px 0; padding: 16px 18px 14px; background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; }
+.tool-title { font-size: 1.15rem; margin: 0 0 4px; }
+.tool-lead { margin: 0 0 12px; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool .note { margin: 10px 0 0; }
+@media (max-width: 520px) { .tool-actions .btn { flex: 1 1 100%; } }
+.tool pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .85rem; user-select: all; }
+.tool summary { color: var(--accent); cursor: pointer; padding: 8px 0 0; width: fit-content; }
 .keys { color: var(--muted); font-size: .85rem; }
 .report { display: grid; gap: 10px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
 .report-opts { display: flex; flex-wrap: wrap; gap: 8px; }
