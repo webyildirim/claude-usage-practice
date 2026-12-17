@@ -23,7 +23,7 @@ function render(stats, bank) {
     lines.push('| # | Question | Id | Missed | Answers | Report |', '|---|---|---|---|---|---|');
     rows.forEach((r, i) => lines.push('| ' + (i + 1) + ' | ' + stem(r.id) + ' | ' + r.id + ' | ' + Math.round(100 * r.rate) + '% | ' + r.answered + ' | [wrong?](' + mdUrl(E.issueUrl(t, { id: r.id, lang: 'en', stem: rawStem(r.id) })) + ') |'));
   }
-  lines.push('', 'A hard question is either hard or wrong. If one of these looks wrong or outdated, use the "wrong?" link in its row, or [open an issue](https://github.com/webyildirim/claude-usage-practice/issues/new?template=wrong-answer.md).', '');
+  lines.push('', 'A hard question is either hard or wrong. If one of these looks wrong or outdated, use the "wrong?" link in its row, or [open an issue](' + E.ISSUES_URL + '?template=wrong-answer.md).', '');
   return lines.join('\n');
 }
 module.exports = { render };
