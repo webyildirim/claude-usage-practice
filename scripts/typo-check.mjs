@@ -3,6 +3,8 @@
 //   widow    last rendered line of a text block (p, li, h*, .note, button, ...) holds a single word, block has 3+ words
 //   wrap     a short heading (<= 40 chars) wraps at >= 1024 px
 //   btnwrap  a 2-word button label wraps onto two lines
+//   spaceloss a .nw helper span is a direct flex/grid item (a space before it would be swallowed)
+//   dangling a middle-dot separator ends a line (the next item starts the next line)
 //   overflow horizontal overflow of the page
 // Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
 // Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
@@ -70,17 +72,21 @@ const MEASURE = `(() => {
   }
   const HEAD = el => /^H[1-6]$/.test(el.tagName) || el.matches('.big,.brand-name,.tool-title');
   for (const [el, nodes] of blocks) {
-    const words = [];
+    const words = [], seps = [];
     for (const n of nodes) {
       const re = /\\S+/g; let m;
       while ((m = re.exec(n.textContent))) {
-        if (!/[\\p{L}\\p{N}]/u.test(m[0])) continue;
+        if (!/[\\p{L}\\p{N}]/u.test(m[0])) {
+          if (m[0] === '\u00b7') { const rr = document.createRange(); rr.setStart(n, m.index); rr.setEnd(n, m.index + 1); const q = rr.getClientRects(); if (q.length) seps.push({ y: q[0].top, idx: words.length }); }
+          continue;
+        }
         const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
         const rects = r.getClientRects(); if (!rects.length) continue;
         words.push({ w: m[0], top: Math.round(rects[0].top / 4), y: rects[0].top });
       }
     }
     if (!words.length) continue;
+    for (const sp of seps) { const nx = words[sp.idx]; if (nx && Math.abs(nx.y - sp.y) >= 6) out.push({ kind: 'dangling', sel: sel(el), text: words.map(x => x.w).join(' ').slice(0, 90) }); }
     const text = words.map(x => x.w).join(' ');
     const lines = []; // group by vertical position (words on one line share a top within a few px)
     for (const x of words) { const l = lines.find(l => Math.abs(l.y - x.y) < 6); if (l) { l.n++; l.t += ' ' + x.w; } else lines.push({ y: x.y, n: 1, t: x.w }); }
@@ -89,11 +95,15 @@ const MEASURE = `(() => {
     if (words.length === 2 && lines.length > 1 && (el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab'))) out.push({ kind: 'btnwrap', sel: sel(el), text });
     if (W >= 1024 && HEAD(el) && text.length <= 40 && lines.length > 1) out.push({ kind: 'wrap', sel: sel(el), text });
   }
+  // a nowrap helper span that is a direct flex/grid item has swallowed the space before it ("officialAnthropic docs")
+  for (const nw of document.querySelectorAll('#app .nw')) {
+    if (/flex|grid/.test(getComputedStyle(nw.parentElement).display)) out.push({ kind: 'spaceloss', sel: sel(nw.parentElement), text: nw.parentElement.textContent.trim().slice(0, 90) });
+  }
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push({ kind: 'overflow', sel: 'html', text: document.documentElement.scrollWidth + ' > ' + document.documentElement.clientWidth });
   return out;
 })()`;
 
-async function open(lang, theme, w) {
+async function open(lang, theme, w, seed) {
   const t = await (await fetch(`http://127.0.0.1:${DP}/json/new?about:blank`, { method: 'PUT' })).json();
   const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; });
   let id = 0; const pend = {};
@@ -102,18 +112,20 @@ async function open(lang, theme, w) {
   for (const d of ['Runtime', 'Page']) await send(d + '.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: w < 600 });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{let a=${SEED};Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();try{if(!sessionStorage.getItem('init')){localStorage.clear();sessionStorage.setItem('init','1');}localStorage.setItem('lp-lang','${lang}');localStorage.setItem('lp-theme','${theme}');}catch(e){}` });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{let a=${seed};Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();try{if(!sessionStorage.getItem('init')){localStorage.clear();sessionStorage.setItem('init','1');}localStorage.setItem('lp-lang','${lang}');localStorage.setItem('lp-theme','${theme}');}catch(e){}` });
   const ev = async ex => (await send('Runtime.evaluate', { expression: ex, returnByValue: true, awaitPromise: true })).result?.result?.value;
   const close = async () => { ws.close(); await fetch(`http://127.0.0.1:${DP}/json/close/` + t.id); };
   return { send, ev, close };
 }
 
 const WIDTHS = (process.env.TYPO_WIDTHS || '1600,1280,768,390,360').split(',').map(Number); // 320 is known not clean, see README
-const SEED = +(process.env.TYPO_SEED || 1); // question order is random in the app; a fixed seed makes the gate reproducible (TYPO_SEED=n for other samples)
+// Question order is random in the app, so each run is seeded (reproducible). Seed 1 covers every width; the other seeds add other question
+// samples at the narrow widths (<= 390 px), where wraps are tightest. TYPO_SEEDS=1,2,3 by default.
+const SEEDS = (process.env.TYPO_SEEDS || '1,2,3').split(',').map(Number);
 const findings = []; let screens = 0;
-async function session(lang, theme, w) {
-  const { send, ev, close } = await open(lang, theme, w);
-  const measure = async screen => { screens++; for (const f of (await ev(MEASURE)) || []) findings.push({ screen, lang, theme, w, ...f }); };
+async function session(lang, theme, w, seed) {
+  const { send, ev, close } = await open(lang, theme, w, seed);
+  const measure = async screen => { screens++; for (const f of (await ev(MEASURE)) || []) findings.push({ screen, lang, theme, w, seed, ...f }); };
   const nav = async () => { await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` }); await sleep(1500); };
   const answer = kind => ev(`(async()=>{
     if(${JSON.stringify(kind)}==='dk'){document.querySelector('button.btn.ghost').click();return 'dk'}
@@ -141,11 +153,12 @@ async function session(lang, theme, w) {
 
 const only = process.argv[2];
 try {
-  for (const lang of ['en', 'tr', 'nl']) for (const theme of ['light', 'dark']) for (const w of WIDTHS) {
+  for (const seed of SEEDS) for (const lang of ['en', 'tr', 'nl']) for (const theme of ['light', 'dark']) for (const w of WIDTHS) {
+    if (seed !== SEEDS[0] && w > 390) continue;
     if (only && !`${lang}-${theme}-${w}`.includes(only)) continue;
     let timer;
-    const guard = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`typo-check: session ${lang}-${theme}-${w} hung for 150 s`)), 150000); });
-    try { await Promise.race([session(lang, theme, w), guard]); } finally { clearTimeout(timer); }
+    const guard = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`typo-check: session ${lang}-${theme}-${w} seed ${seed} hung for 150 s`)), 150000); });
+    try { await Promise.race([session(lang, theme, w, seed), guard]); } finally { clearTimeout(timer); }
   }
 } finally { await shutdown(); }
 
@@ -153,7 +166,7 @@ const seen = new Set(); let n = 0;
 for (const f of findings) {
   const k = [f.screen, f.lang, f.theme, f.w, f.kind, f.sel, f.text].join('|');
   if (seen.has(k)) continue; seen.add(k); n++;
-  console.log(`${f.kind.toUpperCase().padEnd(8)} screen=${f.screen} lang=${f.lang} theme=${f.theme} width=${f.w} selector=${f.sel} text="${f.text}"${f.last ? ` lastline="${f.last}" before="${f.prev}"` : ''}`);
+  console.log(`${f.kind.toUpperCase().padEnd(8)} seed=${f.seed} screen=${f.screen} lang=${f.lang} theme=${f.theme} width=${f.w} selector=${f.sel} text="${f.text}"${f.last ? ` lastline="${f.last}" before="${f.prev}"` : ''}`);
 }
 console.log(`typo-check: ${screens} screens measured, ${n} finding(s)`);
 process.exit(n ? 1 : 0);

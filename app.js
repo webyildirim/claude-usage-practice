@@ -376,19 +376,37 @@
   /* Binds the last two words with a no-break space so a note never ends on a lone word (text-wrap: pretty does not always act across a link). */
   function glueTail(s) { return s.replace(/ (\S+)$/, '\u00a0$1'); }
 
-  /* Class fix for lone last words: after every render, keep the last two words of each prose block on one line (a nowrap span)
-   * (text-wrap: pretty alone leaves some, e.g. across links). Pairs longer than 24 characters are left alone so a long token cannot overflow. */
+  /* Wraps node.data[from, to) in <span class="nw"> (nowrap). textContent stays unchanged. If the text sits directly in a flex or grid
+   * container, the text node is first boxed in a plain span: otherwise the pieces become separate flex items and the space between
+   * them is collapsed ("officialAnthropic docs"). No empty text nodes are left behind. */
+  function nowrapRange(node, from, to) {
+    var parent = node.parentNode;
+    if (/flex|grid/.test(window.getComputedStyle(parent).display)) {
+      var box = h('span', null); parent.insertBefore(box, node); box.appendChild(node); parent = box;
+    }
+    var text = node.data, nw = h('span', { class: 'nw' }, text.slice(from, to)), after = text.slice(to);
+    node.data = text.slice(0, from);
+    parent.insertBefore(nw, node.nextSibling);
+    if (after) parent.insertBefore(document.createTextNode(after), nw.nextSibling);
+    if (!node.data) parent.removeChild(node);
+  }
+
+  /* Class fix for broken lines, run after every render on prose blocks: (1) the last two words stay together so a block never ends
+   * on a lone word (text-wrap: pretty alone leaves some, e.g. across links; pairs over 24 characters are left alone so a long token
+   * cannot overflow); (2) a middle-dot separator stays with the word after it, so it never dangles at the end of a line. */
   function glueTails(root) {
     root.querySelectorAll('p, li, h1, h2, h3, .opt-text, .opt-why').forEach(function (el) {
       if (el.closest('pre, summary, .toast')) return;
-      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), last = null, n;
-      while ((n = w.nextNode())) if (n.data.trim()) last = n;
-      var m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
-      if (!m || m[1].length + m[2].length > 24) return;
-      var nw = h('span', { class: 'nw' }, m[1] + ' ' + m[2]); /* a wrapper, not a no-break space, so textContent stays unchanged */
-      last.parentNode.insertBefore(nw, last.nextSibling);
-      last.data = last.data.slice(0, m.index);
-      if (m[3]) nw.parentNode.insertBefore(document.createTextNode(m[3]), nw.nextSibling);
+      var texts = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (n.data.trim()) texts.push(n);
+      var last = texts[texts.length - 1], m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
+      if (m && m[1].length + m[2].length <= 24) nowrapRange(last, m.index, m.index + m[1].length + 1 + m[2].length);
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), dots = [];
+      while ((n = tw.nextNode())) if (!n.parentNode.classList.contains('nw') && /\s\u00b7\s+\S/.test(n.data)) dots.push(n);
+      dots.forEach(function (node) {
+        var d = /\u00b7\s+\S+/.exec(node.data);
+        if (d) nowrapRange(node, d.index, d.index + d[0].length);
+      });
     });
   }
 
@@ -407,7 +425,7 @@
       h('div', { class: 'hero-stat' },
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
-        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), ' \u00b7 ', h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
+        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), ' ', h('span', null, '\u00b7\u00a0' + (ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean')))), /* the dot stays with the second part, so it never ends a line */
         seen > 0 ? h('p', { class: 'hero-hint' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
