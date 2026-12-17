@@ -7,6 +7,7 @@ const bank = JSON.parse(fs.readFileSync(DIR + 'questions.json', 'utf8'));
 const html = fs.readFileSync(DIR + 'index.html', 'utf8').replace(/<script src[^>]*><\/script>/g, '');
 let failures = 0; const fail = (m) => { failures++; console.log('FAIL', m); };
 const check = (c, m) => { if (!c) fail(m); };
+const I18N_DICT = (l) => require('./i18n.js').DICT[l];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // engine
@@ -31,7 +32,11 @@ async function visit(o) {
   w.fetch = (u, init) => {
     calls.push({ u: String(u), init });
     if (u === 'questions.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(o.bank || bank) });
-    if (/\/stats$/.test(u)) return o.statsFail ? Promise.reject(new Error('down')) : Promise.resolve({ ok: true, json: () => Promise.resolve({ questions: o.rows || [] }) });
+    if (/\/stats$/.test(u)) {
+      if (o.statsFail) return Promise.reject(new Error('down'));
+      const res = { ok: true, json: () => Promise.resolve({ questions: o.rows || [] }) };
+      return o.statsDelay ? new Promise((r) => setTimeout(() => r(res), o.statsDelay)) : Promise.resolve(res);
+    }
     if (/\/a$/.test(u)) { if (o.postThrows) throw new Error('sync boom'); return o.postFail ? Promise.reject(new Error('offline')) : Promise.resolve({ ok: true }); }
     return Promise.reject(new Error('unexpected ' + u));
   };
@@ -121,7 +126,9 @@ async function answerFirst(v, which) {
   const card = v.d.getElementById('community-card');
   check(card && card.classList.contains('tool'), 'community card missing or not class tool');
   if (card) {
-    check(/195/.test(card.querySelector('#community-totals').textContent) && /5/.test(card.querySelector('#community-totals').textContent), 'totals line: ' + card.querySelector('#community-totals').textContent);
+    check(card.querySelector('#community-totals').textContent === require('./i18n.js').make('en')('community.totals', { answers: 195, questions: 5 }), 'totals line: ' + card.querySelector('#community-totals').textContent);
+    check([...card.querySelectorAll('#community-totals strong')].map((e) => e.textContent).join(',') === '195,5', 'totals numbers are bold');
+    check(card.querySelector('#hardest-btn').classList.contains('btn') && !card.querySelector('#hardest-btn').classList.contains('primary'), 'card button is plain btn');
     const top = [...card.querySelectorAll('#community-top li')];
     check(top.length === 3, 'top 3 expected, got ' + top.length);
     check(top[0] && /90%/.test(top[0].textContent) && top[0].textContent.includes(stem(served[0]).slice(0, 40)), 'top row 1');
@@ -129,6 +136,7 @@ async function answerFirst(v, which) {
     check(top[2] && /67%/.test(top[2].textContent), 'top row 3');
     check(!top.some((li) => li.textContent.includes(stem(served[4]).slice(0, 40)) && stem(served[4]) !== stem(served[0])), 'under-MIN_SAMPLE question must not rank');
     check(top.every((li) => li.querySelector('strong').textContent.length <= 90), 'stems truncated to 90');
+    check(top.every((li) => li.querySelector('.pct')), 'every row has the pct label in its own block');
     check(!card.querySelector('#community-empty'), 'no empty state when there are rows');
     const help = card.querySelector('#community-help');
     check(help && help.href === 'https://github.com/webyildirim/claude-usage-practice/blob/main/CONTRIBUTING.md' && help.target === '_blank' && /noopener/.test(help.rel) && /noreferrer/.test(help.rel), 'help link');
@@ -148,10 +156,10 @@ async function answerFirst(v, which) {
   check(/İlk cevaplar toplanıyor/.test(require('./i18n.js').make('tr')('community.empty', { min: 20 })), 'tr invite wording');
   // after answering: count-only below MIN_SAMPLE, percent at/above
   v = await visit({ url: '/claude-practice/api', rows: all(7, 3) }); await answerFirst(v, 'wrong');
-  check(!v.d.getElementById('miss-line') && /7 people/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'below MIN_SAMPLE: count-only line, got ' + (v.d.getElementById('count-line') || {}).textContent);
+  check(!v.d.getElementById('miss-line') && /Answered 7 times so far/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'below MIN_SAMPLE: count-only line, got ' + (v.d.getElementById('count-line') || {}).textContent);
   check(v.d.getElementById('count-line') && v.d.getElementById('count-line').nextElementSibling === v.d.getElementById('check-card'), 'count line sits right above the check card');
   v = await visit({ url: '/claude-practice/api', rows: all(1, 0) }); await answerFirst(v, 'wrong');
-  check(/1 person answered/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'singular count line');
+  check(/Answered once so far/.test((v.d.getElementById('count-line') || {}).textContent || ''), 'singular count line');
   v = await visit({ url: '/claude-practice/api', rows: all(0, 0) }); await answerFirst(v, 'wrong');
   check(!v.d.getElementById('count-line') && !v.d.getElementById('miss-line'), 'zero answers: nothing shown');
   v = await visit({ url: '/claude-practice/api', rows: all(20, 15) }); await answerFirst(v, 'wrong');
@@ -254,6 +262,36 @@ async function answerFirst(v, which) {
   const md = render({ questions: [{ id: ids[0], answered: 100, wrong: 90 }, { id: ids[1], answered: 5, wrong: 5 }] }, bank);
   check(md.includes('| 1 |') && md.includes(ids[0]) && !md.includes('| ' + ids[1] + ' |'), 'STATS.md: ranks the sampled question only');
   check(render({ questions: [] }, bank).includes('Not enough answers yet.'), 'STATS.md: empty state');
+  // community card review fixes (2026-12-17)
+  const TT = (l) => require('./i18n.js').make(l);
+  v = await visit({ url: '/claude-practice/api', rows: crows, statsDelay: 150 });
+  check(v.d.getElementById('community-totals') && v.d.getElementById('community-totals').textContent === TT('en')('community.totals', { answers: 195, questions: 5 }) && !v.d.getElementById('community-empty'), 'stats arriving after questions: home must re-render with real totals, got ' + (v.d.getElementById('community-totals') || {}).textContent);
+  v = await visit({ url: '/claude-practice/api', statsFail: true });
+  check(!!v.d.getElementById('community-card') && !v.d.getElementById('community-totals') && !v.d.getElementById('community-empty'), 'stats failed: no false zero totals and no invite');
+  v = await visit({ url: '/claude-practice/api', statsDelay: 5000, rows: crows });
+  check(!v.d.getElementById('community-totals') && !v.d.getElementById('community-empty'), 'stats pending: no totals and no invite');
+  for (const lang of ['en', 'tr', 'nl']) {
+    const T = TT(lang);
+    check(!/\b(people|kişi|mensen|persoon)\b/.test(T('stats.count', { n: 5 }) + T('stats.countOne')), lang + ': count lines count answers, not people');
+    check(!/contribut|katkı|bijdrage/i.test(I18N_DICT(lang)['stats.hardestDesc']), lang + ': hardestDesc must not carry the invite (hardest-cta does)');
+    check(T('hardest.improveTitle').length > 10, lang + ': improve link title');
+    v = await visit({ url: '/claude-practice/api', rows: [{ id: served[0], answered: 1, wrong: 0 }], lang });
+    const tl = v.d.getElementById('community-totals');
+    check(tl && tl.textContent === T('community.totals', { answers: 1, questions: 1 }) && !/1 (answers|antwoorden|cevaplar)\b/.test(tl.textContent) && !/1 (questions|vragen)\b/.test(tl.textContent), lang + ': singular totals: ' + (tl || {}).textContent);
+  }
+  assert.ok(E.REPO_URL && E.ISSUES_URL === E.REPO_URL + '/issues/new' && E.CONTRIBUTING_URL === E.REPO_URL + '/blob/main/CONTRIBUTING.md', 'urls derive from one REPO_URL');
+  check(!/github\.com\/webyildirim/.test(fs.readFileSync(DIR + 'app.js', 'utf8')), 'app.js must not hardcode the repo url');
+  check(!/github\.com\/webyildirim/.test(fs.readFileSync(DIR + 'scripts/stats-report.js', 'utf8')), 'stats-report.js must not hardcode the repo url');
+  assert.strictEqual(E.truncate('short', 90), 'short');
+  { const long = 'word '.repeat(30).trim() + ' \u{1F600}\u{1F600}end'; const o = E.truncate('a'.repeat(5) + ' ' + '\u{1F600}'.repeat(100), 20);
+    assert.ok(Array.from(o).length <= 20 && o.endsWith('\u2026') && !/[\ud800-\udbff]\u2026/.test(o) && !/[\ud800-\udbff]$/.test(o.slice(0, -1)), 'truncate by code points: ' + o);
+    const w = E.truncate('alpha beta gamma delta epsilon', 18); assert.strictEqual(w, 'alpha beta gamma\u2026', 'word boundary: ' + w); void long; }
+  v = await visit({ url: '/claude-practice/api', rows: crows }); v.d.getElementById('hardest-btn').click();
+  { const imp = v.d.querySelector('.hardest li a.link'); const T = TT('en');
+    check(imp && imp.getAttribute('title') === T('hardest.improveTitle') && imp.getAttribute('aria-label') === T('hardest.improve') + '. ' + T('hardest.improveTitle') && /GitHub/.test(T('hardest.improveTitle')), 'improve link names GitHub and the new tab'); }
+  const idx = fs.readFileSync(DIR + 'index.html', 'utf8');
+  check(/\.weaklist \.pct\s*\{[^}]*display:\s*block/.test(idx), 'css: pct label is a block');
+  check(/\.tool-actions \.link\s*\{[^}]*margin-left:\s*0/.test(idx), 'css: tool-actions link is left aligned');
   console.log(failures ? failures + ' FAILED' : 'stats tests passed');
   process.exit(failures ? 1 : 0);
 })();

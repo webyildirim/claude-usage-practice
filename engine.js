@@ -255,10 +255,21 @@
 
   /* One builder for every "Wrong or outdated" link (in the app and in STATS.md). `t` is an I18N translator, `v` is { id, lang, stem }
    * where lang is the language of the stem shown. labels=correction is only honoured by GitHub for people who can triage; for everyone else it is ignored, which is harmless. */
-  var ISSUES_URL = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
+  var REPO_URL = 'https://github.com/webyildirim/claude-usage-practice';
+  var ISSUES_URL = REPO_URL + '/issues/new';
+  var CONTRIBUTING_URL = REPO_URL + '/blob/main/CONTRIBUTING.md';
   function issueUrl(t, v) {
     var vars = { id: v.id, lang: v.lang, stem: String(v.stem).slice(0, 160) };
     return ISSUES_URL + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
+  }
+
+  /* Cut `s` to at most `max` code points (never inside a surrogate pair), at a word boundary when one is close enough, with an ellipsis. */
+  function truncate(s, max) {
+    var cps = Array.from(String(s));
+    if (cps.length <= max) return String(s);
+    var cut = cps.slice(0, max - 1).join(''), sp = cut.lastIndexOf(' ');
+    if (sp > max / 2) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:.\-]+$/, '') + '\u2026';
   }
 
   /* The "Check my project" prompt for Claude Code. `t` is an I18N translator, `o` is { lang, topic, concept, fact } (display strings;
@@ -273,6 +284,7 @@
   }
 
   return {
+    REPO_URL: REPO_URL, ISSUES_URL: ISSUES_URL, CONTRIBUTING_URL: CONTRIBUTING_URL, truncate: truncate,
     issueUrl: issueUrl, checkPrompt: checkPrompt,
     DAY: DAY, INTERVAL_DAYS: INTERVAL_DAYS, SERVED: SERVED, REPORT_HIDE_AT: REPORT_HIDE_AT,
     dayKey: dayKey, rngFrom: rngFrom, shuffle: shuffle, pickOrder: pickOrder,

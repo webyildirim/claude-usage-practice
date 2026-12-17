@@ -129,7 +129,7 @@
     if (!STATS_URL) return;
     try {
       withTimeout(fetch(STATS_URL + '/stats', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); }), 10000)
-        .then(function (j) { S.stats = E.statsById(j); if (S.view === 'round' || S.view === 'hardest') render(); }, function () {});
+        .then(function (j) { S.stats = E.statsById(j); if (S.view === 'round' || S.view === 'hardest' || (S.view === 'home' && S.ready)) render(); }, function () {});
     } catch (e) { /* statistics are optional */ }
   }
   function missPct(id) {
@@ -423,25 +423,33 @@
 
   /* Community card: live totals, the 3 hardest questions, and two ways in (see all, help improve). Shown only when community stats are on.
    * Placed right after the start area: the first screen shows what to do (start) and why it matters (what others miss) before the topic grid. */
-  var CONTRIBUTING_URL = 'https://github.com/webyildirim/claude-usage-practice/blob/main/CONTRIBUTING.md';
+  var CONTRIBUTING_URL = E.CONTRIBUTING_URL;
+  var STEM_MAX = 90;
   function servedIds() { return S.questions.filter(function (q) { return E.served(q, null, null, S.hidden); }).map(function (q) { return q.id; }); }
+  /* The /stats payload rebuilt from the by-id map (null until stats arrived or when they failed), and the question map; shared by card and list. */
+  function statsPayload() { return S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null; }
+  function questionsById() { var m = {}; S.questions.forEach(function (q) { m[q.id] = q; }); return m; }
+  /* Totals line with the two numbers in bold: the translation is filled with markers, then split around them. */
+  function totalsLine(tot) {
+    var parts = t('community.totals', { answers: '\u0001', questions: '\u0002' }).split(/([\u0001\u0002])/);
+    return parts.map(function (p) { return p === '\u0001' ? h('strong', null, String(tot.answers)) : p === '\u0002' ? h('strong', null, String(tot.questions)) : p; });
+  }
   function communityCard() {
-    var ids = servedIds(), payload = S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null;
-    var tot = E.communityTotals(payload, ids), top = E.hardest(payload, ids, 3);
-    var byId = {}; S.questions.forEach(function (q) { byId[q.id] = q; });
+    var ids = servedIds(), payload = statsPayload(), byId = questionsById();
+    /* Stats not loaded (pending or failed) is not "zero answers": show neither totals nor the invite. */
+    var tot = payload ? E.communityTotals(payload, ids) : null, top = payload ? E.hardest(payload, ids, 3) : [];
     var body = top.length
       ? h('ol', { class: 'weaklist', id: 'community-top' }, top.map(function (r) {
-          var stem = textOf(byId[r.id]).t.stem;
-          return h('li', null, h('strong', null, stem.length > 90 ? stem.slice(0, 89).replace(/\s+$/, '') + '\u2026' : stem), ' ',
-            h('span', { class: 'note small' }, t('community.missed', { pct: Math.round(100 * r.rate) })));
+          return h('li', null, h('strong', null, E.truncate(textOf(byId[r.id]).t.stem, STEM_MAX)), ' ',
+            h('span', { class: 'note small pct' }, t('community.missed', { pct: Math.round(100 * r.rate) })));
         }))
-      : h('p', { class: 'note', id: 'community-empty' }, t('community.empty', { min: E.MIN_SAMPLE }));
+      : (payload ? h('p', { class: 'note', id: 'community-empty' }, t('community.empty', { min: E.MIN_SAMPLE })) : null);
     return h('section', { class: 'tool', id: 'community-card', 'aria-labelledby': 'community-title' },
       h('h3', { class: 'tool-title', id: 'community-title' }, t('community.title')),
-      h('p', { class: 'tool-lead', id: 'community-totals' }, t('community.totals', { answers: tot.answers, questions: tot.questions })),
+      tot ? h('p', { class: 'tool-lead', id: 'community-totals' }, totalsLine(tot)) : null,
       body,
       h('div', { class: 'tool-actions' },
-        h('button', { type: 'button', id: 'hardest-btn', class: 'btn primary', onclick: function () { go('hardest'); } }, t('community.see')),
+        h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('community.see')),
         h('a', { class: 'link', id: 'community-help', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer' }, t('community.help'))),
       h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacy')));
   }
@@ -576,9 +584,8 @@
 
   function hardestView() {
     var root = h('main', { class: 'view hardest' });
-    var byId = {}; S.questions.forEach(function (q) { byId[q.id] = q; });
-    var served = servedIds();
-    var rows = E.hardest(S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null, served, HARDEST_N);
+    var byId = questionsById();
+    var rows = E.hardest(statsPayload(), servedIds(), HARDEST_N);
     root.appendChild(h('h2', null, t('stats.hardestTitle')));
     root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
     root.appendChild(h('p', { class: 'note', id: 'hardest-cta' }, t('hardest.cta'), ' ',
@@ -586,7 +593,7 @@
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
       return h('li', null, h('strong', null, textOf(q).t.stem), ' ', h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
-        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('hardest.improve')));
+        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer', title: t('hardest.improveTitle'), 'aria-label': t('hardest.improve') + '. ' + t('hardest.improveTitle') }, t('hardest.improve')));
     })) : h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')));
     root.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: function () { go('home'); } }, t('common.back'))));
     return root;
