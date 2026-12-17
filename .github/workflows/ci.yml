@@ -1,8 +1,18 @@
 name: ci
 on:
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'LICENSE'
+      - 'stats.json'
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'LICENSE'
+      - 'stats.json'
 jobs:
   test:
     runs-on: ubuntu-latest
