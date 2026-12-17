@@ -190,14 +190,18 @@
   function topicsOf(level) {
     return ALL_TOPICS.filter(function (tp) { return S.questions.some(function (q) { return (!level || q.level === level) && q.topic === tp; }); });
   }
-  function conceptTitle(c) {
-    var key = 'concept.' + c, v = t(key);
+  /* Display strings for a topic or concept in one language. lang defaults to the UI language; 'en' never falls back to the UI language
+   * (a concept without an English dictionary key uses the question's own English conceptTitle). */
+  function translatorFor(lang) { return !lang || lang === S.lang ? t : I.make(lang); }
+  function conceptTitle(c, lang) {
+    lang = lang || S.lang;
+    var key = 'concept.' + c, v = translatorFor(lang)(key);
     if (v !== key) return v;
     var q = S.questions.filter(function (x) { return x.concept === c; })[0];
-    var loc = q && q.text && q.text[S.lang];
+    var loc = q && q.text && q.text[lang];
     return (loc && loc.conceptTitle) || (q && q.conceptTitle) || c;
   }
-  function topicName(tp) { var key = 'topic.' + tp, v = t(key); return v === key ? tp : v; }
+  function topicName(tp, lang) { var key = 'topic.' + tp, v = translatorFor(lang)(key); return v === key ? tp : v; }
   function topicStats(topic) {
     var qs = S.questions.filter(function (q) { return E.served(q, lv(), topic, S.hidden); });
     var seen = 0, tries = 0, right = 0;
@@ -422,28 +426,39 @@
   var EN_SRC_TOKENS = 'https://platform.claude.com/docs/en/about-claude/pricing';
   var EN_SRC_LANGS = 'https://platform.claude.com/docs/en/build-with-claude/multilingual-support';
   function checkBlock(q, tx) {
-    var prompt = E.checkPrompt(t, q, { lang: S.lang, topic: topicName(q.topic), concept: conceptTitle(q.concept), fact: tx.t.why['abc'.indexOf(q.correct)] });
+    var correctIdx = 'abc'.indexOf(q.correct);
+    /* The prompt for one language: topic, concept and fact all come from that language (English is the source, never the UI language). */
+    function promptFor(lang) {
+      var tl = translatorFor(lang), loc = lang === S.lang ? tx.t : q.text[lang];
+      return E.checkPrompt(tl, q, { lang: lang, topic: topicName(q.topic, lang), concept: conceptTitle(q.concept, lang), fact: loc.why[correctIdx] });
+    }
     var hint = h('p', { class: 'note small', id: 'check-hint', role: 'status' });
-    var box = h('details', { class: 'check-prompt', id: 'check-prompt' }, h('summary', null, t('check.show')), h('pre', { id: 'check-text' }, prompt));
-    function failed() { hint.textContent = t('check.failed'); box.open = true; }
-    function copy(text) {
+    var pre = h('pre', { id: 'check-text', tabindex: '-1' });
+    var box = h('details', { class: 'check-prompt', id: 'check-prompt' }, h('summary', null, t('check.show')), pre);
+    function show(text) { pre.textContent = text; }
+    function say(msg) { hint.textContent = ''; hint.textContent = msg; } /* clear first so a repeat copy is announced again */
+    function failed(text) {
+      show(text); say(t('check.failed')); box.open = true; pre.focus();
+      try { var sel = window.getSelection(); if (sel) sel.selectAllChildren(pre); } catch (e) { /* selecting is a convenience only */ }
+    }
+    function copy(lang, okKey) {
+      var text = promptFor(lang);
+      show(text);
       var cb = navigator.clipboard;
-      if (!cb || typeof cb.writeText !== 'function') { failed(); return; }
-      try { Promise.resolve(cb.writeText(text)).then(function () { hint.textContent = t('check.copied'); }, failed); } catch (e) { failed(); }
+      if (!cb || typeof cb.writeText !== 'function') { failed(text); return; }
+      try { Promise.resolve(cb.writeText(text)).then(function () { say(t(okKey)); }, function () { failed(text); }); } catch (e) { failed(text); }
     }
     /* Outside English: recommend English for prompts, CLAUDE.md and skills (other languages usually cost more tokens),
      * and offer the English prompt with one click. */
     var en = null;
     if (S.lang !== 'en') {
-      var tEn = I.make('en'), tk = 'topic.' + q.topic, ck = 'concept.' + q.concept;
-      var enPrompt = E.checkPrompt(tEn, q, { lang: 'en', topic: tEn(tk) === tk ? q.topic : tEn(tk), concept: tEn(ck) === ck ? conceptTitle(q.concept) : tEn(ck),
-        fact: q.text.en.why['abc'.indexOf(q.correct)] });
       en = h('div', { class: 'check-en' }, h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
-          h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener' }, t('check.enSrcTokens')), ', ',
-          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener' }, t('check.enSrcLangs')), '.'),
-        h('button', { type: 'button', id: 'check-en-btn', class: 'btn small', onclick: function () { copy(enPrompt); } }, t('check.enBtn')));
+          h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcTokens')), ', ',
+          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcLangs')), '.'),
+        h('button', { type: 'button', id: 'check-en-btn', class: 'btn small', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn')));
     }
-    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: function () { copy(prompt); } }, t('check.btn')), en, hint, box);
+    show(promptFor(S.lang));
+    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: function () { copy(S.lang, 'check.copied'); } }, t('check.btn')), en, hint, box);
   }
 
   function roundView() {

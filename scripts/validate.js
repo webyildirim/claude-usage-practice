@@ -1,5 +1,5 @@
 /* Checks questions.json against the contribution rules. Run: node scripts/validate.js */
-const fs = require('fs'); const path = require('path');
+const fs = require('fs'); const path = require('path'); const { printsSecrets } = require('./secret-lint.js');
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'questions.json'), 'utf8'));
 const LEVELS = ['newbie', 'driver', 'master'];
 const STATUSES = ['live', 'reviewed', 'draft', 'retired'];
@@ -28,6 +28,7 @@ for (const q of bank) {
         if (p.length > 1000) bad(id, 'check.' + l + ' must stay under 1000 characters');
         if (!p.includes(q.docUrl)) bad(id, 'check.' + l + ' must contain the docUrl');
         if (!/\b(secret|geheim|gizli)/i.test(p)) bad(id, 'check.' + l + ' must say not to print secrets');
+        if (printsSecrets(p)) bad(id, 'check.' + l + ' tells Claude to print secrets');
       }
     }
   }
