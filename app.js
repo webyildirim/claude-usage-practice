@@ -10,6 +10,9 @@
   var ALL_TOPICS = ['basics', 'workflows', 'permissions', 'settings', 'claudemd', 'hooks', 'caching', 'models', 'sessions', 'agents', 'tokens', 'cicd', 'security', 'evals'];
   var MIXED_HOURS = [1, 2];
   var REASONS = ['wrong', 'ambiguous', 'hint', 'outdated', 'translation'];
+  var STATS_URL = (typeof window.LP_STATS_URL === 'string' && window.LP_STATS_URL) ? window.LP_STATS_URL.replace(/\/+$/, '') : ''; /* community statistics: off unless the hosting page sets it */
+  var REPO_ISSUES = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
+  var HARDEST_N = 10;
   var FLUSH_EVERY = 20 * 3600 * 1000;
 
   var S = {
@@ -18,7 +21,7 @@
     qstate: {}, cstate: {}, prefs: {},
     db: null, user: null, uid: null, canWrite: false, isEditor: false,
     ready: false, userLoaded: false, saveError: false,
-    round: null, team: null, teamLoading: false, toast: ''
+    stats: null, round: null, team: null, teamLoading: false, toast: ''
   };
   var t = I.make('en');
 
@@ -97,6 +100,34 @@
     if (m === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
     render();
+  }
+
+  /* ---------- community statistics (anonymous tallies, see README) ---------- */
+  function optedOut() {
+    return navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  }
+  /* Fire and forget: one { id, correct } per answer, same origin, no cookies, never blocks or breaks the quiz. */
+  function sendTally(id, correct) {
+    if (!STATS_URL || optedOut()) return;
+    try {
+      var p = fetch(STATS_URL + '/a', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, correct: !!correct }), credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true });
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) { /* statistics are optional */ }
+  }
+  function loadStats() {
+    if (!STATS_URL) return;
+    try {
+      withTimeout(fetch(STATS_URL + '/stats', { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); }), 10000)
+        .then(function (j) { S.stats = E.statsById(j); if (S.view === 'round' || S.view === 'hardest') render(); }, function () {});
+    } catch (e) { /* statistics are optional */ }
+  }
+  function missPct(id) {
+    var r = E.missRate(S.stats && S.stats[id]);
+    return r == null ? null : Math.round(100 * r);
+  }
+  function issueUrl(q) {
+    var vars = { id: q.id, lang: S.lang, stem: textOf(q).t.stem.slice(0, 160) };
+    return REPO_ISSUES + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
   }
 
   /* ---------- loading ---------- */
@@ -226,6 +257,7 @@
     var chosenOriginal = pick === 3 ? -1 : R.order[pick];
     var result = pick === 3 ? 'dk' : (chosenOriginal === correctIdx ? 'right' : 'wrong');
     R.answered = true; R.picked = pick;
+    sendTally(q.id, result === 'right');
     R.results.push({ id: q.id, concept: q.concept, topic: q.topic, result: result });
     R.streak = result === 'right' ? R.streak + 1 : 0; R.best = Math.max(R.best, R.streak);
 
@@ -362,8 +394,10 @@
             })))));
     }
 
+    if (STATS_URL) root.appendChild(h('section', { class: 'hero-actions' },
+      h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('stats.hardest'))));
     root.appendChild(h('section', { class: 'privacy' },
-      h('p', null, STATIC ? t('home.privacyLocal') : t('home.privacy', { min: MIN_CONTRIB })),
+      h('p', null, STATS_URL ? t('stats.privacy') : STATIC ? t('home.privacyLocal') : t('home.privacy', { min: MIN_CONTRIB })),
       (!STATIC && S.canWrite && S.userLoaded) ? h('label', { class: 'check', for: 'share-toggle' },
         h('input', { type: 'checkbox', id: 'share-toggle', checked: S.prefs.share !== false ? true : null, onchange: function (e) { setShare(e.target.checked); } }),
         h('span', null, t('home.shareStats'))) : null));
@@ -405,11 +439,14 @@
       var last = R.results[R.results.length - 1].result;
       root.appendChild(h('div', { class: 'verdict ' + (last === 'right' ? 'ok' : 'no'), role: 'status' },
         h('strong', null, last === 'right' ? t('round.right') : (last === 'dk' ? t('round.dkFeedback') : t('round.wrong')))));
+      var mp = missPct(q.id);
+      if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
       if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
       var actions = h('div', { class: 'actions' },
         h('button', { type: 'button', id: 'next-btn', class: 'btn primary', onclick: advance }, R.i + 1 >= R.ids.length ? t('round.finish') : t('round.next')));
-      if (STATIC) { /* no reports in the static site */ } else if (R.reported[q.id]) actions.appendChild(h('span', { class: 'note small' }, t('round.reported')));
+      if (STATIC) { /* in-app reports need the shared database */ } else if (R.reported[q.id]) actions.appendChild(h('span', { class: 'note small' }, t('round.reported')));
       else actions.appendChild(h('button', { type: 'button', class: 'link', onclick: function () { R.reporting = !R.reporting; render(); } }, t('round.report')));
+      actions.appendChild(h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('round.reportIssue')));
       root.appendChild(actions);
       if (R.reporting) {
         root.appendChild(h('div', { class: 'report', role: 'group', 'aria-label': t('report.title') },
@@ -444,6 +481,21 @@
     return root;
   }
 
+  function hardestView() {
+    var root = h('main', { class: 'view hardest' });
+    var byId = {}; S.questions.forEach(function (q) { byId[q.id] = q; });
+    var served = S.questions.filter(function (q) { return E.served(q, null, null, S.hidden); }).map(function (q) { return q.id; });
+    var rows = E.hardest(S.stats ? { questions: Object.keys(S.stats).map(function (k) { return S.stats[k]; }) } : null, served, HARDEST_N);
+    root.appendChild(h('h2', null, t('stats.hardestTitle')));
+    root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
+    root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
+      var q = byId[r.id];
+      return h('li', null, h('strong', null, textOf(q).t.stem), ' ', h('span', { class: 'note small' }, t('stats.hardestRow', { pct: Math.round(100 * r.rate), n: r.answered })),
+        ' ', h('a', { class: 'link', href: issueUrl(q), target: '_blank', rel: 'noopener noreferrer' }, t('round.reportIssue')));
+    })) : h('p', { class: 'note', id: 'hardest-empty' }, t('stats.hardestEmpty')));
+    root.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: function () { go('home'); } }, t('common.back'))));
+    return root;
+  }
   function karneView() {
     var root = h('main', { class: 'view' }, h('h2', null, t('karne.title')), h('p', { class: 'note' }, t('karne.intro')));
     var card = E.mistakeCard(S.questions, S.qstate, S.cstate, S.hidden);
@@ -544,7 +596,7 @@
   function render() {
     var app = document.getElementById('app');
     var focusId = document.activeElement && document.activeElement.id;
-    var body = S.view === 'round' ? roundView() : S.view === 'done' ? doneView() : S.view === 'team' ? teamView() : S.view === 'karne' ? karneView() : S.view === 'editors' ? editorsView() : homeView();
+    var body = S.view === 'round' ? roundView() : S.view === 'done' ? doneView() : S.view === 'hardest' ? hardestView() : S.view === 'team' ? teamView() : S.view === 'karne' ? karneView() : S.view === 'editors' ? editorsView() : homeView();
     app.textContent = '';
     app.appendChild(header());
     app.appendChild(body);
@@ -570,6 +622,7 @@
     S.lang = pickLang(); t = I.make(S.lang); document.documentElement.lang = S.lang; document.title = t('app.title');
     var th = lsGet('lp-theme'); if (th === 'light' || th === 'dark') { S.theme = th; document.documentElement.setAttribute('data-theme', th); }
     render();
+    loadStats();
     var dbP = (window.claude && window.claude.use) ? window.claude.use('db') : Promise.resolve(null);
     var userP = (window.claude && window.claude.use) ? window.claude.use('user') : Promise.resolve(null);
     Promise.all([withTimeout(dbP, 15000).catch(function () { return null; }), withTimeout(userP, 15000).catch(function () { return null; })]).then(function (r) {
