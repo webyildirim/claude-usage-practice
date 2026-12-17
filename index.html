@@ -38,7 +38,7 @@
   color-scheme: dark;
 }
 /* Skins. "classic" is the original indigo look (the values above, unchanged). "warm" (default) is a warm paper look with
- * a forest-green primary accent and a terracotta highlight. System fonts only: serif headings use a system serif stack.
+ * a terracotta primary accent (site cream background, serif headings). System fonts only: serif headings use a system serif stack.
  * The warm dark values are written once (--dk-*); the auto-dark block and the explicit dark block only map them. */
 :root[data-skin="warm"] {
   --bg: #FFF8F0; --surface: #FFFFFF; --ink: #1C2A22; --muted: #4A5A50; --accent: #B5470B; --accent-ink: #FFFFFF; --line: #E6DCCB;
@@ -57,7 +57,7 @@
   --bg: var(--dk-bg); --surface: var(--dk-surface); --ink: var(--dk-ink); --muted: var(--dk-muted); --accent: var(--dk-accent); --accent-ink: var(--dk-accent-ink); --line: var(--dk-line);
   --ok: var(--dk-ok); --ok-bg: var(--dk-ok-bg); --bad: var(--dk-bad); --bad-bg: var(--dk-bad-bg); --warm: var(--dk-warm);
 }
-:root[data-skin="warm"] :focus-visible { outline-color: var(--warm); }
+:root[data-skin="warm"] :focus-visible { outline-color: var(--ink); } /* the accent fills buttons, so the focus ring uses the text colour to stay visible */
 :root[data-skin="warm"] .bar span { background: var(--warm); }
 :root[data-skin="warm"] .brand-name { letter-spacing: -0.01em; }
 /* Links never fall back to the browser's blue and purple: the accent in every skin and mode, visited and hovered too. */

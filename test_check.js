@@ -80,7 +80,7 @@ const TURKISH = /[çşğıöüÇŞĞİÖÜ]| ve /;
     check(card && !card.closest('.check') && !v.d.querySelector('.check #check-btn'), lang + ': tool must be its own card, never inside a .check row');
     check(card && v.d.getElementById('check-title') && v.d.getElementById('check-title').textContent === I.make(lang)('check.title'), lang + ': tool card needs its title');
     const docsLink = v.d.querySelector('p.source');
-    check(!docsLink || (card.compareDocumentPosition(docsLink) & 4), lang + ': tool card must come before the docs link');
+    check(!docsLink || (card && (card.compareDocumentPosition(docsLink) & 4)), lang + ': tool card must come before the docs link');
     const primary = card && card.querySelector('.tool-actions .btn.primary');
     check(primary && primary.id === (lang === 'en' ? 'check-btn' : 'check-en-btn'), lang + ': primary action must be ' + (lang === 'en' ? 'the prompt copy' : 'the recommended English copy'));
     check(btn && btn.textContent === I.make(lang)('check.btn'), tag + ': check button must show after answering');

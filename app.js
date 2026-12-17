@@ -455,7 +455,7 @@
       enNote = h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
           h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcTokens')), ', ',
           h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcLangs')), '.');
-      enBtn = h('button', { type: 'button', id: 'check-en-btn', class: 'btn primary', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn'));
+      enBtn = h('button', { type: 'button', id: 'check-en-btn', class: 'btn primary', 'aria-describedby': 'check-en-note', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn'));
     }
     show(promptFor(S.lang));
     /* A card, not a row: the tool is the most useful thing after an answer, so it gets a title, one line on what it does,
