@@ -28,7 +28,7 @@ async function main() {
       const opts = d.querySelectorAll('.opts button'); if (opts.length !== 3) { fail(lang + ': question ' + i + ' has ' + opts.length + ' options'); break; }
       opts[i % 3].click();
       if (!d.querySelector('.verdict')) { fail(lang + ': no feedback after click ' + (i + 1)); break; }
-      reportButtons += d.querySelectorAll('.actions .link').length;
+      reportButtons += d.querySelectorAll('.actions button.link').length;
       d.querySelector('#next-btn').click();
     }
     await new Promise((r) => setTimeout(r, 50));

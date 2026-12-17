@@ -223,12 +223,44 @@
   function distinctReporters(flag) { return flag && flag.reporters ? Object.keys(flag.reporters).length : 0; }
   var REPORT_HIDE_AT = 2;
 
+  /* Community statistics. `stats` is the /api/stats payload: { questions: [{ id, answered, wrong }] }.
+   * A question is only reported once it has at least MIN_SAMPLE answers, so a few early answers cannot make it look hard. */
+  var MIN_SAMPLE = 20;
+  function missRate(row, minSample) {
+    if (!row || !(row.answered >= (minSample == null ? MIN_SAMPLE : minSample)) || !(row.wrong >= 0) || row.wrong > row.answered) return null;
+    return row.wrong / row.answered;
+  }
+  function statsById(stats) {
+    var out = {};
+    ((stats && Array.isArray(stats.questions)) ? stats.questions : []).forEach(function (r) { if (r && typeof r.id === 'string') out[r.id] = r; });
+    return out;
+  }
+  /* The n questions with the highest miss rate among the ids in `servedIds`; ties go to the larger sample, then the id. */
+  function hardest(stats, servedIds, n, minSample) {
+    var byId = statsById(stats), rows = [];
+    servedIds.forEach(function (id) {
+      var r = missRate(byId[id], minSample);
+      if (r != null) rows.push({ id: id, rate: r, answered: byId[id].answered });
+    });
+    rows.sort(function (a, b) { return b.rate - a.rate || b.answered - a.answered || (a.id < b.id ? -1 : 1); });
+    return rows.slice(0, n);
+  }
+
+  /* One builder for every "Wrong or outdated" link (in the app and in STATS.md). `t` is an I18N translator, `v` is { id, lang, stem }
+   * where lang is the language of the stem shown. labels=correction is only honoured by GitHub for people who can triage; for everyone else it is ignored, which is harmless. */
+  var ISSUES_URL = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
+  function issueUrl(t, v) {
+    var vars = { id: v.id, lang: v.lang, stem: String(v.stem).slice(0, 160) };
+    return ISSUES_URL + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
+  }
+
   return {
+    issueUrl: issueUrl,
     DAY: DAY, INTERVAL_DAYS: INTERVAL_DAYS, SERVED: SERVED, REPORT_HIDE_AT: REPORT_HIDE_AT,
     dayKey: dayKey, rngFrom: rngFrom, shuffle: shuffle, pickOrder: pickOrder,
     nextState: nextState, nextConcept: nextConcept, isWeak: isWeak, served: served,
     buildRound: buildRound, alternatives: alternatives, mistakeCard: mistakeCard, seen: seen, total: total, mastered: mastered,
     minutesLeft: minutesLeft, clampSec: clampSec, bandOf: bandOf, aggregate: aggregate,
-    distinctReporters: distinctReporters
+    distinctReporters: distinctReporters, MIN_SAMPLE: MIN_SAMPLE, missRate: missRate, statsById: statsById, hardest: hardest
   };
 });

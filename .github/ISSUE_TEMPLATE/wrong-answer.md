@@ -4,7 +4,7 @@ about: A question, option or explanation does not match the current documentatio
 labels: correction
 ---
 
-**Question id** (shown under "Report"-less views: open questions.json and search the stem):
+**Question id** (prefilled when you use the "Wrong or outdated?" link in the quiz; otherwise open questions.json and search the stem):
 
 **What is wrong**
 
