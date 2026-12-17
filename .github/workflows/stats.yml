@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: community-stats
+  cancel-in-progress: false
 jobs:
   snapshot:
+    if: github.repository == 'webyildirim/claude-usage-practice'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

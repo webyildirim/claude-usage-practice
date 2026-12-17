@@ -246,7 +246,16 @@
     return rows.slice(0, n);
   }
 
+  /* One builder for every "Wrong or outdated" link (in the app and in STATS.md). `t` is an I18N translator, `v` is { id, lang, stem }
+   * where lang is the language of the stem shown. labels=correction is only honoured by GitHub for people who can triage; for everyone else it is ignored, which is harmless. */
+  var ISSUES_URL = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
+  function issueUrl(t, v) {
+    var vars = { id: v.id, lang: v.lang, stem: String(v.stem).slice(0, 160) };
+    return ISSUES_URL + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
+  }
+
   return {
+    issueUrl: issueUrl,
     DAY: DAY, INTERVAL_DAYS: INTERVAL_DAYS, SERVED: SERVED, REPORT_HIDE_AT: REPORT_HIDE_AT,
     dayKey: dayKey, rngFrom: rngFrom, shuffle: shuffle, pickOrder: pickOrder,
     nextState: nextState, nextConcept: nextConcept, isWeak: isWeak, served: served,

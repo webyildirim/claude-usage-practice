@@ -18,11 +18,13 @@ Why it exists and how questions are chosen: [MOTIVATION.md](MOTIVATION.md).
 
 Statistics are off in this repository. They are only on when the hosting page sets `window.LP_STATS_URL`, as the hosted copy at https://yildirimmustafa.com/claude-practice/ does. When on:
 
-- Each answer sends one request to the same site: `{ "id": "<question id>", "correct": true|false }` ("I don't know" counts as not correct). The server adds one to two counters for that question and that UTC day (answers, wrong answers).
-- Not stored and not read: IP address, user agent, cookies, account, language, device, session, answer position, or any time finer than the day. Unknown ids and unknown fields are dropped.
-- Nothing is sent when your browser sends Do Not Track or Global Privacy Control. If the request fails, the quiz carries on.
+- Each answer sends one request to the same site: `{ "id": "<question id>", "correct": true|false }` ("I don't know" counts as not correct). The server adds one to two counters for that question. What is stored per question: the question id, the number of answers and the number of wrong answers. Nothing else.
+- Not stored and not read: IP address, user agent, cookies, account, language, device, session, answer position, or any date or time. Unknown ids and unknown fields are dropped.
+- No answers are sent when your browser sends Do Not Track or Global Privacy Control (the page may still load the public totals). If the request fails, the quiz carries on.
 - Your learning progress is not part of this. It stays in your browser.
-- The totals are public: the page shows "N% of players missed this one" (from 20 answers) and a "Hardest questions" list, and a daily GitHub Action commits [stats.json](stats.json) and [STATS.md](STATS.md). A question that most people miss is either hard or wrong, so the list is also a to-do list for contributors.
+- The totals are public: the page shows "N% of players missed this one" (once a question has the minimum sample, `MIN_SAMPLE` in `engine.js`) and a "Hardest questions" list, and a daily GitHub Action commits [stats.json](stats.json) and [STATS.md](STATS.md). A question that most people miss is either hard or wrong, so the list is also a to-do list for contributors.
+
+The counts are unauthenticated: anyone can inflate them with scripted requests, so treat them as a rough signal, not a measurement.
 
 The Worker and the schema live in the site repository, not here. Every question also has a "Wrong or outdated? Open a GitHub issue" link that opens a prefilled issue (question id, language, stem). Nothing is sent until you submit the issue on GitHub.
 

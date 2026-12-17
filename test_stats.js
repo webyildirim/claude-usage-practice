@@ -30,7 +30,7 @@ async function visit(o) {
   const calls = []; const errors = []; w.addEventListener('error', (e) => errors.push(e.message));
   w.fetch = (u, init) => {
     calls.push({ u: String(u), init });
-    if (u === 'questions.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(bank) });
+    if (u === 'questions.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(o.bank || bank) });
     if (/\/stats$/.test(u)) return o.statsFail ? Promise.reject(new Error('down')) : Promise.resolve({ ok: true, json: () => Promise.resolve({ questions: o.rows || [] }) });
     if (/\/a$/.test(u)) { if (o.postThrows) throw new Error('sync boom'); return o.postFail ? Promise.reject(new Error('offline')) : Promise.resolve({ ok: true }); }
     return Promise.reject(new Error('unexpected ' + u));
@@ -121,6 +121,64 @@ async function answerFirst(v, which) {
     check(u.searchParams.get('body').includes(q.id) && u.searchParams.get('body').includes(q.text.en.stem.slice(0, 40)), 'issue body lacks id/stem');
     check(a.target === '_blank' && /noopener/.test(a.rel), 'issue link must open safely');
   }
+  // issue link names the language of the stem that is shown: English when the translation is not live
+  const noTr = bank.map((q) => Object.assign({}, q, { text: Object.assign({}, q.text, { tr: Object.assign({}, q.text.tr, { status: 'draft' }) }) }));
+  v = await visit({ lang: 'tr', bank: noTr });
+  await answerFirst(v, 'wrong');
+  const fb = v.d.querySelector('.actions a.link');
+  check(fb && new URL(fb.href).searchParams.get('body').includes('en\n') && !/\*\*Dil:\*\* tr/.test(new URL(fb.href).searchParams.get('body')), 'fallback stem: body must say Dil: en, got ' + (fb && new URL(fb.href).searchParams.get('body').slice(0, 60)));
+  check(fb && /\(en\)/.test(new URL(fb.href).searchParams.get('title')), 'fallback stem: title must say (en)');
+  v = await visit({ lang: 'tr' });
+  await answerFirst(v, 'wrong');
+  const live = v.d.querySelector('.actions a.link');
+  check(live && /\(tr\)/.test(new URL(live.href).searchParams.get('title')), 'live translation: title must say (tr)');
+
+  // STATS.md and the in-app link use one builder: same URL for the same question
+  v = await visit({});
+  const q2 = await answerFirst(v, 'wrong');
+  const appUrl = new URL(v.d.querySelector('.actions a.link').href);
+  const md2 = require('./scripts/stats-report.js').render({ questions: [{ id: q2.id, answered: 40, wrong: 30 }] }, bank);
+  const mdLink = (md2.match(/\[wrong\?\]\((\S+)\)/) || [])[1];
+  check(!!mdLink && !/[()]/.test(mdLink), 'STATS.md: row link missing or has raw parentheses: ' + mdLink);
+  const mdUrl2 = mdLink && new URL(mdLink.replace(/%28/g, '(').replace(/%29/g, ')'));
+  check(mdUrl2 && mdUrl2.origin + mdUrl2.pathname === appUrl.origin + appUrl.pathname && mdUrl2.searchParams.get('title') === appUrl.searchParams.get('title') && mdUrl2.searchParams.get('body') === appUrl.searchParams.get('body') && mdUrl2.searchParams.get('labels') === appUrl.searchParams.get('labels'), 'STATS.md link differs from the in-app link');
+
+  // footer: English fallback in the static html, translated at runtime
+  check(/Unofficial community project/.test(html) && /Source and contributions/.test(html), 'footer: english fallback missing from index.html');
+  for (const lang of ['en', 'tr', 'nl']) {
+    v = await visit({ lang });
+    const T = require('./i18n.js').make(lang);
+    const ft = v.d.querySelector('[data-i18n="foot.text"]') || {}, fl = v.d.querySelector('[data-i18n="foot.link"]') || {};
+    check(ft.textContent === T('foot.text') && fl.textContent === T('foot.link'), lang + ': footer not translated');
+  }
+  // links: accent in every skin and mode, never the browser default
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  check(/(^|\n)a, a:visited \{ color: var\(--accent\); \}/.test(css) && /a:hover, a:active \{ color: var\(--accent\)/.test(css), 'links: accent rules for a, :visited, :hover missing');
+  for (const [skin, theme] of [['warm', null], ['warm', 'dark'], ['classic', null], ['classic', 'dark']]) {
+    v = await visit({});
+    v.d.documentElement.setAttribute('data-skin', skin); if (theme) v.d.documentElement.setAttribute('data-theme', theme);
+    const colors = ['.site-foot a'].map((sel) => v.w.getComputedStyle(v.d.querySelector(sel)).color);
+    /* jsdom does not resolve var(); the cascaded value must be the accent variable, never the browser's default blue (#0000ee) */
+    check(colors.every((c) => c === 'var(--accent)'), skin + '/' + theme + ': footer link colour is not the accent (browser default blue?): ' + colors);
+  }
+
+  // privacy text: README and the in-app text say the same as the Worker stores (id, answered, wrong; no day) and what DNT/GPC does
+  const readme = fs.readFileSync(DIR + 'README.md', 'utf8'); const I = require('./i18n.js');
+  const priv = readme.slice(readme.indexOf('## Community statistics'), readme.indexOf('## Run it locally'));
+  check(priv.includes('No answers are sent when your browser sends Do Not Track or Global Privacy Control'), 'README: DNT/GPC sentence');
+  check(I.DICT.en['stats.privacy'].includes('No answers are sent when your browser sends Do Not Track or Global Privacy Control'), 'i18n en: DNT/GPC sentence');
+  check(!/Nothing is sent when/.test(priv + I.DICT.en['stats.privacy']), 'old over-claim sentence is still there');
+  check(!/UTC day|per day|finer than the day/.test(priv) && !/per day|per dag|gün bazında/.test(['en', 'nl', 'tr'].map((l) => I.DICT[l]['stats.privacy']).join(' ')), 'privacy text still mentions a per-day store');
+  check(/question id, the number of answers and the number of wrong answers/.test(priv), 'README must list exactly what is stored');
+  check(/unauthenticated/.test(priv), 'README: unauthenticated counts line missing');
+  check(priv.includes('MIN_SAMPLE') && !new RegExp('\\b' + E.MIN_SAMPLE + ' answers').test(priv), 'README must reference MIN_SAMPLE instead of hard-coding the number');
+
+  // daily workflow: serialised, only in the owner repo, fails loudly
+  const wf = fs.readFileSync(DIR + '.github/workflows/stats.yml', 'utf8');
+  check(/concurrency:\n  group: community-stats\n  cancel-in-progress: false/.test(wf), 'stats.yml: concurrency group missing');
+  check(/if: github\.repository == 'webyildirim\/claude-usage-practice'/.test(wf), 'stats.yml: repository guard missing');
+  check(/curl --fail/.test(wf), 'stats.yml: curl must keep --fail');
+
   // STATS.md generator
   const { render } = require('./scripts/stats-report.js');
   const md = render({ questions: [{ id: ids[0], answered: 100, wrong: 90 }, { id: ids[1], answered: 5, wrong: 5 }] }, bank);

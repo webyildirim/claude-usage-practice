@@ -38,25 +38,31 @@
   color-scheme: dark;
 }
 /* Skins. "classic" is the original indigo look (the values above, unchanged). "warm" (default) is a warm paper look with
- * a forest-green primary accent and a terracotta highlight. System fonts only: serif headings use a system serif stack. */
+ * a forest-green primary accent and a terracotta highlight. System fonts only: serif headings use a system serif stack.
+ * The warm dark values are written once (--dk-*); the auto-dark block and the explicit dark block only map them. */
 :root[data-skin="warm"] {
   --bg: #FFF8F0; --surface: #FFFFFF; --ink: #1C2A22; --muted: #4A5A50; --accent: #2D6A4F; --accent-ink: #FFFFFF; --line: #E6DCCB;
-  --ok: #1F6B45; --ok-bg: #E3F2E8; --bad: #9E3B2B; --bad-bg: #F8E6E1; --warm: #B5470B; --coral: #B5470B;
+  --ok: #1F6B45; --ok-bg: #E3F2E8; --bad: #9E3B2B; --bad-bg: #F8E6E1; --warm: #B5470B;
+  --dk-bg: #121A16; --dk-surface: #1B2620; --dk-ink: #F1ECE2; --dk-muted: #B9C4BB; --dk-accent: #74C69D; --dk-accent-ink: #0F1A14; --dk-line: #2C3A32;
+  --dk-ok: #6FD39A; --dk-ok-bg: #1B3326; --dk-bad: #F08A77; --dk-bad-bg: #3A2420; --dk-warm: #F4A261;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-skin="warm"]:not([data-theme="light"]) {
-    --bg: #121A16; --surface: #1B2620; --ink: #F1ECE2; --muted: #B9C4BB; --accent: #74C69D; --accent-ink: #0F1A14; --line: #2C3A32;
-    --ok: #6FD39A; --ok-bg: #1B3326; --bad: #F08A77; --bad-bg: #3A2420; --warm: #F4A261; --coral: #F4A261;
+    --bg: var(--dk-bg); --surface: var(--dk-surface); --ink: var(--dk-ink); --muted: var(--dk-muted); --accent: var(--dk-accent); --accent-ink: var(--dk-accent-ink); --line: var(--dk-line);
+    --ok: var(--dk-ok); --ok-bg: var(--dk-ok-bg); --bad: var(--dk-bad); --bad-bg: var(--dk-bad-bg); --warm: var(--dk-warm);
   }
 }
 :root[data-skin="warm"][data-theme="dark"] {
-  --bg: #121A16; --surface: #1B2620; --ink: #F1ECE2; --muted: #B9C4BB; --accent: #74C69D; --accent-ink: #0F1A14; --line: #2C3A32;
-  --ok: #6FD39A; --ok-bg: #1B3326; --bad: #F08A77; --bad-bg: #3A2420; --warm: #F4A261; --coral: #F4A261;
+  --bg: var(--dk-bg); --surface: var(--dk-surface); --ink: var(--dk-ink); --muted: var(--dk-muted); --accent: var(--dk-accent); --accent-ink: var(--dk-accent-ink); --line: var(--dk-line);
+  --ok: var(--dk-ok); --ok-bg: var(--dk-ok-bg); --bad: var(--dk-bad); --bad-bg: var(--dk-bad-bg); --warm: var(--dk-warm);
 }
-:root[data-skin="warm"] :focus-visible { outline-color: var(--coral); }
-:root[data-skin="warm"] .bar span { background: var(--coral); }
+:root[data-skin="warm"] :focus-visible { outline-color: var(--warm); }
+:root[data-skin="warm"] .bar span { background: var(--warm); }
 :root[data-skin="warm"] .brand-name { letter-spacing: -0.01em; }
+/* Links never fall back to the browser's blue and purple: the accent in every skin and mode, visited and hovered too. */
+a, a:visited { color: var(--accent); }
+a:hover, a:active { color: var(--accent); text-decoration-thickness: 2px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font-body); }
@@ -163,6 +169,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <script src="engine.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
-<footer class="site-foot"><p>Unofficial community project, not affiliated with or endorsed by Anthropic. Every question links to Anthropic's public documentation: check the source when an answer surprises you. Your progress stays in this browser. <a href="https://github.com/webyildirim/claude-usage-practice">Source and contributions</a>.</p></footer>
+<footer class="site-foot"><p><span data-i18n="foot.text">Unofficial community project, not affiliated with or endorsed by Anthropic. Every question links to Anthropic's public documentation: check the source when an answer surprises you. Your progress stays in this browser.</span> <a data-i18n="foot.link" href="https://github.com/webyildirim/claude-usage-practice">Source and contributions</a>.</p></footer>
 </body>
 </html>

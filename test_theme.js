@@ -37,6 +37,16 @@ async function visit(stored, runInline) {
   classic.forEach((c) => { if (!raw.includes(c)) fail('classic value changed or removed: ' + c); });
   // no webfont, no external stylesheet, no image/logo asset in the css
   if (/@font-face|@import|url\(|<link[^>]+stylesheet/i.test(raw)) fail('css must not load fonts, imports or images');
+  // warm dark values exist once: both dark blocks only map --dk-* tokens (no hex literal that could drift), and --coral is gone
+  const darkBlocks = [':root[data-skin="warm"]:not([data-theme="light"])', ':root[data-skin="warm"][data-theme="dark"]'].map((sel) => { const i = raw.indexOf(sel); return i < 0 ? '' : raw.slice(i, raw.indexOf('}', i)); });
+  darkBlocks.forEach((b, n) => { if (!b) fail('warm dark block ' + n + ' not found'); else if (/#[0-9a-fA-F]{6}/.test(b)) fail('warm dark block ' + n + ' repeats literal colour values; map --dk-* instead'); });
+  if (/--coral/.test(raw)) fail('--coral duplicates --warm; use --warm');
+  // the contrast gate fails when the two dark blocks disagree (auto-dark vs explicit dark)
+  const broken = raw.replace(/(:root\[data-skin="warm"\]:not\(\[data-theme="light"\]\) \{[^}]*?--accent: )var\(--dk-accent\)/, '$1var(--dk-line)');
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lp-contrast-')); fs.mkdirSync(path.join(tmp, 'scripts'));
+  fs.copyFileSync(DIR + 'scripts/contrast.js', path.join(tmp, 'scripts', 'contrast.js')); fs.writeFileSync(path.join(tmp, 'index.html'), broken);
+  let drift = 0; try { execFileSync('node', [path.join(tmp, 'scripts', 'contrast.js')], { stdio: 'pipe' }); } catch (e) { drift = e.status; }
+  if (broken === raw || drift !== 1) fail('contrast gate must exit 1 when auto-dark and explicit dark differ (exit ' + drift + ')');
   // contrast gate
   try { execFileSync('node', [DIR + 'scripts/contrast.js'], { stdio: 'pipe' }); } catch (e) { fail('warm skin fails WCAG AA: ' + e.stdout); }
   console.log(failures ? failures + ' FAILED' : 'theme tests passed');

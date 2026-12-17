@@ -12,7 +12,6 @@
   var MIXED_HOURS = [1, 2];
   var REASONS = ['wrong', 'ambiguous', 'hint', 'outdated', 'translation'];
   var STATS_URL = (typeof window.LP_STATS_URL === 'string' && window.LP_STATS_URL) ? window.LP_STATS_URL.replace(/\/+$/, '') : ''; /* community statistics: off unless the hosting page sets it */
-  var REPO_ISSUES = 'https://github.com/webyildirim/claude-usage-practice/issues/new';
   var HARDEST_N = 10;
   var FLUSH_EVERY = 20 * 3600 * 1000;
 
@@ -89,10 +88,16 @@
     var nav = ((navigator.language || 'en') + '').slice(0, 2).toLowerCase();
     return I.DICT[nav] ? nav : 'en';
   }
+  /* Static page text outside #app (the footer) is translated at runtime; the English text in index.html is the fallback. */
+  function applyStaticText() {
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = t(els[i].getAttribute('data-i18n'));
+  }
   function setLang(l) {
     S.lang = l; t = I.make(l); lsSet('lp-lang', l);
     document.documentElement.lang = l;
     document.title = t('app.title');
+    applyStaticText();
     S.prefs.lang = l; savePrefs();
     render();
   }
@@ -132,8 +137,8 @@
     return r == null ? null : Math.round(100 * r);
   }
   function issueUrl(q) {
-    var vars = { id: q.id, lang: S.lang, stem: textOf(q).t.stem.slice(0, 160) };
-    return REPO_ISSUES + '?labels=correction&title=' + encodeURIComponent(t('issue.title', vars)) + '&body=' + encodeURIComponent(t('issue.body', vars));
+    var tx = textOf(q); /* the language label names the stem that is shown: English when the translation is not live */
+    return E.issueUrl(t, { id: q.id, lang: tx.fallback ? 'en' : S.lang, stem: tx.t.stem });
   }
 
   /* ---------- loading ---------- */
@@ -171,7 +176,7 @@
       if (S.prefs.lang && I.DICT[S.prefs.lang] && !lsGet('lp-lang')) setLangQuiet(S.prefs.lang);
     }).catch(function () { S.userLoaded = false; S.canWrite = false; });
   }
-  function setLangQuiet(l) { S.lang = l; t = I.make(l); document.documentElement.lang = l; document.title = t('app.title'); }
+  function setLangQuiet(l) { S.lang = l; t = I.make(l); document.documentElement.lang = l; document.title = t('app.title'); applyStaticText(); }
 
   function conceptIdOf(c) { return safeId(c); }
   /* Concept memory is stored under a db-safe id ('settings_policy') but used under the concept name ('settings.policy'). */
@@ -626,7 +631,7 @@
 
   /* ---------- boot ---------- */
   function boot() {
-    S.lang = pickLang(); t = I.make(S.lang); document.documentElement.lang = S.lang; document.title = t('app.title');
+    S.lang = pickLang(); t = I.make(S.lang); document.documentElement.lang = S.lang; document.title = t('app.title'); applyStaticText();
     var sk = lsGet('lp-skin'); S.skin = SKINS.indexOf(sk) >= 0 ? sk : 'warm'; document.documentElement.setAttribute('data-skin', S.skin);
     var th = lsGet('lp-theme'); if (th === 'light' || th === 'dark') { S.theme = th; document.documentElement.setAttribute('data-theme', th); }
     render();
