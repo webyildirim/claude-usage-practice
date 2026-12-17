@@ -42,7 +42,7 @@ const TURKISH = /[çşğıöüÇŞĞİÖÜ]| ve /;
 
 (async () => {
   // engine: generic prompt content, override, truncation, language
-  const q0 = bank.find((q) => !q.check);
+  const q0 = Object.assign({}, served[0], { check: undefined }); // a served question with the generic template
   for (const lang of I.LANGS) {
     const t = I.make(lang);
     const p = E.checkPrompt(t, q0, { lang, topic: 'Topic', concept: 'Concept', fact: 'FACT TEXT' });

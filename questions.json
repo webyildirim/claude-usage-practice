@@ -56,7 +56,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/settings"
+  "docUrl": "https://code.claude.com/docs/en/settings",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/settings, check for the same key set at several settings levels. Compare ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json (also any --settings use in scripts or aliases) for duplicated keys such as model, env or permissions. Precedence is managed, command line, project local, shared project, user. List each key where a lower level is silently overridden, say which value wins, and suggest where it belongs. Suggest running /status to confirm the sources. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/settings sayfasına göre aynı anahtarın birden fazla ayar seviyesinde tanımlanıp tanımlanmadığını kontrol et. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json dosyalarını (ayrıca script ve alias'lardaki --settings kullanımını) model, env, permissions gibi tekrarlanan anahtarlar için karşılaştır. Öncelik sırası: managed, komut satırı, proje local, paylaşılan proje, kullanıcı. Alt seviyedeki değerin sessizce ezildiği her anahtarı, hangi değerin kazandığını ve olması gereken yeri yaz. Kaynakları doğrulamak için /status öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-02",
@@ -115,7 +119,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/settings"
+  "docUrl": "https://code.claude.com/docs/en/settings",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/settings, find personal settings sitting in the shared, committed .claude/settings.json: a personal model, env values, personal allow rules or paths. These belong in .claude/settings.local.json. Also check that .claude/settings.local.json is ignored by git (Claude Code adds it to global excludes when it writes the file; a hand-made one needs a .gitignore entry) and is not tracked (git ls-files). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/settings sayfasına göre, commit'lenen paylaşılan .claude/settings.json içinde duran kişisel ayarları bul: kişisel model, env değerleri, kişisel allow kuralları veya yollar. Bunlar .claude/settings.local.json dosyasına ait. Ayrıca .claude/settings.local.json dosyasının git tarafından yok sayıldığını (Claude Code dosyayı yazarken global excludes'a ekler; elle oluşturulduysa .gitignore girdisi gerekir) ve izlenmediğini (git ls-files) doğrula. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-03",
@@ -174,7 +182,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permissions"
+  "docUrl": "https://code.claude.com/docs/en/permissions",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permissions, review permissions.allow, permissions.ask and permissions.deny across ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json. Rules are evaluated deny, then ask, then allow, first match wins, from any scope. Find allow rules (for example Bash(git push *)) that a deny rule in another file already blocks, so they are dead, and deny rules broader than intended. Suggest cleanups. Mention /permissions to see each rule's source file. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permissions sayfasına göre ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içindeki permissions.allow, permissions.ask ve permissions.deny kurallarını incele. Kurallar deny, sonra ask, sonra allow sırasıyla değerlendirilir; ilk eşleşme kazanır ve scope fark etmez. Başka bir dosyadaki deny kuralı tarafından zaten engellendiği için işlevsiz kalan allow kurallarını (ör. Bash(git push *)) ve gereğinden geniş deny kurallarını bul. Temizlik öner. Her kuralın kaynak dosyasını görmek için /permissions'ı an. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-04",
@@ -233,7 +245,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/settings"
+  "docUrl": "https://code.claude.com/docs/en/settings",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/settings, check how permission rules are layered in this project. List the team deny rules in .claude/settings.json, then every permissions.allow in .claude/settings.local.json and ~/.claude/settings.json. Lists merge across files, so a personal allow never removes a team deny, and a deny wins over any allow. Flag personal allow entries that overlap a team deny (they never take effect) and any team deny that looks too weak, such as secret paths missing from Read rules. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/settings sayfasına göre bu projede izin kurallarının nasıl katmanlandığını kontrol et. .claude/settings.json içindeki ekip deny kurallarını, sonra .claude/settings.local.json ve ~/.claude/settings.json içindeki tüm permissions.allow girdilerini listele. Listeler dosyalar arasında birleşir; kişisel bir allow ekip deny kuralını kaldırmaz ve deny her allow'a üstündür. Bir ekip deny kuralıyla çakışan kişisel allow girdilerini (etkisiz kalırlar) ve fazla zayıf görünen ekip deny kurallarını, örneğin Read kurallarında eksik gizli dosya yollarını, işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-05",
@@ -292,7 +308,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/mcp"
+  "docUrl": "https://code.claude.com/docs/en/mcp",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/mcp, look for MCP servers defined in the wrong place. Search .claude/settings.json, .claude/settings.local.json and ~/.claude/settings.json for an \"mcpServers\" key: the docs describe servers in .mcp.json (project scope, committed), ~/.claude.json (local and user scope) or plugins, not in settings.json. Also check .mcp.json for inline tokens in env or headers instead of ${VAR} references, and for enableAllProjectMcpServers or enabledMcpjsonServers use. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/mcp sayfasına göre yanlış yerde tanımlanmış MCP sunucularını ara. .claude/settings.json, .claude/settings.local.json ve ~/.claude/settings.json içinde \"mcpServers\" anahtarı var mı bak: doküman sunucuları .mcp.json (proje kapsamı, commit'lenir), ~/.claude.json (local ve user kapsamı) veya plugin'lerde anlatır, settings.json'da değil. Ayrıca .mcp.json içinde env veya headers'ta ${VAR} referansı yerine gömülü token olup olmadığına ve enableAllProjectMcpServers ya da enabledMcpjsonServers kullanımına bak. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-06",
@@ -351,7 +371,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/memory, find protection rules that exist only as text in CLAUDE.md (and CLAUDE.local.md or .claude/rules), such as \"never read .env\" or \"do not touch X\". The docs say CLAUDE.md is context, not enforcement. For each, check whether a matching permissions.deny rule (for example Read(./.env), Read(./.env.*)) or a PreToolUse hook exists in the settings files, and propose the missing one. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/memory sayfasına göre, yalnızca CLAUDE.md (ayrıca CLAUDE.local.md ve .claude/rules) içinde metin olarak duran koruma kurallarını bul, örneğin \"asla .env okuma\" veya \"X'e dokunma\". Doküman CLAUDE.md'nin bağlam olduğunu, zorlama olmadığını söyler. Her biri için settings dosyalarında eşleşen bir permissions.deny kuralı (ör. Read(./.env), Read(./.env.*)) veya PreToolUse hook'u var mı kontrol et ve eksik olanı öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-07",
@@ -410,7 +434,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/memory (managed policy section) and https://code.claude.com/docs/en/permissions, find rules in this project that must hold for everyone but live only in .claude/settings.json or .claude/settings.local.json, where a developer can change them. Candidates: permissions.deny, sandbox.enabled, disabled bypass mode. Managed settings (admin-deployed) cannot be overridden by user or project files, and a managed CLAUDE.md is guidance only. Run /status and report whether a managed source is active, and list which rules are candidates for it. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/memory (managed policy bölümü) ve https://code.claude.com/docs/en/permissions sayfalarına göre, bu projede herkes için geçerli olması gereken ama yalnızca .claude/settings.json veya .claude/settings.local.json içinde duran, yani geliştiricinin değiştirebileceği kuralları bul. Adaylar: permissions.deny, sandbox.enabled, kapatılmış bypass modu. Managed settings (yönetici dağıtımı) kullanıcı veya proje dosyalarıyla ezilemez; managed CLAUDE.md ise yalnızca yönergedir. /status çalıştırıp bir managed kaynağın aktif olup olmadığını raporla ve hangi kuralların aday olduğunu listele. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-08",
@@ -469,7 +497,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permissions#manage-permissions"
+  "docUrl": "https://code.claude.com/docs/en/permissions#manage-permissions",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permissions#manage-permissions (section Manage permissions), audit my permission rules. Run /permissions to list every rule with its source settings file, or read ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json directly. Report duplicates, rules that conflict across files (deny always wins), allow rules that are too broad such as Bash(*), and stale ones. Give each as file:line with a proposed removal or narrowing. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permissions#manage-permissions sayfasına (Manage permissions bölümü) göre izin kurallarımı denetle. Her kuralı kaynak dosyasıyla listelemek için /permissions çalıştır ya da ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json dosyalarını doğrudan oku. Yinelenenleri, dosyalar arası çakışan kuralları (deny her zaman kazanır), Bash(*) gibi fazla geniş allow kurallarını ve eskimiş olanları raporla. Her birini dosya:satır ve önerilen silme ya da daraltmayla ver. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-01",
@@ -528,7 +560,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Audit how CLAUDE.md files are laid out in this project, using https://code.claude.com/docs/en/memory. List every CLAUDE.md and CLAUDE.local.md from the repo root down through subdirectories. Files above the working directory load at launch; files in subdirectories load only when Claude works there. Flag instructions in a nested file that must apply everywhere (they belong at the root or in ~/.claude/CLAUDE.md), and root instructions that only concern one subtree (move them into that folder). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projede CLAUDE.md dosyalarının yerleşimini https://code.claude.com/docs/en/memory sayfasına göre denetle. Repo kökünden alt klasörlere kadar tüm CLAUDE.md ve CLAUDE.local.md dosyalarını listele. Çalışma klasörünün üstündeki dosyalar başlangıçta yüklenir, alt klasörlerdekiler yalnızca Claude orada çalışınca yüklenir. Her yerde geçerli olması gereken ama iç içe dosyada duran talimatları (kök dosyaya veya ~/.claude/CLAUDE.md'ye taşınmalı) ve yalnızca tek bir alt ağacı ilgilendiren kök talimatlarını (o klasöre taşınmalı) işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-02",
@@ -587,7 +623,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Check the size and scope of every CLAUDE.md in this project (project, parent, ~/.claude/CLAUDE.md) against https://code.claude.com/docs/en/memory. The docs target under 200 lines per file; longer files cost context on every turn and reduce adherence. Report line counts, and for any file over about 200 lines, mark sections that matter only for part of the codebase: propose moving them to .claude/rules/*.md with a paths: glob, or to a skill. Note that @path imports organize a file but do not reduce its context cost. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projedeki her CLAUDE.md dosyasının (proje, üst klasör, ~/.claude/CLAUDE.md) boyutunu ve kapsamını https://code.claude.com/docs/en/memory sayfasına göre kontrol et. Doküman dosya başına 200 satırın altını hedefler; daha uzun dosyalar her turda bağlam harcar ve uyumu düşürür. Satır sayılarını raporla; yaklaşık 200 satırı aşan dosyalarda yalnızca kod tabanının bir bölümünü ilgilendiren kısımları işaretle ve bunları paths: glob'lu .claude/rules/*.md dosyasına ya da bir skill'e taşımayı öner. @path import'ların dosyayı düzenlediğini ama bağlam maliyetini azaltmadığını unutma. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-03",
@@ -646,7 +686,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Review what is written in every CLAUDE.md here against https://code.claude.com/docs/en/memory. Verify it contains what Claude cannot infer from code: exact build, test, lint and run commands, project conventions, required workflows. Run-check each listed command exists (package.json scripts, Makefile, etc). Flag content that does not belong: generic advice, long prose, things obvious from the code, stale or missing commands. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Buradaki her CLAUDE.md içeriğini https://code.claude.com/docs/en/memory sayfasına göre incele. Claude'un koddan çıkaramayacağı şeyleri içerdiğini doğrula: tam build, test, lint ve çalıştırma komutları, proje kuralları, zorunlu iş akışları. Listelenen her komutun gerçekten var olduğunu kontrol et (package.json script'leri, Makefile vb.). Buraya ait olmayanları işaretle: genel tavsiyeler, uzun metinler, koddan zaten anlaşılanlar, eski veya eksik komutlar. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-05",
@@ -763,7 +807,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Look for personal or machine-specific instructions that sit in shared, committed files, using https://code.claude.com/docs/en/memory. Scan CLAUDE.md and .claude/rules/ for things like local ports, sandbox URLs, personal paths or preferences. Per the docs these belong in ./CLAUDE.local.md, which must be listed in .gitignore. Also check that an existing CLAUDE.local.md is actually gitignored (git check-ignore). Report file:line and where each line should move. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Paylaşılan, commit'lenmiş dosyalarda duran kişisel veya makineye özel talimatları https://code.claude.com/docs/en/memory sayfasına göre ara. CLAUDE.md ve .claude/rules/ içinde yerel port, sandbox URL'si, kişisel yol veya tercih gibi şeyleri tara. Dokümana göre bunlar ./CLAUDE.local.md dosyasına gider ve bu dosya .gitignore'da olmalıdır. Var olan bir CLAUDE.local.md'nin gerçekten ignore edildiğini de kontrol et (git check-ignore). Her satırın nereye taşınacağını dosya:satır ile belirt. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-07",
@@ -822,7 +870,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Find instructions in CLAUDE.md that apply only to certain files or folders, using https://code.claude.com/docs/en/memory. Example: React rules, test conventions, API style. Check whether .claude/rules/ exists and whether each rule file has YAML frontmatter with a paths: glob (for example src/ui/**) so it loads only when Claude touches matching files. A rule with no paths: loads every session. Propose rule files with the exact paths: globs for scoped content currently sitting in the always-loaded CLAUDE.md. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "CLAUDE.md içinde yalnızca belirli dosya veya klasörlere uygulanan talimatları https://code.claude.com/docs/en/memory sayfasına göre bul (örneğin React kuralları, test düzeni, API stili). .claude/rules/ klasörünün var olup olmadığına ve her kural dosyasının, yalnızca eşleşen dosyalara dokunulunca yüklenmesi için paths: glob'lu (örneğin src/ui/**) YAML frontmatter'ı olup olmadığına bak. paths: olmayan kural her oturumda yüklenir. Şu an her zaman yüklenen CLAUDE.md'de duran kapsamlı içerik için tam paths: glob'larıyla kural dosyaları öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-08",
@@ -881,7 +933,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Find task-specific procedures that bloat always-loaded context, using https://code.claude.com/docs/en/memory. Look in CLAUDE.md and .claude/rules/ for step-by-step runbooks (migrations, releases, deploys, incident steps) that matter only when that task is being done. Check .claude/skills/*/SKILL.md for existing skills and whether their description tells Claude when to use them. Propose which procedures to turn into skills (name, description, body) and what stays in CLAUDE.md. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Her zaman yüklenen bağlamı şişiren göreve özel prosedürleri https://code.claude.com/docs/en/memory sayfasına göre bul. CLAUDE.md ve .claude/rules/ içinde yalnızca o iş yapılırken gereken adım adım rehberlere bak (migration, release, deploy, olay müdahalesi). .claude/skills/*/SKILL.md altındaki mevcut skill'leri ve description alanlarının Claude'a ne zaman kullanacağını söyleyip söylemediğini kontrol et. Hangi prosedürlerin skill'e dönüşeceğini (ad, description, içerik) ve neyin CLAUDE.md'de kalacağını öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-01",
@@ -940,7 +996,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Audit every command hook that is supposed to block something, using https://code.claude.com/docs/en/hooks. Check .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json and the scripts they call. Per the docs only exit code 2 blocks (reason on stderr); exit 1 is a non-blocking error and the action still runs. Alternatively exit 0 with JSON permissionDecision \"deny\". List each PreToolUse guard script that ends with exit 1 or another code after detecting a bad case, and show the corrected line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bir şeyi engellemesi beklenen her command hook'u https://code.claude.com/docs/en/hooks sayfasına göre denetle. .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json ve çağırdıkları script'lere bak. Dokümana göre yalnızca exit code 2 engeller (sebep stderr'e yazılır); exit 1 engellemeyen bir hatadır ve eylem yine çalışır. Alternatif olarak exit 0 ile JSON permissionDecision \"deny\" döndürülebilir. Kötü durumu tespit ettikten sonra exit 1 ya da başka bir kodla biten her PreToolUse koruma script'ini listele ve düzeltilmiş satırı göster. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-02",
@@ -999,7 +1059,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Check which of my rules must stop an action before it happens, using https://code.claude.com/docs/en/hooks. Look in CLAUDE.md files for \"never overwrite / never touch / never run\" rules, and in settings for existing hooks. A PreToolUse hook (matcher such as Edit|Write or Bash, exit 2 or permissionDecision deny) fires before the tool runs and can block; PostToolUse runs after the action already happened. Report any blocking intent implemented on PostToolUse or only as a CLAUDE.md sentence, and draft the PreToolUse entry (matcher, type, command). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Hangi kurallarımın bir eylemi gerçekleşmeden önce durdurması gerektiğini https://code.claude.com/docs/en/hooks sayfasına göre kontrol et. CLAUDE.md dosyalarında \"asla üzerine yazma / dokunma / çalıştırma\" kurallarına, ayarlarda mevcut hook'lara bak. PreToolUse hook'u (Edit|Write veya Bash gibi matcher, exit 2 ya da permissionDecision deny) araç çalışmadan önce tetiklenir ve engelleyebilir; PostToolUse ise eylem olduktan sonra çalışır. PostToolUse'ta kurulmuş veya yalnızca CLAUDE.md cümlesi olan engelleme niyetlerini raporla ve PreToolUse girdisini (matcher, type, command) taslak olarak yaz. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-03",
@@ -1122,7 +1186,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/debug-your-config",
+  "check": {
+   "en": "Validate the \"matcher\" values of all hooks in this project against https://code.claude.com/docs/en/debug-your-config (Check hooks). A matcher must be a single string: \"Bash\", a list like \"Edit|Write\", or a regex. The page says a matcher written as a JSON array such as [\"Bash\",\"Edit\"] is listed as an invalid setting, and when it sits under PreToolUse, PermissionRequest or PreSkillShellCommand none of that file's other hooks load either. Look in .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json and plugin hook configs. Report each array matcher with file:line and the corrected string form. Also note whether any hook seems not to run. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projedeki tüm hook'ların \"matcher\" değerlerini https://code.claude.com/docs/en/debug-your-config sayfasına (Check hooks) göre doğrula. matcher tek bir string olmalıdır: \"Bash\", \"Edit|Write\" gibi bir liste ya da regex. Sayfa, [\"Bash\",\"Edit\"] gibi JSON dizisi olarak yazılmış bir matcher'ın geçersiz ayar olarak listelendiğini, PreToolUse, PermissionRequest veya PreSkillShellCommand altındaysa o dosyadaki diğer hook'ların da yüklenmediğini söyler. .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json ve plugin hook yapılandırmalarına bak. Dizi olan her matcher'ı dosya:satır ve düzeltilmiş string haliyle raporla. Çalışmadığı görünen hook varsa onu da belirt. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-05",
@@ -1181,7 +1249,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks-guide"
+  "docUrl": "https://code.claude.com/docs/en/hooks-guide",
+  "check": {
+   "en": "Check whether I get alerted when Claude needs my input, using https://code.claude.com/docs/en/hooks-guide. Look for a Notification hook in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json. The hooks guide shows a desktop notification command (osascript on macOS, other commands for Linux and Windows) and notes the Notification matcher filters on type such as permission_prompt or idle_prompt. Notification is non-blocking. If none exists, draft the entry for my OS (event, matcher, type, command). If one exists, check it is valid JSON and not slow. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Claude girdimi beklediğinde uyarı alıp almadığımı https://code.claude.com/docs/en/hooks-guide sayfasına göre kontrol et. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içinde Notification hook'u ara. Hooks rehberi bir masaüstü bildirim komutu gösterir (macOS'ta osascript, Linux ve Windows için başka komutlar) ve Notification matcher'ının permission_prompt veya idle_prompt gibi türlere göre filtrelediğini belirtir. Notification engellemez. Yoksa işletim sistemim için girdiyi (event, matcher, type, command) taslak olarak yaz. Varsa geçerli JSON olduğunu ve yavaş olmadığını kontrol et. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-06",
@@ -1240,7 +1312,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Audit fail-open risk in my http and command hooks, using https://code.claude.com/docs/en/hooks. In settings files find hooks with \"type\": \"http\" that call a policy or security service. The docs say a non-2xx status, connection failure or timeout is a non-blocking error, so the tool call proceeds; to block you must return 2xx with a JSON permissionDecision, or set \"onFailure\": \"block\". For each gating hook report file:line, whether it fails open, and the exact fix. Never print URLs that contain tokens. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "http ve command hook'larımdaki fail-open riskini https://code.claude.com/docs/en/hooks sayfasına göre denetle. Ayar dosyalarında bir politika veya güvenlik servisini çağıran \"type\": \"http\" hook'larını bul. Doküman, 2xx olmayan durumun, bağlantı hatasının veya zaman aşımının engellemeyen bir hata olduğunu ve araç çağrısının devam ettiğini söyler; engellemek için 2xx ve JSON permissionDecision döndürmek ya da \"onFailure\": \"block\" ayarlamak gerekir. Her kapı hook'u için dosya:satır, fail-open olup olmadığı ve tam düzeltmeyi raporla. Token içeren URL'leri asla yazdırma. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-07",
@@ -1299,7 +1375,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Find slow hooks that could run in the background, using https://code.claude.com/docs/en/hooks. List every hook in settings files and plugin configs, with its event and command. Flag hooks that call the network (Slack, webhooks, curl) or run long work on non-blocking events such as Notification or PostToolUse, and that lack \"async\": true. The docs describe async (background) and asyncRewake (background, wakes Claude on exit 2). Do not suggest async for hooks that must block (PreToolUse guards). Show the corrected entry. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Arka planda çalışabilecek yavaş hook'ları https://code.claude.com/docs/en/hooks sayfasına göre bul. Ayar dosyaları ve plugin yapılandırmalarındaki her hook'u event ve komutuyla listele. Notification veya PostToolUse gibi engellemeyen event'lerde ağ çağıran (Slack, webhook, curl) ya da uzun iş yapan ve \"async\": true olmayanları işaretle. Doküman async (arka plan) ve asyncRewake (arka plan, exit 2'de Claude'u uyandırır) alanlarını anlatır. Engellemesi gereken hook'lar (PreToolUse korumaları) için async önerme. Düzeltilmiş girdiyi göster. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-08",
@@ -1358,7 +1438,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Review every Stop and SubagentStop hook for loop risk, using https://code.claude.com/docs/en/hooks and the hooks reference. A Stop hook that blocks (exit 2 or a block decision) sends Claude back to work, so a check that can never pass loops. The hooks guide says to read stop_hook_active from the JSON input and exit early when true, and that Claude Code overrides a Stop hook after eight consecutive blocks. For each Stop hook report file:line, whether it checks stop_hook_active, whether it depends on flaky tests, and a safer version. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Her Stop ve SubagentStop hook'unu döngü riski açısından https://code.claude.com/docs/en/hooks sayfası ve hooks referansına göre incele. Engelleyen bir Stop hook'u (exit 2 veya block kararı) Claude'u tekrar çalışmaya gönderir; asla geçmeyen bir kontrol döngü yaratır. Hooks rehberi JSON girdisindeki stop_hook_active alanını okuyup true ise erken çıkmayı ve Claude Code'un art arda sekiz engellemeden sonra Stop hook'unu devre dışı bıraktığını söyler. Her Stop hook'u için dosya:satır, stop_hook_active kontrolü olup olmadığı, kararsız (flaky) testlere bağlı olup olmadığı ve daha güvenli bir sürümünü raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-01",
@@ -1481,7 +1565,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check my API code for what invalidates the prompt cache, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Prefixes are built in the order tools, then system, then messages; a change to tool definitions invalidates everything, a system change invalidates system and messages. Find where tool lists or system prompts are built per request (dynamic tool subsets, per-user tool descriptions, reordered tools, interpolated values) and where cache_control breakpoints sit. Report file:line, which level each change breaks, and how to make the tools and system parts stable. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "API kodumda prompt cache'i neyin geçersiz kıldığını https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre kontrol et. Ön ekler tools, sonra system, sonra messages sırasıyla kurulur; tool tanımlarındaki değişiklik her şeyi, system'daki değişiklik system ve messages'ı geçersiz kılar. İstek başına tool listesi veya system prompt'un oluşturulduğu yerleri (dinamik tool alt kümeleri, kullanıcıya özel tool açıklamaları, yeniden sıralanan tool'lar, araya yazılan değerler) ve cache_control breakpoint'lerinin konumunu bul. Dosya:satır, her değişikliğin hangi seviyeyi bozduğunu ve tools ile system kısımlarını nasıl sabitleyeceğimi raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-03",
@@ -1540,7 +1628,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check cache lifetime against my real call cadence, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Find cache_control usage in API code and any Claude Code settings. Default TTL is 5 minutes, refreshed on each hit; \"ttl\": \"1h\" costs 2x write instead of 1.25x. For each cached prefix, estimate the gap between calls (cron, queue, batch, polling interval in the code). Flag prefixes called less often than every 5 minutes without ttl 1h, and 1h TTLs used for bursts that never idle. For Claude Code the docs mention promptCacheTtl (5m or 1h). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Cache ömrünü gerçek çağrı sıklığımla https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre karşılaştır. API kodunda cache_control kullanımını ve Claude Code ayarlarını bul. Varsayılan TTL 5 dakikadır ve her isabette yenilenir; \"ttl\": \"1h\" yazma maliyetini 1.25x yerine 2x yapar. Her cache'lenmiş ön ek için çağrılar arası süreyi kodda (cron, kuyruk, batch, polling aralığı) tahmin et. 5 dakikadan seyrek çağrılan ama ttl 1h olmayan ön ekleri ve hiç boşta kalmayan işlerde kullanılan 1h TTL'leri işaretle. Claude Code için doküman promptCacheTtl (5m veya 1h) ayarını anar. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-04",
@@ -1599,7 +1691,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Find cache setups that silently do nothing, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. In API code locate every cache_control breakpoint and estimate the token size of the prefix before it (tools plus system plus messages up to that block). The docs list minimum cacheable lengths per model (for example 512 tokens on Sonnet 5.5, 1,024 on Sonnet 4.6, 4,096 on Opus 4.6 and Haiku 4.5), and shorter prefixes are not cached and return no error. Report file:line, the model used, estimated size vs minimum, and check logging of usage.cache_creation_input_tokens and cache_read_input_tokens. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Sessizce hiçbir şey yapmayan cache kurulumlarını https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre bul. API kodunda her cache_control breakpoint'ini bul ve öncesindeki ön ekin token boyutunu tahmin et (o bloğa kadar tools, system ve messages). Doküman model başına minimum cache'lenebilir uzunlukları verir (örneğin Sonnet 5.5'te 512, Sonnet 4.6'da 1.024, Opus 4.6 ve Haiku 4.5'te 4.096 token); daha kısa ön ekler cache'lenmez ve hata dönmez. Dosya:satır, kullanılan model, tahmini boyut ve minimum değeri raporla; usage.cache_creation_input_tokens ve cache_read_input_tokens'ın loglanıp loglanmadığını da kontrol et. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-05",
@@ -1658,7 +1754,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check my code for parallel fan-out that defeats the cache, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Find places that fire many API requests concurrently (asyncio.gather, Promise.all, thread pools, queue workers) sharing a large prefix with cache_control. The docs say a cache entry only becomes available after the first response starts, so concurrent first requests all write the cache. Report file:line and propose a warm-up: send one request, wait until its response begins, then fan out. Also check usage fields show cache_read_input_tokens on the later calls. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Kodumda cache'i boşa çıkaran paralel fan-out'u https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre kontrol et. cache_control'lü büyük bir ön eki paylaşan ve eşzamanlı çok sayıda API isteği başlatan yerleri bul (asyncio.gather, Promise.all, thread pool, kuyruk worker'ları). Doküman, bir cache girdisinin ancak ilk yanıt başladıktan sonra kullanılabildiğini söyler; bu yüzden eşzamanlı ilk istekler cache'i hep yazar. Dosya:satır raporla ve ısınma öner: önce tek istek gönder, yanıtı başlayana kadar bekle, sonra kalanı yay. Sonraki çağrılarda usage alanlarında cache_read_input_tokens göründüğünü de kontrol et. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-07",
@@ -1717,7 +1817,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Hunt for non-deterministic prompt bytes in my API code, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. A cache hit needs a byte-identical prefix. Find JSON serialization of tool definitions, tool_use inputs, system content or few-shot examples that may not be stable: unsorted dict or map iteration, set ordering, languages that randomize key order (the docs name Swift and Go), timestamps, random ids, per-request values placed before the cache breakpoint. Report file:line and a fix (sorted keys, stable ordering, move volatile values after the breakpoint). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "API kodumda belirsiz (deterministik olmayan) prompt baytlarını https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre avla. Cache isabeti için ön ekin bayt bayt aynı olması gerekir. Tool tanımlarının, tool_use girdilerinin, system içeriğinin veya few-shot örneklerinin kararsız olabilecek JSON serileştirmesini bul: sıralanmamış dict/map dolaşımı, set sırası, anahtar sırasını rastgeleleştiren diller (doküman Swift ve Go'yu anar), zaman damgası, rastgele id, breakpoint'ten önce duran istek başına değerler. Dosya:satır ve çözüm raporla (sıralı anahtarlar, sabit sıra, değişken değerleri breakpoint'in sonrasına taşıma). Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-08",
@@ -1776,7 +1880,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check long agent loops for the cache lookback limit, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. The docs say each breakpoint checks at most 20 positions back for an earlier write, so a breakpoint more than 20 blocks after the last write misses it. Find agent or tool-loop code in this project that appends many content blocks per turn (tool_use, tool_result) with a single moving cache_control (or top-level automatic caching). Report file:line, how many blocks a turn can add, and where to add a second breakpoint earlier so a write lands inside the window (up to 4 breakpoints). Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Uzun agent döngülerini cache lookback sınırı açısından https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre kontrol et. Doküman, her breakpoint'in önceki bir yazmayı bulmak için en fazla 20 konum geriye baktığını söyler; son yazmadan 20'den fazla blok sonraki bir breakpoint onu kaçırır. Bu projede tek hareketli cache_control (veya üst düzey otomatik cache) ile her turda çok sayıda içerik bloğu ekleyen (tool_use, tool_result) agent ya da tool döngüsü kodunu bul. Dosya:satır, bir turun kaç blok ekleyebildiğini ve bir yazmanın pencere içine düşmesi için daha erken ikinci bir breakpoint'in nereye ekleneceğini raporla (en fazla 4 breakpoint). Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-01",
@@ -1835,7 +1943,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/costs#choose-the-right-model"
+  "docUrl": "https://code.claude.com/docs/en/costs#choose-the-right-model",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/costs#choose-the-right-model, check which model this project and my user config pin. Look for a \"model\" key in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json, plus ANTHROPIC_MODEL, ANTHROPIC_DEFAULT_MODEL and CLAUDE_CODE_SUBAGENT_MODEL in env blocks and shell profiles. The guidance: start with Opus for most coding and complex work, use Sonnet for lighter, well-scoped tasks, and set model: haiku for simple subagents. Flag pins that contradict how this repo is used. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/costs#choose-the-right-model sayfasına göre bu proje ve kullanıcı yapılandırmamın hangi modeli sabitlediğini kontrol et. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içinde \"model\" anahtarına, ayrıca env bloklarında ve shell profillerinde ANTHROPIC_MODEL, ANTHROPIC_DEFAULT_MODEL ve CLAUDE_CODE_SUBAGENT_MODEL'e bak. Yönerge: çoğu kodlama ve karmaşık iş için Opus ile başla, hafif ve net sınırlı işlerde Sonnet kullan, basit subagent'larda model: haiku ayarla. Bu reponun kullanımıyla çelişen sabitlemeleri işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-02",
@@ -1894,7 +2006,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/model-config"
+  "docUrl": "https://code.claude.com/docs/en/model-config",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/model-config, find every place that can set my model: ANTHROPIC_MODEL in shell profiles (~/.zshrc, ~/.bashrc), direnv or .env files and \"env\" blocks of settings files, the \"model\" key in all three settings files, ANTHROPIC_DEFAULT_MODEL, and --model in scripts or aliases. Order of precedence: /model in session, --model, ANTHROPIC_MODEL, settings model, ANTHROPIC_DEFAULT_MODEL. Report which value would actually win and which settings are dead because of an environment variable. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/model-config sayfasına göre modelimi belirleyebilecek her yeri bul: shell profillerinde (~/.zshrc, ~/.bashrc), direnv veya .env dosyalarında ve settings dosyalarının \"env\" bloklarında ANTHROPIC_MODEL, üç settings dosyasındaki \"model\" anahtarı, ANTHROPIC_DEFAULT_MODEL, script ve alias'lardaki --model. Öncelik: oturumda /model, --model, ANTHROPIC_MODEL, settings model, ANTHROPIC_DEFAULT_MODEL. Fiilen hangi değerin kazanacağını ve bir ortam değişkeni yüzünden hangi ayarların işlevsiz kaldığını raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-03",
@@ -1953,7 +2069,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/model-config"
+  "docUrl": "https://code.claude.com/docs/en/model-config",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/model-config (Restrict model selection), check whether model access is restricted. Look for availableModels (also enforceAvailableModels, deniedModels) in managed settings and in the three user, project and local settings files. Only managed settings are binding: entries from user, project or local files cannot extend a managed list. Report where it is set, whether it is actually managed (/status shows the source), and which models it allows. Suggest a policy if none exists and the team needs one. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/model-config sayfasına (Restrict model selection) göre model erişiminin kısıtlanıp kısıtlanmadığını kontrol et. availableModels anahtarını (ayrıca enforceAvailableModels, deniedModels) managed settings'te ve kullanıcı, proje, local settings dosyalarında ara. Yalnızca managed settings bağlayıcıdır; kullanıcı, proje veya local dosyalar managed listeyi genişletemez. Nerede tanımlı olduğunu, gerçekten managed olup olmadığını (/status kaynağı gösterir) ve hangi modellere izin verdiğini raporla. Politika yoksa ve ekibin ihtiyacı varsa bir politika öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-04",
@@ -2012,7 +2132,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/model-config"
+  "docUrl": "https://code.claude.com/docs/en/model-config",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/model-config, check whether this workflow uses the opusplan alias, where Opus plans in plan mode and Sonnet executes. Look at the \"model\" key in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json, scripts and aliases using --model, and any subagent files in .claude/agents with a model field. Suggest opusplan where I plan big changes with Opus, and note that each plan-mode toggle then is a model switch that starts a fresh prompt cache. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/model-config sayfasına göre bu iş akışında Opus'un plan modunda planlayıp Sonnet'in uyguladığı opusplan takma adının kullanılıp kullanılmadığını kontrol et. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içindeki \"model\" anahtarına, --model kullanan script ve alias'lara, .claude/agents altındaki model alanlı subagent dosyalarına bak. Büyük değişiklikleri Opus ile planladığım yerlerde opusplan öner; her plan modu geçişinin bir model değişikliği olup yeni prompt cache başlattığını da not et. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-05",
@@ -2071,7 +2195,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/model-config"
+  "docUrl": "https://code.claude.com/docs/en/model-config",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/model-config (Work with Fable), review my recent long-running or unattended work for model choice: scripts, CI jobs, claude -p calls or loops and their --model flag or \"model\" key. The docs say no Fable model is the default, so it must be chosen explicitly with claude --model fable or /model fable, and that Fable suits work larger than one sitting when you describe the outcome rather than the steps. Suggest where Fable fits and where it does not. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/model-config sayfasına (Work with Fable) göre son uzun süren veya gözetimsiz işlerimi model seçimi açısından incele: script'ler, CI işleri, claude -p çağrıları veya döngüler ve bunların --model bayrağı ya da \"model\" anahtarı. Doküman hiçbir Fable modelinin varsayılan olmadığını, claude --model fable veya /model fable ile açıkça seçilmesi gerektiğini ve Fable'ın, adımları değil sonucu tarif ettiğinde tek oturuma sığmayan işlere uyduğunu söyler. Fable'ın nerede uyduğunu, nerede uymadığını öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-06",
@@ -2130,7 +2258,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "check": {
+   "en": "Using https://platform.claude.com/docs/en/about-claude/pricing, review how my workflow chooses models against list prices per million tokens (input/output: Fable 5.2 $8/$40, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50). Check config and scripts for pinned models (\"model\" keys, ANTHROPIC_MODEL, --model, subagent model fields, API code with model ids) and flag expensive models on routine work with the cheaper tier that fits. Never edit anything. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://platform.claude.com/docs/en/about-claude/pricing sayfasına göre iş akışımın model seçimini milyon token başına liste fiyatlarıyla (girdi/çıktı: Fable 5.2 $8/$40, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50) karşılaştırarak incele. Yapılandırma ve script'lerde sabitlenmiş modelleri (\"model\" anahtarları, ANTHROPIC_MODEL, --model, subagent model alanları, model id içeren API kodu) kontrol et ve rutin işte pahalı model kullanılan yerleri uygun ucuz katmanla işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-07",
@@ -2189,7 +2321,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/fast-mode"
+  "docUrl": "https://code.claude.com/docs/en/fast-mode",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/fast-mode, check how fast mode is configured. Look for \"fastMode\" and \"fastModePerSessionOptIn\" in settings files and CLAUDE_CODE_DISABLE_FAST_MODE in env. Fast mode is up to 2.5x faster at higher per-token cost on Fable 5.2, Opus 5.5 and Opus 5, toggled with /fast, and it persists across sessions by default. Flag a persistent fastMode on in settings used for long autonomous, CI or batch work, and suggest per-session opt-in where cost matters. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/fast-mode sayfasına göre fast mode'un nasıl yapılandırıldığını kontrol et. Settings dosyalarında \"fastMode\" ve \"fastModePerSessionOptIn\" anahtarlarına, env'de CLAUDE_CODE_DISABLE_FAST_MODE'a bak. Fast mode, Fable 5.2, Opus 5.5 ve Opus 5'te daha yüksek token maliyetiyle 2.5 kata kadar hızlıdır, /fast ile açılır ve varsayılan olarak oturumlar arası kalıcıdır. Uzun otonom, CI veya toplu işlerde kullanılan ayarlarda kalıcı açık fastMode'u işaretle ve maliyetin önemli olduğu yerde oturum başına onay (opt-in) öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-08",
@@ -2248,7 +2384,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/costs"
+  "docUrl": "https://code.claude.com/docs/en/costs",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/costs (Adjust extended thinking) and https://code.claude.com/docs/en/settings-reference#effortlevel, review effort settings. Look for \"effortLevel\" in project, local and managed settings files, \"modelSettings\", CLAUDE_CODE_EFFORT_LEVEL and MAX_THINKING_TOKENS in env, and --effort in scripts. effortLevel accepts low, medium, high or xhigh; in ~/.claude/settings.json it is ignored for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 and newer, so set it in project, local or managed settings or per model in modelSettings. max lasts only for the session unless CLAUDE_CODE_EFFORT_LEVEL=max is set. Flag high or max effort pinned for routine work, and an effortLevel that only sits in user settings and has no effect. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/costs sayfasına (Adjust extended thinking bölümü) ve https://code.claude.com/docs/en/settings-reference#effortlevel sayfalarına göre effort ayarlarını incele. Proje, local ve managed settings dosyalarında \"effortLevel\", \"modelSettings\", env'de CLAUDE_CODE_EFFORT_LEVEL ve MAX_THINKING_TOKENS, script'lerde --effort ara. effortLevel low, medium, high veya xhigh kabul eder; ~/.claude/settings.json içinde Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 ve daha yenilerinde yok sayılır, bu yüzden proje, local veya managed settings'te ya da modele göre modelSettings'te ayarla. max, CLAUDE_CODE_EFFORT_LEVEL=max olmadıkça yalnızca oturumluktur. Rutin işte sabitlenmiş high veya max effort'u ve etkisiz kalan kullanıcı düzeyi effortLevel'ı işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-01",
@@ -2307,7 +2447,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/best-practices"
+  "docUrl": "https://code.claude.com/docs/en/best-practices",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/best-practices, review my recent Claude Code sessions in this project for the habit of correcting the same thing repeatedly. Check session transcripts under ~/.claude/projects (only prompts, no contents of secrets) for 2+ consecutive corrections of the same issue, and CLAUDE.md for rules I had to repeat. The docs say to run /clear after two failed corrections and write a better prompt. Suggest prompt rewrites and CLAUDE.md lines for each. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/best-practices sayfasına göre bu projedeki son Claude Code oturumlarımı aynı şeyi tekrar tekrar düzeltme alışkanlığı açısından incele. ~/.claude/projects altındaki oturum kayıtlarında (yalnızca istemler, gizli değerlerin içeriği değil) aynı sorunun art arda 2+ düzeltmesini ve CLAUDE.md'de tekrarlamak zorunda kaldığım kuralları ara. Doküman, iki başarısız düzeltmeden sonra /clear çalıştırıp daha iyi bir istem yazmayı söyler. Her biri için istem yeniden yazımı ve CLAUDE.md satırı öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-02",
@@ -2366,7 +2510,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/checkpointing"
+  "docUrl": "https://code.claude.com/docs/en/checkpointing",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/checkpointing, check my setup for rewind readiness. /rewind (alias /undo, or Esc twice) restores code, conversation or both, but only for files edited by Claude's file tools: Bash changes and subagent edits are not tracked, and snapshots expire after cleanupPeriodDays (30 days by default). Look at cleanupPeriodDays in settings, and whether this repo has uncommitted work habits that checkpoints cannot cover. Suggest committing before big runs. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/checkpointing sayfasına göre kurulumumu geri sarma hazırlığı açısından kontrol et. /rewind (takma ad /undo veya Esc iki kez) kodu, konuşmayı veya ikisini geri yükler, ama yalnızca Claude'un dosya araçlarıyla düzenlenen dosyalar için: Bash değişiklikleri ve subagent düzenlemeleri izlenmez ve snapshot'lar cleanupPeriodDays (varsayılan 30 gün) sonra silinir. Settings'te cleanupPeriodDays'e ve checkpoint'lerin kapsamadığı commit'lenmemiş çalışma alışkanlıklarına bak. Büyük işlerden önce commit önermeyi unutma. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-03",
@@ -2425,7 +2573,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/checkpointing"
+  "docUrl": "https://code.claude.com/docs/en/checkpointing",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/checkpointing, review my recent long sessions for stale context from side explorations. In /rewind, choosing \"Summarize from here\" compresses everything after the chosen prompt while keeping earlier messages intact (\"Summarize up to here\" does the reverse). Check my transcripts under ~/.claude/projects (prompts only) and CLAUDE.md for Compact instructions. Suggest where to use summarize options instead of /clear or /compact, and a compact-instructions line for CLAUDE.md. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/checkpointing sayfasına göre son uzun oturumlarımı yan keşiflerden kalan eskimiş bağlam açısından incele. /rewind'de \"Summarize from here\" seçilen istemden sonraki her şeyi sıkıştırır ve önceki mesajları korur (\"Summarize up to here\" tersini yapar). ~/.claude/projects altındaki kayıtlarımı (yalnızca istemler) ve CLAUDE.md'deki Compact instructions bölümünü kontrol et. /clear veya /compact yerine summarize seçeneklerinin kullanılabileceği yerleri ve CLAUDE.md için bir compact-instructions satırı öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-04",
@@ -2484,7 +2636,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/costs"
+  "docUrl": "https://code.claude.com/docs/en/costs",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/costs (Delegate verbose operations to subagents), look for verbose work that should run in subagents so only a summary returns to the main conversation: test runs, log reading, doc fetching, broad codebase searches. Inspect .claude/agents and ~/.claude/agents for existing subagents (name, description, tools, model fields) and CLAUDE.md for delegation guidance. Propose subagents, with model: haiku for simple ones, for the heaviest recurring tasks. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/costs sayfasına (Delegate verbose operations to subagents bölümü) göre ana konuşmaya yalnızca özet dönecek şekilde subagent'larda çalışması gereken ayrıntılı işleri ara: test çalıştırmaları, log okuma, doküman çekme, geniş kod tabanı aramaları. Mevcut subagent'lar için .claude/agents ve ~/.claude/agents dizinlerine (name, description, tools, model alanları) ve delegasyon yönergesi için CLAUDE.md'ye bak. En ağır tekrarlayan işler için subagent öner; basit olanlarda model: haiku kullan. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-05",
@@ -2543,7 +2699,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/interactive-mode"
+  "docUrl": "https://code.claude.com/docs/en/interactive-mode",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/interactive-mode (Side questions with /btw), review my CLAUDE.md and my recent prompts for quick lookups (test command, file name, earlier decision) that I asked in the main conversation. /btw answers from the existing conversation without adding to its history and has no tools. Suggest which lookups belong to /btw and which facts, such as the test command, should be written once in CLAUDE.md instead. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/interactive-mode sayfasına (Side questions with /btw bölümü) göre CLAUDE.md dosyamı ve son istemlerimi ana konuşmada sorduğum hızlı sorgular (test komutu, dosya adı, önceki karar) açısından incele. /btw mevcut konuşmadan yanıt verir, geçmişe eklenmez ve aracı yoktur. Hangi sorguların /btw'ye ait olduğunu, test komutu gibi hangi bilgilerin bir kez CLAUDE.md'ye yazılması gerektiğini öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-06",
@@ -2602,7 +2762,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/best-practices"
+  "docUrl": "https://code.claude.com/docs/en/best-practices",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/best-practices (Keep CLAUDE.md short) and https://code.claude.com/docs/en/memory, check why a CLAUDE.md rule might be ignored. Find CLAUDE.md, CLAUDE.local.md and .claude/rules files, count lines (target under 200), look for vague, contradictory or duplicated rules, and rules with emphasis words that really need a hook or deny rule. Confirm with /context all that each file is listed under Memory files. Report file:line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/best-practices (Keep CLAUDE.md short) ve https://code.claude.com/docs/en/memory sayfalarına göre bir CLAUDE.md kuralının neden yok sayılabileceğini kontrol et. CLAUDE.md, CLAUDE.local.md ve .claude/rules dosyalarını bul, satırları say (hedef 200'ün altı), belirsiz, çelişkili veya tekrarlanan kuralları ve aslında hook ya da deny kuralı gerektiren vurgulu kuralları ara. Her dosyanın /context all çıktısında Memory files altında listelendiğini doğrula. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-07",
@@ -2661,7 +2825,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/prompt-caching"
+  "docUrl": "https://code.claude.com/docs/en/prompt-caching",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/prompt-caching (Compacting the conversation) and https://code.claude.com/docs/en/memory, check how CLAUDE.md fares across /compact. Project-root CLAUDE.md is re-read from disk and re-injected after compaction, while nested CLAUDE.md files and rules with paths: frontmatter reload on demand. Look for instructions that exist only in conversation, not in a file, and for a \"Compact instructions\" section in CLAUDE.md. Suggest what to move into CLAUDE.md or rules. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/prompt-caching (Compacting the conversation) ve https://code.claude.com/docs/en/memory sayfalarına göre CLAUDE.md'nin /compact sonrası durumunu kontrol et. Proje kökündeki CLAUDE.md compaction sonrası diskten yeniden okunup eklenir; iç içe CLAUDE.md dosyaları ve paths: frontmatter'lı kurallar ise ihtiyaç anında yüklenir. Bir dosyada değil yalnızca konuşmada duran talimatları ve CLAUDE.md'de \"Compact instructions\" bölümü olup olmadığını ara. CLAUDE.md veya rules içine nelerin taşınacağını öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-08",
@@ -2720,7 +2888,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/worktrees"
+  "docUrl": "https://code.claude.com/docs/en/worktrees",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/worktrees, check this repo's readiness for parallel sessions with claude --worktree <name>. Worktrees are created under .claude/worktrees/<name> on a branch worktree-<name>. Check that .claude/worktrees/ is in .gitignore, whether a .worktreeinclude file lists needed gitignored files (such as .env, patterns in .gitignore syntax), whether worktree.baseRef in settings fits (\"fresh\" or \"head\"), and any subagent using isolation: worktree. Report file:line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/worktrees sayfasına göre bu reponun claude --worktree <name> ile paralel oturumlara hazır olup olmadığını kontrol et. Worktree'ler .claude/worktrees/<name> altında worktree-<name> dalında oluşturulur. .claude/worktrees/ dizininin .gitignore'da olduğunu, gerekli gitignore'lu dosyaları (.env gibi, .gitignore sözdizimiyle) listeleyen bir .worktreeinclude dosyası olup olmadığını, settings'teki worktree.baseRef değerinin (\"fresh\" veya \"head\") uygunluğunu ve isolation: worktree kullanan subagent'ları kontrol et. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "set-10",
@@ -2779,7 +2951,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/settings"
+  "docUrl": "https://code.claude.com/docs/en/settings",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/settings (Change a setting for one session), find uses of --settings in scripts, package.json scripts, CI files, Makefiles and shell aliases. --settings accepts inline JSON or a file path, applies above user, project and local files and below managed settings, and leaves unspecified keys to the lower files. List each use, the keys it overrides, and any that repeat what a settings file already sets, or that should instead be a committed setting. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/settings sayfasına (Change a setting for one session bölümü) göre script'lerde, package.json script'lerinde, CI dosyalarında, Makefile'larda ve shell alias'larında --settings kullanımlarını bul. --settings satır içi JSON veya dosya yolu kabul eder, kullanıcı, proje ve local dosyaların üstünde, managed settings'in altında uygulanır ve belirtilmeyen anahtarları alt dosyalara bırakır. Her kullanımı, ezdiği anahtarları ve bir settings dosyasının zaten ayarladığını tekrar eden ya da commit'lenmiş bir ayara dönüşmesi gerekenleri listele. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "cm-09",
@@ -2897,7 +3073,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Assess the quality of this project's CLAUDE.md against https://code.claude.com/docs/en/memory. The docs say /init generates a decent but generic starting file, and the real work is refining it. Check whether it still has generic or obvious lines Claude can see from the code, whether the commands and conventions are accurate for this repo, and what a newcomer would need that is missing (non-obvious setup, gotchas, required workflows). If there is no CLAUDE.md, say so and outline what /init should produce and what to add. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Bu projenin CLAUDE.md dosyasının kalitesini https://code.claude.com/docs/en/memory sayfasına göre değerlendir. Doküman, /init'in iyi ama genel bir başlangıç dosyası ürettiğini, asıl işin onu iyileştirmek olduğunu söyler. Dosyada koddan zaten görülen genel veya bariz satırlar kaldı mı, komut ve kurallar bu repo için doğru mu, yeni gelen biri için nelerin eksik olduğunu (bariz olmayan kurulum, tuzaklar, zorunlu iş akışları) kontrol et. CLAUDE.md yoksa bunu söyle ve /init'in neyi üretmesi gerektiğini, neyin eklenmesi gerektiğini özetle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-09",
@@ -2956,7 +3136,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/best-practices"
+  "docUrl": "https://code.claude.com/docs/en/best-practices",
+  "check": {
+   "en": "Find rules in CLAUDE.md that Claude only follows \"most of the time\" but must happen every time, using https://code.claude.com/docs/en/best-practices (best practices: instructions are non-deterministic, hooks are deterministic). Look for lines like \"always run prettier/lint/tests\", \"never edit X\", and for emphatic repeated wording (ALWAYS, NEVER, MUST). For each, check whether a matching hook exists in settings files; if not, draft one (for example PostToolUse with matcher Edit|Write running the formatter, type command). Report file:line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "CLAUDE.md'de Claude'un yalnızca \"çoğu zaman\" uyduğu ama her seferinde olması gereken kuralları https://code.claude.com/docs/en/best-practices sayfasına göre bul (best practices: talimatlar deterministik değildir, hook'lar deterministiktir). \"Her zaman prettier/lint/test çalıştır\", \"X'i asla düzenleme\" gibi satırlara ve vurgulu tekrar eden ifadelere (ALWAYS, NEVER, MUST) bak. Her biri için ayar dosyalarında karşılık gelen bir hook olup olmadığını kontrol et; yoksa taslağını yaz (örneğin Edit|Write matcher'lı, formatter çalıştıran PostToolUse, type command). Dosya:satır raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "hk-10",
@@ -3015,7 +3199,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks-guide"
+  "docUrl": "https://code.claude.com/docs/en/hooks-guide",
+  "check": {
+   "en": "Review the handler types of my hooks, using https://code.claude.com/docs/en/hooks-guide. List every hook and its \"type\" (command, http, mcp_tool, prompt, agent). Flag script-based command hooks whose only job is a yes/no judgment that needs understanding rather than a deterministic rule (for example \"is this change risky\"); the guide says type \"prompt\" runs a single-turn LLM evaluation of the event JSON and returns a decision with no script or tools, while \"agent\" is multi-turn with tool access and experimental. Also flag the reverse: prompt hooks used for deterministic checks. Show corrected entries. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Hook'larımın handler türlerini https://code.claude.com/docs/en/hooks-guide sayfasına göre incele. Her hook'u ve \"type\" değerini (command, http, mcp_tool, prompt, agent) listele. Tek işi, deterministik kuraldan çok anlama gerektiren bir evet/hayır kararı (örneğin \"bu değişiklik riskli mi\") olan script tabanlı command hook'larını işaretle; rehbere göre type \"prompt\" olay JSON'unu tek turda bir LLM ile değerlendirip script veya araç olmadan karar verir, \"agent\" ise araç erişimli çok turlu ve deneyseldir. Tersini de işaretle: deterministik kontroller için kullanılan prompt hook'ları. Düzeltilmiş girdileri göster. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-09",
@@ -3074,7 +3262,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "check": {
+   "en": "Review my recent workflow and any API code for cache-read economics, using https://platform.claude.com/docs/en/about-claude/pricing. Find which models the code and settings use (model IDs in code, ANTHROPIC_MODEL, settings.json \"model\"). The pricing page lists cache reads at 0.1x base input on most models, but 0.05x on Opus 5.5 and Sonnet 5.5, and 0.025x on Fable 5.1 and later. Report, per model in use, the cache read price, and flag workloads that resend large stable prefixes without cache_control and would gain most. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Cache okuma ekonomisini son iş akışım ve API kodum üzerinden https://platform.claude.com/docs/en/about-claude/pricing sayfasına göre incele. Kod ve ayarların hangi modelleri kullandığını bul (koddaki model ID'leri, ANTHROPIC_MODEL, settings.json \"model\"). Fiyat sayfası cache okumayı çoğu modelde temel girdi fiyatının 0.1 katı, Opus 5.5 ve Sonnet 5.5'te 0.05 katı, Fable 5.1 ve sonrasında 0.025 katı olarak listeler. Kullanılan her model için cache okuma fiyatını raporla ve büyük sabit ön ekleri cache_control olmadan tekrar tekrar gönderen, en çok kazanacak iş yüklerini işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ca-10",
@@ -3133,7 +3325,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "check": {
+   "en": "Check whether my cache write choices pay off, using https://platform.claude.com/docs/en/about-claude/pricing. Find cache_control usage and ttl values in API code, and note how many times each prefix is read after a write. Per the pricing page a 5-minute write costs 1.25x base input and a 1-hour write 2x, so one read pays back the 5-minute write and two reads pay back the 1-hour write. Flag prefixes written but read zero or once (for 1h), and 1h TTLs where 5m would be cheaper. If the code does not show read counts, say what to log. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Cache yazma tercihlerimin karşılığını verip vermediğini https://platform.claude.com/docs/en/about-claude/pricing sayfasına göre kontrol et. API kodunda cache_control kullanımını ve ttl değerlerini bul, her ön ekin yazıldıktan sonra kaç kez okunduğunu not et. Fiyat sayfasına göre 5 dakikalık yazma temel girdinin 1.25 katı, 1 saatlik yazma 2 katıdır; yani bir okuma 5 dakikalık yazmanın, iki okuma 1 saatlik yazmanın maliyetini çıkarır. Yazılıp hiç (veya 1h için bir kez) okunmayan ön ekleri ve 5m'nin daha ucuz olacağı 1h TTL'leri işaretle. Kod okuma sayılarını göstermiyorsa neyin loglanacağını söyle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-09",
@@ -3192,7 +3388,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "check": {
+   "en": "Using https://platform.claude.com/docs/en/about-claude/pricing, review high-volume or simple tasks in this project (classification, lookups, extraction, bulk subagents, API code) for model choice. Check .claude/agents frontmatter model fields, any code calling the API with a model id, and CLAUDE_CODE_SUBAGENT_MODEL in env. Haiku 5.5 is $0.10/$0.50 per MTok input/output (higher above 100k-token prompts) against Opus 5.5 at $4/$20. Flag expensive models on simple volume work and suggest Haiku where it fits. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://platform.claude.com/docs/en/about-claude/pricing sayfasına göre bu projedeki yüksek hacimli veya basit işleri (sınıflandırma, sorgulama, çıkarma, toplu subagent'lar, API kodu) model seçimi açısından incele. .claude/agents frontmatter'ındaki model alanlarına, model id ile API çağıran koda ve env'deki CLAUDE_CODE_SUBAGENT_MODEL'e bak. Haiku 5.5 milyon tokenda girdi/çıktı $0.10/$0.50'dir (100k token üstü istemlerde daha yüksek); Opus 5.5 ise $4/$20. Basit hacimli işte pahalı modelleri işaretle, uygun yerde Haiku öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "mo-10",
@@ -3251,7 +3451,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/sub-agents"
+  "docUrl": "https://code.claude.com/docs/en/sub-agents",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/sub-agents, audit my subagent definitions in .claude/agents/ and ~/.claude/agents/ (and plugin agents). For each Markdown file check the YAML frontmatter: required name and description, tools or disallowedTools, and the optional model field (sonnet, opus, haiku, fable, a full model id or inherit). Flag review or lookup agents without model: haiku or sonnet, agents inheriting an expensive model, unknown fields (silently ignored), and CLAUDE_CODE_SUBAGENT_MODEL use. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/sub-agents sayfasına göre .claude/agents/ ve ~/.claude/agents/ (ve plugin agent'ları) içindeki subagent tanımlarımı denetle. Her Markdown dosyasında YAML frontmatter'ı kontrol et: zorunlu name ve description, tools veya disallowedTools ve isteğe bağlı model alanı (sonnet, opus, haiku, fable, tam model id veya inherit). model: haiku ya da sonnet olmayan inceleme veya sorgu agent'larını, pahalı modeli miras alan agent'ları, bilinmeyen (sessizce yok sayılan) alanları ve CLAUDE_CODE_SUBAGENT_MODEL kullanımını işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-09",
@@ -3310,7 +3514,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/sessions"
+  "docUrl": "https://code.claude.com/docs/en/sessions",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/sessions, review how I resume work. claude --continue reopens the most recent session in the current directory, claude --resume <name> resumes a named one, and claude -n <name> or /rename names a session. Check shell aliases, scripts and docs in this repo for resume habits, and settings for cleanupPeriodDays (transcripts expire after 30 days by default). Suggest a naming habit and any alias that would help. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/sessions sayfasına göre işe nasıl devam ettiğimi incele. claude --continue geçerli dizindeki en son oturumu açar, claude --resume <name> adlandırılmış oturuma devam eder, claude -n <name> veya /rename oturuma ad verir. Bu repodaki shell alias'larına, script'lere ve dokümanlara devam etme alışkanlıkları için, settings'te cleanupPeriodDays'e (kayıtlar varsayılan olarak 30 gün sonra silinir) bak. Bir adlandırma alışkanlığı ve işe yarayacak alias öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "se-10",
@@ -3369,7 +3577,11 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes (plan mode), check how this project starts risky or unfamiliar work. Plan mode lets Claude read and propose before editing; enter it with --permission-mode plan, Shift+Tab or /plan. Look for permissions.defaultMode in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json, scripts using --permission-mode, and CLAUDE.md guidance on planning. Suggest where plan mode should be the habit or default. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına (plan modu) göre bu projenin riskli veya tanıdık olmayan işe nasıl başladığını kontrol et. Plan modu Claude'un düzenlemeden önce okuyup öneri sunmasını sağlar; --permission-mode plan, Shift+Tab veya /plan ile girilir. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içindeki permissions.defaultMode'a, --permission-mode kullanan script'lere ve planlama hakkındaki CLAUDE.md yönergesine bak. Plan modunun alışkanlık ya da varsayılan olması gereken yerleri öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-01",
@@ -3431,7 +3643,11 @@
     "conceptTitle": "Wat Claude Code is"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works",
+  "check": {
+   "en": "Review how I use Claude Code in this project against https://code.claude.com/docs/en/how-claude-code-works. Check saved prompts, .claude/commands, skills and CLAUDE.md notes for prompts that only dictate a one-line edit, like an autocomplete, instead of giving Claude Code a goal it can plan, execute across files and verify. List up to 5 examples and rewrite each as a task-level goal with a verification step (the test or build command). Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Claude Code kullanımımı https://code.claude.com/docs/en/how-claude-code-works sayfasına göre incele. Kayıtlı prompt'lara, .claude/commands, skill'lere ve CLAUDE.md notlarına bak: Claude Code'a planlayıp dosyalar arasında uygulayacağı ve doğrulayacağı bir hedef vermek yerine, otomatik tamamlama gibi tek satırlık düzenleme dikte eden prompt'ları bul. En fazla 5 örnek listele ve her birini doğrulama adımı (test veya build komutu) içeren görev düzeyinde bir hedefe çevir. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-02",
@@ -3493,7 +3709,11 @@
     "conceptTitle": "Wat Claude Code is"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/how-claude-code-works: Claude Code can edit several files, run the tests and read the failures in one task. Inspect whether this project allows that: test, build and lint commands documented in CLAUDE.md, and permissions.allow / permissions.deny in .claude/settings.json and .claude/settings.local.json (for example Bash(npm test *)). Flag a missing test command, or a rule that makes every test run stop for approval, and list the entries to add. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/how-claude-code-works sayfasına göre kontrol et: Claude Code tek görevde birkaç dosyayı düzenleyip testleri çalıştırabilir ve hataları okuyabilir. Bu projenin buna izin verip vermediğine bak: CLAUDE.md'deki test, build ve lint komutları ile .claude/settings.json ve .claude/settings.local.json içindeki permissions.allow / permissions.deny (örneğin Bash(npm test *)). Eksik test komutunu ya da her test çalıştırmasını onaya takan kuralı işaretle ve eklenecek girdileri listele. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-03",
@@ -3555,7 +3775,11 @@
     "conceptTitle": "Wat Claude Code is"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/how-claude-code-works. Claude Code works across the project, not on one file. Search CLAUDE.md, saved prompts, .claude/commands and skills for wording that narrows Claude to a single file ('only edit X', 'fix this file') where the task usually also touches tests, types or callers. For each, propose task-level wording: the goal, where the relevant code lives, and how to verify. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/how-claude-code-works sayfasına göre kontrol et. Claude Code tek dosyada değil, proje genelinde çalışır. CLAUDE.md, kayıtlı prompt'lar, .claude/commands ve skill'lerde Claude'u tek dosyaya daraltan ifadeleri ('sadece X'i düzenle', 'bu dosyayı düzelt') ara; özellikle görevin testlere, tiplere veya çağıranlara da dokunduğu yerlerde. Her biri için görev düzeyinde bir ifade öner: hedef, ilgili kodun yeri ve nasıl doğrulanacağı. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-04",
@@ -3617,7 +3841,11 @@
     "conceptTitle": "Modellen en kosten"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/model-config"
+  "docUrl": "https://code.claude.com/docs/en/model-config",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/model-config. Find every place that selects a model: the \"model\" key in .claude/settings.json, .claude/settings.local.json and ~/.claude/settings.json, env vars ANTHROPIC_MODEL, ANTHROPIC_DEFAULT_MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL, ANTHROPIC_DEFAULT_SONNET_MODEL, CLAUDE_CODE_SUBAGENT_MODEL, --model in scripts or aliases, and availableModels. Say which model a new session here would start on, whether that is intentional, and flag stale or conflicting pins. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/model-config sayfasına göre kontrol et. Model seçen her yeri bul: .claude/settings.json, .claude/settings.local.json ve ~/.claude/settings.json içindeki \"model\" anahtarı, ANTHROPIC_MODEL, ANTHROPIC_DEFAULT_MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL, ANTHROPIC_DEFAULT_SONNET_MODEL, CLAUDE_CODE_SUBAGENT_MODEL ortam değişkenleri, script veya alias'lardaki --model ve availableModels. Burada yeni bir oturumun hangi modelle başlayacağını, bunun bilerek mi seçildiğini söyle; eskimiş veya çakışan sabitlemeleri işaretle. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-05",
@@ -3679,7 +3907,11 @@
     "conceptTitle": "Modellen en kosten"
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing"
+  "docUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "check": {
+   "en": "Check my model choices against https://platform.claude.com/docs/en/about-claude/pricing (pricing: Sonnet 5.5 is $2/$10 per MTok, Opus 5.5 is $4/$20). Find how routine work is routed: \"model\" in settings, --model in scripts and CI workflows, \"model:\" in .claude/agents/*.md frontmatter, CLAUDE_CODE_SUBAGENT_MODEL, opusplan. Flag places where the most expensive model handles simple, repetitive work (small bugs, lint fixes, file search) and propose a per-place switch to Sonnet or Haiku. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Model seçimlerimi https://platform.claude.com/docs/en/about-claude/pricing sayfasına göre kontrol et (fiyat: Sonnet 5.5 MTok başına $2/$10, Opus 5.5 $4/$20). Rutin işin nasıl yönlendirildiğini bul: settings'teki \"model\", script ve CI workflow'larındaki --model, .claude/agents/*.md frontmatter'ındaki \"model:\", CLAUDE_CODE_SUBAGENT_MODEL, opusplan. En pahalı modelin basit ve tekrarlı işleri (küçük hatalar, lint düzeltmeleri, dosya arama) yaptığı yerleri işaretle ve her biri için Sonnet veya Haiku'ya geçişi öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-06",
@@ -3741,7 +3973,11 @@
     "conceptTitle": "Je eerste session starten"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/overview"
+  "docUrl": "https://code.claude.com/docs/en/overview",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/overview: Claude Code should be started inside the project folder (cd your-project, then claude). Search scripts, aliases, shell rc files, Makefile, package.json scripts, README and CI for launches of claude from the home folder or a parent folder, or broad --add-dir use. Also check that CLAUDE.md sits at the project root, since Claude Code reads CLAUDE.md files from the launch folder and the folders above it. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/overview sayfasına göre kontrol et: Claude Code proje klasörünün içinde başlatılmalı (cd your-project, sonra claude). Script'lerde, alias'larda, shell rc dosyalarında, Makefile'da, package.json script'lerinde, README'de ve CI'da claude'un ev klasöründen veya üst klasörden başlatıldığı ya da geniş --add-dir kullanıldığı yerleri ara. CLAUDE.md'nin proje kökünde durduğunu da doğrula; Claude Code başlatma klasöründeki ve üstündeki klasörlerdeki CLAUDE.md dosyalarını okur. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-07",
@@ -3803,7 +4039,11 @@
     "conceptTitle": "Je eerste session starten"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/permission-modes. Find permission-mode config: permissions.defaultMode in .claude/settings.json, .claude/settings.local.json and ~/.claude/settings.json; --permission-mode and --dangerously-skip-permissions in scripts, aliases and CI. Valid defaultMode values: default, acceptEdits, plan, auto, dontAsk, bypassPermissions; auto and bypassPermissions set in project settings files have no effect. Flag risky or ineffective values and say where default mode (Shift+Tab to switch) should be used for risky work. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına göre kontrol et. İzin modu yapılandırmasını bul: .claude/settings.json, .claude/settings.local.json ve ~/.claude/settings.json içindeki permissions.defaultMode; script, alias ve CI'daki --permission-mode ile --dangerously-skip-permissions. Geçerli defaultMode değerleri: default, acceptEdits, plan, auto, dontAsk, bypassPermissions; proje settings dosyalarında auto ve bypassPermissions etkisizdir. Riskli veya etkisiz değerleri işaretle ve riskli işlerde hangi yerde default modun (Shift+Tab ile geçiş) kullanılması gerektiğini söyle. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-08",
@@ -3865,7 +4105,11 @@
     "conceptTitle": "CLAUDE.md en /init"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/memory"
+  "docUrl": "https://code.claude.com/docs/en/memory",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/memory. Is a root CLAUDE.md committed, with personal notes in a gitignored CLAUDE.local.md? Compare it with the docs: concrete, verifiable rules (build and test commands, conventions), under 200 lines, no contradictions, topic rules split into .claude/rules/*.md (optionally with paths: frontmatter) or imported with @path. List team coding standards that live only in README, wiki or chat and propose lines to add. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/memory sayfasına göre kontrol et. Kökte commit'lenmiş bir CLAUDE.md var mı; kişisel notlar .gitignore'daki CLAUDE.local.md'de mi? Dokümanla karşılaştır: somut ve doğrulanabilir kurallar (build ve test komutları, konvansiyonlar), 200 satırın altı, çelişki yok, konu bazlı kurallar .claude/rules/*.md içine (isteğe bağlı paths: frontmatter ile) ya da @path ile import edilmiş. Yalnızca README, wiki veya sohbette duran takım kodlama standartlarını listele ve eklenecek satırları öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-09",
@@ -3927,7 +4171,11 @@
     "conceptTitle": "CLAUDE.md en /init"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/how-claude-code-works. Does this project have a CLAUDE.md (root or .claude/CLAUDE.md)? If not, list what /init would pick up: package manifests, build and test scripts, lint config, folder layout, and draft a starter CLAUDE.md in your reply only (do not run /init). If one exists, check it covers the build commands, test instructions and conventions found in those files. Note any AGENTS.md: Claude reads it only when no CLAUDE.md exists, unless a CLAUDE.md imports it with @AGENTS.md. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/how-claude-code-works sayfasına göre kontrol et. Bu projede CLAUDE.md var mı (kök veya .claude/CLAUDE.md)? Yoksa /init'in neleri bulacağını listele: paket manifest'leri, build ve test script'leri, lint yapılandırması, klasör yapısı; ve başlangıç CLAUDE.md taslağını yalnızca cevabında yaz (/init çalıştırma). Varsa, bu dosyalardaki build komutlarını, test talimatlarını ve konvansiyonları kapsayıp kapsamadığına bak. AGENTS.md varsa not et: CLAUDE.md yoksa Claude onu okur; varsa yalnızca CLAUDE.md @AGENTS.md ile import ediyorsa. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-10",
@@ -3989,7 +4237,11 @@
     "conceptTitle": "CLAUDE.md en /init"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/best-practices"
+  "docUrl": "https://code.claude.com/docs/en/best-practices",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/best-practices and review CLAUDE.md as if /init had just generated it. For each line, ask whether it is a real, intended rule or an accidental pattern inferred from the code. Flag lines that are wrong, outdated, vague or contradictory, lines that only describe the architecture or file layout Claude can read itself, and any CLAUDE.md over 200 lines. Mark each file:line as keep, fix or delete, with the replacement text. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/best-practices sayfasına göre kontrol et ve CLAUDE.md'yi sanki /init az önce üretmiş gibi incele. Her satır için bunun gerçek, bilerek konmuş bir kural mı yoksa koddan çıkarılmış tesadüfi bir kalıp mı olduğunu sor. Yanlış, eskimiş, belirsiz veya çelişkili satırları, Claude'un kendi okuyabileceği mimari veya dosya düzenini anlatan satırları ve 200 satırı aşan CLAUDE.md dosyalarını işaretle. Her dosya:satır için sakla, düzelt veya sil de ve yerine yazılacak metni ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-11",
@@ -4051,7 +4303,11 @@
     "conceptTitle": "Claude sturen en zijn werk controleren"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works"
+  "docUrl": "https://code.claude.com/docs/en/how-claude-code-works",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/how-claude-code-works: you can press Esc to stop Claude at once, or type a correction while it works, and Esc twice rewinds file changes. Look in CLAUDE.md, .claude/commands and skills for guidance that prevents over-engineering up front (keep it simple, no extra abstractions, state the scope, ask before large changes). Also check my saved prompts for tasks with no stated scope. Propose short rules to add so drift shows early. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/how-claude-code-works sayfasına göre kontrol et: Esc ile Claude'u hemen durdurabilir, çalışırken düzeltme yazabilirsin; Esc'e iki kez basmak dosya değişikliklerini geri sarar. CLAUDE.md, .claude/commands ve skill'lerde baştan aşırı mühendisliği önleyen yönergeleri ara (basit tut, ekstra soyutlama yok, kapsamı belirt, büyük değişiklikten önce sor). Kayıtlı prompt'larımda kapsamı belirtilmemiş görevlere de bak. Sapmanın erken görünmesi için eklenecek kısa kuralları öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-12",
@@ -4113,7 +4369,11 @@
     "conceptTitle": "Claude sturen en zijn werk controleren"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/common-workflows"
+  "docUrl": "https://code.claude.com/docs/en/common-workflows",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/common-workflows and how this project handles plan review. Look for permissions.defaultMode set to plan in settings files, claude --permission-mode plan in scripts or aliases, and plan-first instructions in CLAUDE.md or .claude/commands. Also look for anything that auto-approves a plan or edits without review in risky areas (migrations, auth, deploy). Propose where plan mode should be the default and a short review checklist for the plan. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/common-workflows sayfasına göre kontrol et ve bu projenin plan incelemesini nasıl ele aldığına bak. Settings dosyalarında plan olarak ayarlı permissions.defaultMode'u, script veya alias'larda claude --permission-mode plan'ı, CLAUDE.md veya .claude/commands içindeki önce-plan talimatlarını ara. Planı otomatik onaylayan ya da riskli alanlarda (migration, auth, deploy) incelemesiz düzenleme yaptıran bir şey de ara. Plan modunun varsayılan olması gereken yerleri ve plan için kısa bir inceleme kontrol listesi öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "nb-13",
@@ -4236,7 +4496,11 @@
     "conceptTitle": "Permission modes"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes, check which permission mode my sessions start in. Terminal and VS Code sessions on v2.1.283+ start in auto mode unless permissions.defaultMode or --permission-mode says otherwise. Look at permissions.defaultMode (project files cannot set auto or bypassPermissions as the start mode), disableAutoMode, and scripts or aliases using --permission-mode or --dangerously-skip-permissions. Report the effective start mode and any risky or unintended setting. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına göre oturumlarımın hangi izin modunda başladığını kontrol et. v2.1.283+ terminal ve VS Code oturumları, permissions.defaultMode veya --permission-mode aksini söylemedikçe auto modunda başlar. permissions.defaultMode'a (proje dosyaları başlangıç modu olarak auto veya bypassPermissions ayarlayamaz), disableAutoMode'a ve --permission-mode veya --dangerously-skip-permissions kullanan script ve alias'lara bak. Geçerli başlangıç modunu ve riskli ya da istenmeyen ayarları raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-15",
@@ -4298,7 +4562,11 @@
     "conceptTitle": "Permission modes"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode, review how I approach unfamiliar code. Plan mode has Claude research and propose a plan before editing, entered with --permission-mode plan, Shift+Tab or /plan. Check my recent sessions' first prompts (under ~/.claude/projects, prompts only) for exploration tasks started directly in an editing mode, and settings for permissions.defaultMode. Suggest when to start in plan mode. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode sayfasına göre tanımadığım kodla nasıl çalıştığımı incele. Plan modunda Claude düzenlemeden önce araştırıp plan önerir; --permission-mode plan, Shift+Tab veya /plan ile girilir. Son oturumlarımın ilk istemlerinde (~/.claude/projects altında, yalnızca istemler) doğrudan düzenleme modunda başlatılmış keşif işlerine ve settings'te permissions.defaultMode'a bak. Plan modunda ne zaman başlanacağını öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-16",
@@ -4360,7 +4628,11 @@
     "conceptTitle": "Deny- en ask-rules"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes (deny and ask rules), verify that sensitive paths are protected by deny rules that hold in every mode, including bypassPermissions. Check permissions.deny for Read(./.env), Read(./.env.*), secrets directories and key files, in the three settings files. Allow rules have no effect in bypassPermissions, but deny rules do. Also find scripts or aliases using --dangerously-skip-permissions or defaultMode bypassPermissions. Report missing deny rules. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına (deny ve ask kuralları) göre hassas yolların, bypassPermissions dahil her modda geçerli olan deny kurallarıyla korunduğunu doğrula. Üç settings dosyasında permissions.deny içinde Read(./.env), Read(./.env.*), gizli dizinler ve anahtar dosyaları için kural olup olmadığına bak. Allow kuralları bypassPermissions'ta etkisizdir, deny kuralları değildir. Ayrıca --dangerously-skip-permissions veya defaultMode bypassPermissions kullanan script ve alias'ları bul. Eksik deny kurallarını raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-17",
@@ -4422,7 +4694,11 @@
     "conceptTitle": "Deny- en ask-rules"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes (ask rules), check what should always prompt even in auto mode. Ask rules prompt in every mode that would otherwise run the tool. Review permissions.ask in the three settings files for actions that leave the machine or are hard to undo, such as Bash(git push *), Bash(npm publish *), deploy or database commands, and find allow rules that cover these. Remember a matching ask rule beats allow. Propose ask rules to add. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına (ask kuralları) göre auto modunda bile her zaman sorması gereken eylemleri kontrol et. Ask kuralları, aracı normalde çalıştıracak her modda onay ister. Üç settings dosyasındaki permissions.ask girdilerini makineden dışarı çıkan veya geri alınması zor eylemler için incele, örneğin Bash(git push *), Bash(npm publish *), deploy veya veritabanı komutları; bunları kapsayan allow kurallarını bul. Eşleşen ask kuralının allow'a üstün olduğunu unutma. Eklenecek ask kuralları öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-18",
@@ -4484,7 +4760,11 @@
     "conceptTitle": "Deny- en ask-rules"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permissions"
+  "docUrl": "https://code.claude.com/docs/en/permissions",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permissions, find allow and deny rules that overlap in my settings. Rules are evaluated deny, then ask, then allow, first match wins, and specificity does not change the order, so a broad deny such as Bash(git push *) blocks a narrower allow such as Bash(git push origin feature). In ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json, list each allow rule that a deny or ask rule already covers, and suggest deleting it or narrowing the deny. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permissions sayfasına göre settings'imdeki çakışan allow ve deny kurallarını bul. Kurallar deny, sonra ask, sonra allow sırasıyla değerlendirilir, ilk eşleşme kazanır ve özgüllük sırayı değiştirmez; yani Bash(git push *) gibi geniş bir deny, Bash(git push origin feature) gibi dar bir allow'u engeller. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içinde zaten bir deny veya ask kuralının kapsadığı her allow kuralını listele; silmeyi veya deny'ı daraltmayı öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-19",
@@ -4546,7 +4826,11 @@
     "conceptTitle": "Auto mode en sandboxing"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/permission-modes (auto mode), review how auto mode is configured. A classifier model reviews each action; broad allow rules such as Bash(*) or Bash(python*) are dropped on entry, and after 3 blocks in a row or 20 total it pauses and asks. Check permissions.defaultMode, permissions.disableAutoMode, and any autoMode block (environment, allow) in my user settings for trusted infrastructure that is too broad, and run claude auto-mode defaults to compare. Report file:line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına (auto mode) göre auto modun nasıl yapılandırıldığını incele. Bir sınıflandırıcı model her eylemi gözden geçirir; Bash(*) veya Bash(python*) gibi geniş allow kuralları girişte düşürülür ve art arda 3 ya da toplam 20 engellemeden sonra durup sorar. permissions.defaultMode, permissions.disableAutoMode ve kullanıcı settings'imdeki autoMode bloğunu (environment, allow) fazla geniş güvenilir altyapı açısından kontrol et; karşılaştırmak için claude auto-mode defaults çalıştır. Dosya:satır raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "nb-20",
@@ -4608,7 +4892,11 @@
     "conceptTitle": "Auto mode en sandboxing"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/sandboxing"
+  "docUrl": "https://code.claude.com/docs/en/sandboxing",
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/sandboxing, check whether Bash sandboxing is set up. It is off until turned on with /sandbox, covers Bash, PowerShell and Monitor commands but not Read/Edit/Write tools, hooks or local MCP servers, and is not a security boundary. Look at the \"sandbox\" block in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json (enabled, filesystem and network allowances, excluded commands) and for overly broad allowances. Suggest a baseline. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/sandboxing sayfasına göre Bash sandbox'ının kurulu olup olmadığını kontrol et. /sandbox ile açılana kadar kapalıdır; Bash, PowerShell ve Monitor komutlarını kapsar ama Read/Edit/Write araçlarını, hook'ları ve yerel MCP sunucularını kapsamaz ve bir güvenlik sınırı değildir. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içindeki \"sandbox\" bloğuna (enabled, dosya sistemi ve ağ izinleri, hariç tutulan komutlar) ve fazla geniş izinlere bak. Bir temel yapılandırma öner. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
+  }
  },
  {
   "id": "ms-01",
@@ -4732,7 +5020,11 @@
     "conceptTitle": "Een orkestratiepatroon kiezen"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/agent-sdk/subagents"
+  "docUrl": "https://code.claude.com/docs/en/agent-sdk/subagents",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/agent-sdk/subagents. Search the code for sequential fan-out: loops that await query() or other agent calls one after another over independent items (services, files, PRs). Report each with file:line and propose running them concurrently (Promise.all or asyncio.gather) or as parallel subagents; per the docs, parallel work finishes in the time of the slowest task, not the sum. Also check limits: CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS, CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH, maxBudgetUsd or max_budget_usd. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/agent-sdk/subagents sayfasına göre kontrol et. Kodda sıralı fan-out ara: bağımsız öğeler (servisler, dosyalar, PR'lar) üzerinde query() veya diğer agent çağrılarını birbiri ardına await eden döngüler. Her birini dosya:satır ile raporla ve eşzamanlı çalıştırmayı (Promise.all veya asyncio.gather) ya da paralel subagent kullanmayı öner; dokümana göre paralel iş, sürelerin toplamında değil en yavaş görevin süresinde biter. Limitleri de kontrol et: CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS, CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH, maxBudgetUsd veya max_budget_usd. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-03",
@@ -4794,7 +5086,11 @@
     "conceptTitle": "Tool-aanroepen blokkeren met hooks"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/agent-sdk/hooks"
+  "docUrl": "https://code.claude.com/docs/en/agent-sdk/hooks",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/agent-sdk/hooks. Find rules that must never be skipped but exist only as prompt text (CLAUDE.md, system prompts, .claude/agents/*.md, skills: \"always verify before X\", \"never call Y before Z\"). For each, check whether a PreToolUse hook enforces it: the hooks key in .claude/settings.json or settings.local.json, or the hooks option and HookMatcher in SDK code. Report unenforced rules and draft the hook: matcher, a callback that checks prior state, and permissionDecision \"deny\" with a reason. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/agent-sdk/hooks sayfasına göre kontrol et. Asla atlanmaması gereken ama yalnızca prompt metni olarak duran kuralları bul (CLAUDE.md, system prompt'lar, .claude/agents/*.md, skill'ler: \"X'ten önce her zaman doğrula\", \"Z'den önce asla Y'yi çağırma\"). Her biri için bir PreToolUse hook'unun uygulayıp uygulamadığına bak: .claude/settings.json veya settings.local.json içindeki hooks anahtarı ya da SDK kodundaki hooks seçeneği ve HookMatcher. Uygulanmayan kuralları raporla ve hook taslağını yaz: matcher, önceki durumu kontrol eden callback ve gerekçeli permissionDecision \"deny\". Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-04",
@@ -4856,7 +5152,11 @@
     "conceptTitle": "Tool-aanroepen blokkeren met hooks"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/agent-sdk/hooks"
+  "docUrl": "https://code.claude.com/docs/en/agent-sdk/hooks",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/agent-sdk/hooks. Find every Agent SDK PreToolUse hook callback (hooks option, HookMatcher, matcher such as \"Bash\"). Verify each refusal returns hookSpecificOutput with hookEventName \"PreToolUse\", permissionDecision \"deny\" and permissionDecisionReason, not an invented flag like { block: true }, which the docs do not define. Also check the matcher covers the intended tools (a Write|Edit matcher does not cover Bash writes) and that blocking hooks are not async. Report file:line and the corrected return value. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/agent-sdk/hooks sayfasına göre kontrol et. Her Agent SDK PreToolUse hook callback'ini bul (hooks seçeneği, HookMatcher, \"Bash\" gibi matcher). Her reddin hookEventName \"PreToolUse\", permissionDecision \"deny\" ve permissionDecisionReason içeren hookSpecificOutput döndürdüğünü doğrula; dokümanda tanımlı olmayan { block: true } gibi uydurma bir bayrak olmamalı. Matcher'ın hedeflenen araçları kapsadığını (Write|Edit matcher'ı Bash yazmalarını kapsamaz) ve engelleyen hook'ların async olmadığını da kontrol et. Dosya:satır ve düzeltilmiş dönüş değerini ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-05",
@@ -4918,7 +5218,11 @@
     "conceptTitle": "MCP-schema-overhead terugbrengen"
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+  "docUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+  "check": {
+   "en": "Check https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool. Find API code and MCP config that send many tool schemas on every request: tools arrays, mcp_toolset entries, .mcp.json. Check for defer_loading: true (for MCP via the toolset default_config), a declared tool_search_tool_regex_20251119 or tool_search_tool_bm25_20251119 that is not deferred, and your 3 to 5 most used tools left non-deferred. Docs advise tool search with 10+ tools or over 10k tokens of definitions. Estimate the overhead and propose which toolsets to defer. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool sayfasına göre kontrol et. Her istekte çok sayıda tool şeması gönderen API kodunu ve MCP yapılandırmasını bul: tools dizileri, mcp_toolset girdileri, .mcp.json. defer_loading: true kullanımını (MCP için toolset default_config ile), ertelenmemiş bir tool_search_tool_regex_20251119 veya tool_search_tool_bm25_20251119 tanımını ve en çok kullanılan 3-5 aracın ertelenmeden bırakılıp bırakılmadığını kontrol et. Doküman 10'dan fazla araç veya 10k token üzeri tanım için tool search önerir. Yükü tahmin et ve hangi toolset'lerin ertelenmesi gerektiğini öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-06",
@@ -4980,7 +5284,11 @@
     "conceptTitle": "MCP-schema-overhead terugbrengen"
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+  "docUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+  "check": {
+   "en": "Check https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool. Find requests that set defer_loading: true (including mcp_toolset default_config or configs). Verify at least one tool stays non-deferred: the API answers 400 \"At least one tool must have defer_loading=false\" if all are deferred. The fix is declaring the tool search tool (tool_search_tool_regex_20251119 or tool_search_tool_bm25_20251119) and never giving it defer_loading. Also verify every deferred tool's full definition is still sent in tools, and no deferred tool carries cache_control. Report file:line. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool sayfasına göre kontrol et. defer_loading: true ayarlayan istekleri bul (mcp_toolset default_config veya configs dahil). En az bir aracın ertelenmeden kaldığını doğrula: hepsi ertelenirse API 400 \"At least one tool must have defer_loading=false\" döner. Çözüm, tool search tool'unu (tool_search_tool_regex_20251119 veya tool_search_tool_bm25_20251119) tanımlamak ve ona asla defer_loading vermemektir. Ertelenen her aracın tam tanımının yine tools içinde gönderildiğini ve hiçbir ertelenmiş araçta cache_control olmadığını da kontrol et. Dosya:satır ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-07",
@@ -5042,7 +5350,11 @@
     "conceptTitle": "Waarom de cache niet raakt"
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Search system prompts, templates, CLAUDE.md and API code for content that changes on every request (timestamps, dates, UUIDs, request ids, user names, unordered JSON keys, shuffled few-shot examples) placed in tools, system or earlier messages before the cache_control breakpoint. Docs: the prefix order is tools, system, messages, and a change invalidates everything after it. Also check the code logs cache_read_input_tokens and cache_creation_input_tokens. Report file:line and how to move per-request text after the breakpoint. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre kontrol et. System prompt'larda, şablonlarda, CLAUDE.md'de ve API kodunda her istekte değişen içeriği (zaman damgaları, tarihler, UUID'ler, istek id'leri, kullanıcı adları, sırasız JSON anahtarları, karıştırılmış few-shot örnekleri) ara; özellikle cache_control noktasından önce, tools, system veya önceki mesajlarda duranları. Önek sırası tools, system, messages'tır; bir değişiklik sonrasını geçersiz kılar. Kodun cache_read_input_tokens ve cache_creation_input_tokens değerlerini loglayıp loglamadığına da bak. Dosya:satır ve istek başına metnin noktadan sonraya nasıl taşınacağını ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-08",
@@ -5104,7 +5416,11 @@
     "conceptTitle": "Waarom de cache niet raakt"
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Check https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Find every cache_control use (top-level or on blocks). For each, estimate the prefix size up to the breakpoint (tools, system, messages) and compare it with the target model's minimum cacheable length from the docs: 512 tokens (Opus 5.5, Sonnet 5.5, Haiku 5.5), 1,024 (Sonnet 5, Sonnet 4.6, Opus 4.8), 2,048 (Opus 4.7), 4,096 (Opus 4.6, Opus 4.5, Haiku 4.5). Below it the marker is silently ignored. Check usage logging would reveal 0 cache writes and 0 reads. Report file:line. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre kontrol et. Her cache_control kullanımını bul (üst düzey veya bloklarda). Her biri için noktaya kadarki önek boyutunu (tools, system, messages) tahmin et ve hedef modelin dokümandaki minimum önbelleklenebilir uzunluğuyla karşılaştır: 512 token (Opus 5.5, Sonnet 5.5, Haiku 5.5), 1.024 (Sonnet 5, Sonnet 4.6, Opus 4.8), 2.048 (Opus 4.7), 4.096 (Opus 4.6, Opus 4.5, Haiku 4.5). Altında işaret sessizce yok sayılır. Usage loglamasının 0 cache yazma ve 0 cache okuma durumunu fark ettirip ettirmediğini kontrol et. Dosya:satır ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-09",
@@ -5166,7 +5482,11 @@
     "conceptTitle": "Tools beperken in headless CI"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/cli-reference"
+  "docUrl": "https://code.claude.com/docs/en/cli-reference",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/cli-reference. Find every claude -p or --print call in CI (.github/workflows, .gitlab-ci.yml, scripts). For jobs that must not modify code (review, analysis), verify they use --tools (for example \"Read,Grep,Glob\") or --disallowedTools to remove Write, Edit and Bash. Per the CLI reference, --allowedTools only lets listed tools run without prompting and does not restrict which tools exist. Also check --max-turns and --max-budget-usd. Report file:line and the corrected flags. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/cli-reference sayfasına göre kontrol et. CI'daki (.github/workflows, .gitlab-ci.yml, script'ler) her claude -p veya --print çağrısını bul. Kodu değiştirmemesi gereken işlerin (review, analiz) Write, Edit ve Bash'i kaldırmak için --tools (örneğin \"Read,Grep,Glob\") veya --disallowedTools kullandığını doğrula. CLI referansına göre --allowedTools yalnızca listedeki araçları onaysız çalıştırır, hangi araçların var olduğunu kısıtlamaz. --max-turns ve --max-budget-usd'yi de kontrol et. Dosya:satır ve düzeltilmiş bayrakları ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-10",
@@ -5228,7 +5548,11 @@
     "conceptTitle": "Tools beperken in headless CI"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permission-modes"
+  "docUrl": "https://code.claude.com/docs/en/permission-modes",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/permission-modes. Find --dangerously-skip-permissions, --permission-mode bypassPermissions and defaultMode bypassPermissions in CI workflows, scripts and settings. For each, verify the compensating controls: deny rules in settings (they still apply in bypassPermissions; allow rules do not), a restricted --tools list so Bash and Write do not exist, and an isolated runner or container with limited network. Consider dontAsk with explicit allow rules, which the docs describe for locked-down CI. Report file:line. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/permission-modes sayfasına göre kontrol et. CI workflow'larında, script'lerde ve settings'te --dangerously-skip-permissions, --permission-mode bypassPermissions ve defaultMode bypassPermissions kullanımını bul. Her biri için dengeleyici kontrolleri doğrula: settings'teki deny kuralları (bypassPermissions'ta da geçerlidir; allow kuralları geçerli değildir), Bash ve Write'ın hiç var olmaması için kısıtlı --tools listesi ve ağı sınırlı, yalıtılmış bir runner veya container. Dokümanın kilitli CI için tarif ettiği, açık allow kurallarıyla dontAsk modunu da değerlendir. Dosya:satır ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-11",
@@ -5290,7 +5614,11 @@
     "conceptTitle": "Hoe managed policy wint"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/permissions"
+  "docUrl": "https://code.claude.com/docs/en/permissions",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/permissions. Map permission rules across scopes: ~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json, CLI flags in scripts, and managed settings if readable. Docs: rules are evaluated deny, then ask, then allow, and a deny at any scope beats an allow at any other, so a project allow like Bash(*) cannot override a managed deny. List overly broad allow rules, deny rules that exist only in a scope someone may override or skip, and risky commands (publish, push, rm, deploy) with no deny or ask rule. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/permissions sayfasına göre kontrol et. İzin kurallarını kapsamlar arasında haritala: ~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json, script'lerdeki CLI bayrakları ve okunabiliyorsa managed settings. Doküman: kurallar önce deny, sonra ask, sonra allow sırasıyla değerlendirilir ve herhangi bir kapsamdaki deny, başka bir kapsamdaki allow'u yener; yani Bash(*) gibi bir proje allow'u managed deny'ı aşamaz. Aşırı geniş allow kurallarını, yalnızca birinin geçersiz kılabileceği veya atlayabileceği bir kapsamda duran deny kurallarını ve deny ya da ask kuralı olmayan riskli komutları (publish, push, rm, deploy) listele. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-12",
@@ -5352,7 +5680,11 @@
     "conceptTitle": "Hoe managed policy wint"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/settings-reference"
+  "docUrl": "https://code.claude.com/docs/en/settings-reference",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/settings-reference. Review the managed-only keys: allowManagedPermissionRulesOnly (managed settings become the only source of permission rules), allowManagedHooksOnly (only org-deployed hooks run), allowManagedMcpServersOnly, and permissions.disableBypassPermissionsMode. Find where managed settings are deployed (managed-settings.json, MDM, server-managed) and which of these keys are set. List the permission rules and hooks in .claude/settings.json and settings.local.json that would be ignored if enabled, and any the team depends on. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/settings-reference sayfasına göre kontrol et. Yalnızca managed olan anahtarları incele: allowManagedPermissionRulesOnly (managed settings tek izin kuralı kaynağı olur), allowManagedHooksOnly (yalnızca kurumun dağıttığı hook'lar çalışır), allowManagedMcpServersOnly ve permissions.disableBypassPermissionsMode. Managed settings'in nerede dağıtıldığını (managed-settings.json, MDM, server-managed) ve bu anahtarlardan hangilerinin ayarlı olduğunu bul. Etkinleştirilirse yok sayılacak, .claude/settings.json ve settings.local.json içindeki izin kurallarını ve hook'ları ile takımın bağımlı olduklarını listele. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-13",
@@ -5414,7 +5746,11 @@
     "conceptTitle": "Wat elke injectieverdediging echt ziet"
    }
   },
-  "docUrl": "https://www.anthropic.com/engineering/claude-code-auto-mode"
+  "docUrl": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+  "check": {
+   "en": "Check https://www.anthropic.com/engineering/claude-code-auto-mode. Find credential files and paths (.env*, secrets/, *.pem, ~/.aws, ~/.ssh) and verify permissions.deny in .claude/settings.json and ~/.claude/settings.json has a matching Read deny rule for each, such as Read(./.env), Read(./.env.*), Read(./secrets/**), Read(~/.aws/**). In auto mode plain file reads skip the classifier, so only a deny rule stops them. Also check sandbox settings for Bash access to the same paths. Report missing patterns by path only, never values. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://www.anthropic.com/engineering/claude-code-auto-mode sayfasına göre kontrol et. Kimlik bilgisi dosyalarını ve yollarını bul (.env*, secrets/, *.pem, ~/.aws, ~/.ssh) ve .claude/settings.json ile ~/.claude/settings.json içindeki permissions.deny'da her biri için karşılık gelen bir Read deny kuralı olduğunu doğrula: Read(./.env), Read(./.env.*), Read(./secrets/**), Read(~/.aws/**) gibi. Auto modda düz dosya okumaları classifier'a uğramaz, onları yalnızca deny kuralı durdurur. Aynı yollara Bash erişimi için sandbox ayarlarına da bak. Eksik kalıpları yalnızca yol olarak raporla, değerleri asla. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-14",
@@ -5476,7 +5812,11 @@
     "conceptTitle": "Wat elke injectieverdediging echt ziet"
    }
   },
-  "docUrl": "https://www.anthropic.com/engineering/claude-code-auto-mode"
+  "docUrl": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+  "check": {
+   "en": "Check https://www.anthropic.com/engineering/claude-code-auto-mode. Find auto mode configuration: permissions.defaultMode auto, any autoMode settings in settings files, CLAUDE_CODE_AUTO_MODE_MODEL. The article says the classifier sees user messages and tool calls, not Claude's own text or tool outputs, and a separate probe screens tool outputs; claude auto-mode defaults shows the baseline. Check for overbroad allow exceptions, and whether untrusted content sources (READMEs, issues, fetched pages) are backed by deny rules for secrets and outbound sends. Report file:line. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://www.anthropic.com/engineering/claude-code-auto-mode sayfasına göre kontrol et. Auto mod yapılandırmasını bul: permissions.defaultMode auto, settings dosyalarındaki autoMode ayarları, CLAUDE_CODE_AUTO_MODE_MODEL. Makaleye göre classifier kullanıcı mesajlarını ve araç çağrılarını görür; Claude'un kendi metnini ve araç çıktılarını görmez, araç çıktılarını ayrı bir probe tarar; claude auto-mode defaults taban çizgisini gösterir. Aşırı geniş allow istisnalarına ve güvenilmeyen içerik kaynaklarının (README'ler, issue'lar, çekilen sayfalar) gizli veriler ve dışarı gönderim için deny kurallarıyla desteklenip desteklenmediğine bak. Dosya:satır ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-15",
@@ -5538,7 +5878,11 @@
     "conceptTitle": "Sandbox- en credentialgrenzen"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/sandbox-reference"
+  "docUrl": "https://code.claude.com/docs/en/sandbox-reference",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/sandbox-reference. If sandboxing is on (sandbox settings or the SDK sandbox option), list what still runs outside it: command hooks, local MCP servers in .mcp.json, plugin LSP servers, the status line command, apiKeyHelper, excludedCommands, unsandboxed retries (allowUnsandboxedCommands), and the Read, Edit and WebFetch tools, which follow permission rules instead. For each hook script and MCP server report file:line, its host access, and whether to restrict it, add deny rules or run Claude Code in a container or VM. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/sandbox-reference sayfasına göre kontrol et. Sandbox açıksa (sandbox ayarları veya SDK sandbox seçeneği) hâlâ onun dışında çalışanları listele: command hook'ları, .mcp.json'daki yerel MCP sunucuları, plugin LSP sunucuları, status line komutu, apiKeyHelper, excludedCommands, sandbox dışı yeniden denemeler (allowUnsandboxedCommands) ve bunun yerine izin kurallarına uyan Read, Edit ve WebFetch araçları. Her hook script'i ve MCP sunucusu için dosya:satır, ana makineye erişimi ve kısıtlanıp kısıtlanmayacağı, deny kuralı eklenip eklenmeyeceği veya Claude Code'un container ya da VM içinde çalıştırılıp çalıştırılmayacağını raporla. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-16",
@@ -5600,7 +5944,11 @@
     "conceptTitle": "Sandbox- en credentialgrenzen"
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
+  "docUrl": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+  "check": {
+   "en": "Check https://code.claude.com/docs/en/agent-sdk/secure-deployment. Find credentials reachable by the agent: env vars exported in CI, Dockerfiles or compose files (database URLs, cloud keys, tokens), .env files in mounted folders, ~/.aws or ~/.ssh mounts, docker run -v mounts without :ro, MCP configs with inline keys. Docs recommend keeping credentials outside the agent's boundary and injecting them through a proxy or a tool or MCP server running outside it. Report file:line with variable names only, never values, and propose proxy, read-only mounts and network allowlists. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://code.claude.com/docs/en/agent-sdk/secure-deployment sayfasına göre kontrol et. Agent'ın erişebildiği kimlik bilgilerini bul: CI, Dockerfile veya compose dosyalarında export edilen ortam değişkenleri (veritabanı URL'leri, bulut anahtarları, token'lar), bağlanan klasörlerdeki .env dosyaları, ~/.aws veya ~/.ssh bağlamaları, :ro olmayan docker run -v bağlamaları, satır içi anahtar içeren MCP yapılandırmaları. Doküman, kimlik bilgilerini agent sınırının dışında tutmayı ve bir proxy veya dışarıda çalışan araç/MCP sunucusu üzerinden enjekte etmeyi önerir. Dosya:satır ile yalnızca değişken adlarını raporla, değerleri asla; proxy, salt okunur bağlama ve ağ izin listesi öner. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-17",
@@ -5662,7 +6010,11 @@
     "conceptTitle": "Elke check aan een eval-laag koppelen"
    }
   },
-  "docUrl": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  "docUrl": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "check": {
+   "en": "Check https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents. Find this project's agent or LLM eval and test setup (evals/, tests/, CI workflows). List the binary invariants (for example output only mentions files that exist, schema is valid, never recommend approve when a critical issue was reported) and whether each is enforced by a code-based deterministic grader that runs on every output or change and fails the build. Flag invariants checked only by an LLM judge or by prompt text. The article advises deterministic graders where possible and LLM graders where necessary. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents sayfasına göre kontrol et. Bu projenin agent veya LLM eval ve test düzenini bul (evals/, tests/, CI workflow'ları). İkili (evet/hayır) değişmezleri listele (örneğin çıktı yalnızca var olan dosyaları anar, şema geçerlidir, kritik sorun raporlandıysa asla approve önerme) ve her birinin her çıktıda veya değişiklikte çalışıp build'i kıran kod tabanlı deterministik bir grader ile uygulanıp uygulanmadığına bak. Yalnızca LLM judge veya prompt metniyle kontrol edilen değişmezleri işaretle. Makale mümkün olduğunda deterministik, gerektiğinde LLM grader'ları önerir. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ms-18",
@@ -5846,7 +6198,11 @@
     "conceptTitle": "Een LLM-judge eerlijk houden"
    }
   },
-  "docUrl": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  "docUrl": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "check": {
+   "en": "Check https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents. Find LLM-judge graders (judge prompts, rubrics, model-graded eval code). For each, check whether it was calibrated against human-labeled examples, whether judge-human agreement is measured and recorded (the article asks for close calibration with human experts but gives no number, so use my team's target), and whether it is re-measured after a rubric or judge-model change. Also check for one isolated judge per rubric dimension, an \"Unknown\" escape option, and transcript reading. Report file:line. Report findings as file:line with a proposed change. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents sayfasına göre kontrol et. LLM-judge grader'larını bul (judge prompt'ları, rubric'ler, model tabanlı eval kodu). Her biri için insan etiketli örneklere karşı kalibre edilip edilmediğine, judge-insan uyumunun ölçülüp kaydedilip kaydedilmediğine (makale insan uzmanlarla yakın kalibrasyon ister ama sayı vermez, bu yüzden ekibimin hedefini kullan) ve rubric veya judge modeli değişince yeniden ölçülüp ölçülmediğine bak. Rubric boyutu başına ayrı bir judge, \"Unknown\" kaçış seçeneği ve transcript okumayı da kontrol et. Dosya:satır ver. Bulguları dosya:satır ve önerilen değişiklikle raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt."
+  }
  },
  {
   "id": "ca-11",
@@ -5905,6 +6261,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Review my Claude Code habits around CLAUDE.md edits and the prompt cache, using https://code.claude.com/docs/en/prompt-caching. Look at CLAUDE.md, CLAUDE.local.md and .claude/rules/ for recent changes (git log -p -5 on those files) and at the hooks or scripts that touch them mid-session. The docs say edits to project-root or user-level CLAUDE.md mid-session do not change the cached prefix; Claude keeps the old text until /clear, /compact or a restart. Point out places where I might expect an edit to apply immediately, and where I should restart. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "CLAUDE.md düzenlemeleri ve prompt cache ile ilgili Claude Code alışkanlıklarımı https://code.claude.com/docs/en/prompt-caching sayfasına göre incele. CLAUDE.md, CLAUDE.local.md ve .claude/rules/ dosyalarındaki son değişikliklere (bu dosyalarda git log -p -5) ve oturum ortasında bunlara dokunan hook veya script'lere bak. Doküman, oturum ortasında proje kökü veya kullanıcı seviyesi CLAUDE.md düzenlemesinin cache'li ön eki değiştirmediğini söyler; Claude eski metni /clear, /compact veya yeniden başlatmaya kadar korur. Bir düzenlemenin hemen geçerli olmasını beklediğim ve yeniden başlatmam gereken yerleri belirt. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -5964,6 +6324,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Map which CLAUDE.md files load when, using https://code.claude.com/docs/en/memory. List every CLAUDE.md and CLAUDE.local.md in the directories above and below the folder I usually start Claude in (ask me or assume the repo root). Files in parent directories load at launch; files in subdirectories load on demand when Claude touches a file there. Show a table: file, when it loads, line count. Flag launch-time files that are too large, and instructions placed in a file that will not be loaded for the work they target. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Hangi CLAUDE.md dosyasının ne zaman yüklendiğini https://code.claude.com/docs/en/memory sayfasına göre haritala. Genelde Claude'u başlattığım klasörün (bana sor ya da repo kökü varsay) üstündeki ve altındaki klasörlerde bulunan tüm CLAUDE.md ve CLAUDE.local.md dosyalarını listele. Üst klasörlerdeki dosyalar başlangıçta yüklenir, alt klasörlerdekiler Claude orada bir dosyaya dokununca istek üzerine yüklenir. Dosya, ne zaman yüklendiği ve satır sayısı olan bir tablo ver. Başlangıçta yüklenen aşırı büyük dosyaları ve hedeflediği işte yüklenmeyecek bir dosyaya konmuş talimatları işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -6023,6 +6387,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Using https://code.claude.com/docs/en/env-vars, review env values in my settings files. The \"env\" key sets variables per file: ~/.claude/settings.json (you, all projects), .claude/settings.json (everyone, committed) and .claude/settings.local.json (you, this project, kept out of git when Claude Code writes it; a hand-made file needs a .gitignore entry). Find personal or secret-bearing values in the committed file, check .gitignore and git ls-files for settings.local.json, and values using ~ or $HOME, which are not expanded. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "https://code.claude.com/docs/en/env-vars sayfasına göre settings dosyalarımdaki env değerlerini incele. \"env\" anahtarı değişkenleri dosya bazında ayarlar: ~/.claude/settings.json (sen, tüm projeler), .claude/settings.json (herkes, commit'lenir) ve .claude/settings.local.json (sen, bu proje; Claude Code yazdığında git dışında tutulur, elle oluşturulduysa .gitignore girdisi gerekir). Commit'lenen dosyadaki kişisel veya gizli içerikli değerleri bul, settings.local.json için .gitignore ve git ls-files'ı kontrol et, ~ veya $HOME kullanan (genişletilmeyen) değerleri işaretle. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Asla gizli değer yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -6146,6 +6514,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Find contradicting instructions across all loaded instruction files, using https://code.claude.com/docs/en/memory#write-effective-instructions. Read ~/.claude/CLAUDE.md, the project CLAUDE.md, parent CLAUDE.md files, CLAUDE.local.md and .claude/rules/*.md. The docs say all discovered files are loaded together rather than overriding each other, so conflicting lines (indentation, quoting, test runner, commit style) leave Claude free to follow either. List each conflict with both file:line locations and propose which one to keep. The docs also mention /doctor prompt-audit as a way to find these. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Yüklenen tüm talimat dosyalarındaki çelişkileri https://code.claude.com/docs/en/memory#write-effective-instructions sayfasına göre bul. ~/.claude/CLAUDE.md, proje CLAUDE.md, üst klasör CLAUDE.md dosyaları, CLAUDE.local.md ve .claude/rules/*.md dosyalarını oku. Doküman, bulunan tüm dosyaların birbirini ezmeden birlikte yüklendiğini söyler; bu yüzden çelişen satırlarda (girinti, tırnak, test aracı, commit stili) Claude ikisinden birini izleyebilir. Her çelişkiyi iki dosya:satır konumuyla listele ve hangisinin kalacağını öner. Doküman bunları bulmak için /doctor prompt-audit komutunu da anar. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -6205,6 +6577,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Check my Claude Code setup for mid-session model switches, using https://code.claude.com/docs/en/prompt-caching#switching-models. Each model has its own cache, so /model mid-session rereads the whole conversation with no cache hits. Look in ~/.claude/settings.json, .claude/settings.json and .claude/settings.local.json for \"model\" and opusplan (it switches Opus and Sonnet on every plan-mode toggle), and in .claude/skills/*/SKILL.md and commands for a model: frontmatter that differs from the session model. Also check for a PreModelSwitch hook. Report file:line and whether to pin one model per session. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "Claude Code kurulumumda oturum ortası model geçişlerini https://code.claude.com/docs/en/prompt-caching#switching-models sayfasına göre kontrol et. Her modelin kendi cache'i vardır; bu yüzden oturum ortasında /model tüm konuşmayı cache isabeti olmadan yeniden okutur. ~/.claude/settings.json, .claude/settings.json ve .claude/settings.local.json içinde \"model\" ve opusplan (her plan modu geçişinde Opus ile Sonnet arasında geçer) ayarına, .claude/skills/*/SKILL.md ve komutlarda oturum modelinden farklı bir model: frontmatter'ına bak. PreModelSwitch hook'u var mı da kontrol et. Dosya:satır ve oturum başına tek model sabitleyip sabitlemeyeceğimi raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -6264,6 +6640,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Check how my MCP servers and tool settings affect the Claude Code cache, using https://code.claude.com/docs/en/prompt-caching#connecting-or-removing-an-mcp-server. List MCP servers in .mcp.json, ~/.claude.json and settings files, and any tool search or deny rules (a bare tool name like Bash in permissions deny). With tool search deferring MCP tools (default on supported models), a server connecting mid-session does not disturb the cache; without it, adding or removing a tool definition invalidates it. Report whether tool search seems enabled, and which config would cause mid-session tool-set changes. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "MCP sunucularımın ve tool ayarlarımın Claude Code cache'ini nasıl etkilediğini https://code.claude.com/docs/en/prompt-caching#connecting-or-removing-an-mcp-server sayfasına göre kontrol et. .mcp.json, ~/.claude.json ve ayar dosyalarındaki MCP sunucularını, tool search ayarını ve deny kurallarını (permissions deny içinde Bash gibi çıplak bir tool adı) listele. Tool search MCP tool'larını ertelediğinde (desteklenen modellerde varsayılan) oturum ortasında bağlanan bir sunucu cache'i bozmaz; yoksa tool tanımı eklemek veya çıkarmak cache'i geçersiz kılar. Tool search'ün açık görünüp görünmediğini ve oturum ortası tool seti değişikliğine yol açacak yapılandırmayı raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  },
  {
@@ -6323,6 +6703,10 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Review my habits around /compact and long sessions, using https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation. Check settings for idleCompaction and promptCacheTtl, and look at any hooks that run around compaction. The docs say /compact is cheapest while the cache is warm because the summarization request reads the prefix from cache, and best run at a natural break between tasks; after an idle gap longer than the TTL it reprocesses everything uncached. Suggest a concrete routine for my project: when to compact, when to /clear or /rewind, and which settings to review. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line. Report each finding as file:line with a proposed change.",
+   "tr": "/compact ve uzun oturum alışkanlıklarımı https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation sayfasına göre incele. Ayarlarda idleCompaction ve promptCacheTtl'e, compaction çevresinde çalışan hook'lara bak. Doküman, özetleme isteği ön eki cache'ten okuduğu için /compact'ın cache sıcakken en ucuz olduğunu ve görevler arasındaki doğal bir molada çalıştırılmasının en iyisi olduğunu söyler; TTL'den uzun boşlukta ise her şey cache'siz yeniden işlenir. Projem için somut bir rutin öner: ne zaman compact, ne zaman /clear veya /rewind yapılmalı ve hangi ayarlar gözden geçirilmeli. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt. Her bulguyu dosya:satır ve önerilen değişiklikle raporla."
   }
  }
 ]
