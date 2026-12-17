@@ -2,6 +2,8 @@
 
 A free practice quiz on Claude and Claude Code best practices: settings, CLAUDE.md, hooks, permissions, prompt caching, models, sessions, agents, CI and evals. Short rounds of eight multiple-choice questions, three levels, English, Turkish and Dutch.
 
+**Play it:** [yildirimmustafa.com/claude-practice](https://yildirimmustafa.com/claude-practice/) · **Why I built it:** [blog post (Turkish)](https://yildirimmustafa.com/2026/12/claude-code-pratik-quiz/)
+
 Unofficial community project. It is not affiliated with or endorsed by Anthropic. Every question links to Anthropic's public documentation, so you can check the source when an answer surprises you.
 
 Why it exists and how questions are chosen: [MOTIVATION.md](MOTIVATION.md).
