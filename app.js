@@ -450,15 +450,22 @@
     }
     /* Outside English: recommend English for prompts, CLAUDE.md and skills (other languages usually cost more tokens),
      * and offer the English prompt with one click. */
-    var en = null;
+    var enNote = null, enBtn = null;
     if (S.lang !== 'en') {
-      en = h('div', { class: 'check-en' }, h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
+      enNote = h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
           h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcTokens')), ', ',
-          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcLangs')), '.'),
-        h('button', { type: 'button', id: 'check-en-btn', class: 'btn small', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn')));
+          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcLangs')), '.');
+      enBtn = h('button', { type: 'button', id: 'check-en-btn', class: 'btn primary', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn'));
     }
     show(promptFor(S.lang));
-    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: function () { copy(S.lang, 'check.copied'); } }, t('check.btn')), en, hint, box);
+    /* A card, not a row: the tool is the most useful thing after an answer, so it gets a title, one line on what it does,
+     * the recommended (English) copy as the primary action, and the cost note as a footnote. Class "tool", not "check"
+     * (.check is the checkbox label style, a flex row; sharing it squeezed everything into one line, 2026-12-17). */
+    var local = h('button', { type: 'button', id: 'check-btn', class: enBtn ? 'btn' : 'btn primary', onclick: function () { copy(S.lang, 'check.copied'); } }, t('check.btn'));
+    return h('section', { class: 'tool', id: 'check-card', 'aria-labelledby': 'check-title' },
+      h('h3', { class: 'tool-title', id: 'check-title' }, t('check.title')),
+      h('p', { class: 'tool-lead' }, t('check.lead')),
+      h('div', { class: 'tool-actions' }, enBtn, local), hint, box, enNote);
   }
 
   function roundView() {
@@ -498,8 +505,8 @@
         h('strong', null, last === 'right' ? t('round.right') : (last === 'dk' ? t('round.dkFeedback') : t('round.wrong')))));
       var mp = missPct(q.id);
       if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
-      if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
       root.appendChild(checkBlock(q, tx));
+      if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
       var actions = h('div', { class: 'actions' },
         h('button', { type: 'button', id: 'next-btn', class: 'btn primary', onclick: advance }, R.i + 1 >= R.ids.length ? t('round.finish') : t('round.next')));
       if (STATIC) { /* in-app reports need the shared database */ } else if (R.reported[q.id]) actions.appendChild(h('span', { class: 'note small' }, t('round.reported')));
