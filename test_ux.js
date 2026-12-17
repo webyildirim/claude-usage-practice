@@ -40,6 +40,7 @@ async function main() {
   { const r = await rotateCheck(); if (r) fail(r); }
   for (const lang of ['en', 'tr', 'nl']) {
     const { d } = await visit(lang);
+    if (!/\S\s\u00b7\s\S/.test(d.querySelector('.hero-meta').textContent)) fail(lang + ': hero stats need a real separator between mastered and time left (text reads run together): ' + d.querySelector('.hero-meta').textContent);
     d.querySelector('.hero .btn.primary').click();
     d.querySelectorAll('.opts button')[0].click();
     if (!before(d.querySelector('.verdict'), d.querySelector('.opts'))) fail(lang + ': the verdict must come before the options so it is visible without scrolling');

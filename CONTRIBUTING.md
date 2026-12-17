@@ -35,7 +35,7 @@ npm install
 npm test
 ```
 
-CI runs the same command. In the pull request description, paste the documentation link and the sentence on the page that supports the correct answer.
+CI runs the same command. If your change touches the UI, CSS or UI strings, also run `npm run typo` (local typography gate, needs Chrome; see README Development). In the pull request description, paste the documentation link and the sentence on the page that supports the correct answer.
 
 ## Code changes
 

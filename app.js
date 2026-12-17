@@ -373,6 +373,25 @@
     render();
   }
 
+  /* Binds the last two words with a no-break space so a note never ends on a lone word (text-wrap: pretty does not always act across a link). */
+  function glueTail(s) { return s.replace(/ (\S+)$/, '\u00a0$1'); }
+
+  /* Class fix for lone last words: after every render, keep the last two words of each prose block on one line (a nowrap span)
+   * (text-wrap: pretty alone leaves some, e.g. across links). Pairs longer than 24 characters are left alone so a long token cannot overflow. */
+  function glueTails(root) {
+    root.querySelectorAll('p, li, h1, h2, h3, .opt-text, .opt-why').forEach(function (el) {
+      if (el.closest('pre, summary, .toast')) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), last = null, n;
+      while ((n = w.nextNode())) if (n.data.trim()) last = n;
+      var m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
+      if (!m || m[1].length + m[2].length > 24) return;
+      var nw = h('span', { class: 'nw' }, m[1] + ' ' + m[2]); /* a wrapper, not a no-break space, so textContent stays unchanged */
+      last.parentNode.insertBefore(nw, last.nextSibling);
+      last.data = last.data.slice(0, m.index);
+      if (m[3]) nw.parentNode.insertBefore(document.createTextNode(m[3]), nw.nextSibling);
+    });
+  }
+
   function homeView() {
     var total = E.total(S.questions, lv(), S.hidden), seen = E.seen(S.questions, S.qstate, lv(), S.hidden), mastered = E.mastered(S.questions, S.qstate, lv(), S.hidden);
     var ml = minutesLeft(), weak = weakCount(), hadWrong = everWrong();
@@ -388,7 +407,7 @@
       h('div', { class: 'hero-stat' },
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
-        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
+        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), ' \u00b7 ', h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
         seen > 0 ? h('p', { class: 'hero-hint' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
@@ -498,7 +517,7 @@
     if (S.lang !== 'en') {
       enNote = h('p', { class: 'note small', id: 'check-en-note' }, t('check.enNote') + ' ' + t('check.enSrc') + ' ',
           h('a', { href: EN_SRC_TOKENS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcTokens')), ', ',
-          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, t('check.enSrcLangs')), '.');
+          h('a', { href: EN_SRC_LANGS, target: '_blank', rel: 'noopener noreferrer' }, glueTail(t('check.enSrcLangs'))), '.');
       enBtn = h('button', { type: 'button', id: 'check-en-btn', class: 'btn primary', 'aria-describedby': 'check-en-note', onclick: function () { copy('en', 'check.copiedEn'); } }, t('check.enBtn'));
     }
     show(promptFor(S.lang));
@@ -721,6 +740,7 @@
     var tEl = h('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' }, S.toast);
     tEl.hidden = !S.toast;
     app.appendChild(tEl);
+    glueTails(app);
     if (focusId && focusId !== 'q-stem') { var f = document.getElementById(focusId); if (f && f.focus) f.focus({ preventScroll: true }); }
   }
 
