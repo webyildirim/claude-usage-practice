@@ -391,9 +391,21 @@
     if (!node.data) parent.removeChild(node);
   }
 
-  /* Class fix for broken lines, run after every render on prose blocks: (1) the last two words stay together so a block never ends
+  /* A " · " inside a text node becomes <span class="sep"> · </span> (textContent unchanged). On narrow screens CSS turns the separator into
+   * a line break, so the items stack and the dot is never left at the end or the start of a line. */
+  function markSeparator(node) {
+    var at = node.data.indexOf(' \u00b7 '), parent = node.parentNode;
+    if (at < 0) return;
+    var sep = h('span', { class: 'sep' }, ' \u00b7 '), rest = node.data.slice(at + 3);
+    node.data = node.data.slice(0, at);
+    parent.insertBefore(sep, node.nextSibling);
+    if (rest) { var tail = document.createTextNode(rest); parent.insertBefore(tail, sep.nextSibling); markSeparator(tail); }
+    if (!node.data) parent.removeChild(node);
+  }
+
+  /* Class fix for lone last words, run after every render on prose blocks: the last two words stay together so a block never ends
    * on a lone word (text-wrap: pretty alone leaves some, e.g. across links; pairs over 24 characters are left alone so a long token
-   * cannot overflow); (2) a middle-dot separator stays with the word after it, so it never dangles at the end of a line. */
+   * cannot overflow). Then separators are marked (see markSeparator). */
   function glueTails(root) {
     root.querySelectorAll('p, li, h1, h2, h3, .opt-text, .opt-why').forEach(function (el) {
       if (el.closest('pre, summary, .toast')) return;
@@ -402,11 +414,8 @@
       var last = texts[texts.length - 1], m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
       if (m && m[1].length + m[2].length <= 24) nowrapRange(last, m.index, m.index + m[1].length + 1 + m[2].length);
       var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), dots = [];
-      while ((n = tw.nextNode())) if (!n.parentNode.classList.contains('nw') && /\s\u00b7\s+\S/.test(n.data)) dots.push(n);
-      dots.forEach(function (node) {
-        var d = /\u00b7\s+\S+/.exec(node.data);
-        if (d) nowrapRange(node, d.index, d.index + d[0].length);
-      });
+      while ((n = tw.nextNode())) if (/ \u00b7 /.test(n.data) && !n.parentNode.closest('.opt-tag')) dots.push(n); /* the answer tag ("Correct · your answer") is one short line */
+      dots.forEach(markSeparator);
     });
   }
 
@@ -425,7 +434,7 @@
       h('div', { class: 'hero-stat' },
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
-        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), ' ', h('span', null, '\u00b7\u00a0' + (ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean')))), /* the dot stays with the second part, so it never ends a line */
+        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), h('span', { class: 'sep' }, ' \u00b7 '), h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
         seen > 0 ? h('p', { class: 'hero-hint' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),

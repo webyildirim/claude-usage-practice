@@ -57,9 +57,13 @@ async function glueCheck() {
     const before = root.textContent; root.querySelectorAll('.nw').forEach((nw) => nw.replaceWith(d.createTextNode(nw.textContent)));
     if (root.textContent !== before) out.push(lang + ': textContent changed by unwrapping .nw');
   }
+  // separators: a .sep span (textContent keeps " · "), and CSS that stacks the items on narrow screens
   const { d: hd } = await visit('en', { stats: true });
   const tot = hd.getElementById('community-totals');
-  if (!tot || ![...tot.querySelectorAll('.nw')].some((x) => x.textContent.startsWith('\u00b7 '))) out.push('en: the middle dot in the community totals must sit in a .nw span with the word after it (no dangling separator)');
+  if (!tot || !tot.querySelector('.sep') || !/ \u00b7 /.test(tot.textContent)) out.push('en: community totals need a .sep span and keep " · " in the text');
+  const hm = hd.querySelector('.hero-meta');
+  if (!hm || !hm.querySelector('.sep') || !/\S \u00b7 \S/.test(hm.textContent)) out.push('en: hero stats need a .sep span and keep " · " in the text');
+  if (!/@media \(max-width: 800px\) \{ \.sep \{[^}]*display: block/.test(rawHtml)) out.push('css: .sep must become a block (line break) at <= 800px');
   return out;
 }
 

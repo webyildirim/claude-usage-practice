@@ -70,7 +70,8 @@ body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font-body)
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
 h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; margin-top: 8px; }
 p { margin: 0; }
-.nw { white-space: nowrap; }
+.nw, .sep { white-space: nowrap; }
+@media (max-width: 800px) { .sep { display: block; height: 0; overflow: hidden; font-size: 0; line-height: 0; } } /* stacked items, no dot at either end of a line */
 /* Typography class rules (Mustafa 2026-12-17; enforced by scripts/typo-check.mjs). Prose never ends on a lone word (pretty); short
  * lines, headings and control labels break evenly (balance). Browsers without text-wrap ignore both and wrap as before. */
 p, li, dd, .note, .sub, .source, .verdict, .report { text-wrap: pretty; }

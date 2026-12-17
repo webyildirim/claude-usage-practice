@@ -4,7 +4,7 @@
 //   wrap     a short heading (<= 40 chars) wraps at >= 1024 px
 //   btnwrap  a 2-word button label wraps onto two lines
 //   spaceloss a .nw helper span is a direct flex/grid item (a space before it would be swallowed)
-//   dangling a middle-dot separator ends a line (the next item starts the next line)
+//   dangling a middle-dot separator ends a line; leading: it starts a line (at <= 800 px CSS stacks the items instead)
 //   overflow horizontal overflow of the page
 // Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
 // Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
@@ -77,7 +77,7 @@ const MEASURE = `(() => {
       const re = /\\S+/g; let m;
       while ((m = re.exec(n.textContent))) {
         if (!/[\\p{L}\\p{N}]/u.test(m[0])) {
-          if (m[0] === '\u00b7') { const rr = document.createRange(); rr.setStart(n, m.index); rr.setEnd(n, m.index + 1); const q = rr.getClientRects(); if (q.length) seps.push({ y: q[0].top, idx: words.length }); }
+          if (m[0] === '\u00b7' && getComputedStyle(n.parentElement).fontSize !== '0px') { const rr = document.createRange(); rr.setStart(n, m.index); rr.setEnd(n, m.index + 1); const q = rr.getClientRects(); if (q.length) seps.push({ y: q[0].top, idx: words.length, prev: words[words.length - 1] }); }
           continue;
         }
         const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
@@ -86,7 +86,8 @@ const MEASURE = `(() => {
       }
     }
     if (!words.length) continue;
-    for (const sp of seps) { const nx = words[sp.idx]; if (nx && Math.abs(nx.y - sp.y) >= 6) out.push({ kind: 'dangling', sel: sel(el), text: words.map(x => x.w).join(' ').slice(0, 90) }); }
+    for (const sp of seps) { if (sp.prev && Math.abs(sp.prev.y - sp.y) >= 6) out.push({ kind: 'leading', sel: sel(el), text: words.map(x => x.w).join(' ').slice(0, 90) });
+      const nx = words[sp.idx]; if (nx && Math.abs(nx.y - sp.y) >= 6) out.push({ kind: 'dangling', sel: sel(el), text: words.map(x => x.w).join(' ').slice(0, 90) }); }
     const text = words.map(x => x.w).join(' ');
     const lines = []; // group by vertical position (words on one line share a top within a few px)
     for (const x of words) { const l = lines.find(l => Math.abs(l.y - x.y) < 6); if (l) { l.n++; l.t += ' ' + x.w; } else lines.push({ y: x.y, n: 1, t: x.w }); }
