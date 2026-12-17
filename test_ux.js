@@ -1,0 +1,117 @@
+/* UX layout tests (2026-12-17 pass): answer feedback order, sticky next bar, header preferences disclosure, tap targets,
+ * topic grid, hardest rows, first-visit mastery hint, singular karne label, machine-translation notice.
+ * jsdom has no layout, so structure is checked in the DOM and the CSS rules are checked in index.html's text. */
+const { JSDOM } = require('jsdom'); const fs = require('fs'); const path = require('path');
+const DIR = __dirname + path.sep;
+let failures = 0; const fail = (m) => { failures++; console.log('FAIL', m); };
+const rawHtml = fs.readFileSync(DIR + 'index.html', 'utf8');
+const html = rawHtml.replace(/<script src[^>]*><\/script>/g, '');
+const bank = JSON.parse(fs.readFileSync(DIR + 'questions.json', 'utf8'));
+
+async function visit(lang, o) {
+  o = o || {};
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://x.test/', pretendToBeVisual: true });
+  const w = dom.window; w.localStorage.setItem('lp-lang', lang);
+  Object.entries(o.keys || {}).forEach(([k, v]) => w.localStorage.setItem(k, v));
+  if (o.narrow != null) w.matchMedia = (q) => ({ matches: /min-width:\s*640px/.test(q) ? !o.narrow : false, media: q, addEventListener() {}, removeEventListener() {} });
+  if (o.stats) w.LP_STATS_URL = '/api';
+  w.fetch = (u) => {
+    if (/\/stats$/.test(u)) return Promise.resolve({ ok: true, json: () => Promise.resolve({ questions: bank.slice(0, 12).map((q, i) => ({ id: q.id, answered: 30 + i, wrong: 5 + i })) }) });
+    if (/\/a$/.test(u)) return Promise.resolve({});
+    return Promise.resolve({ json: () => bank });
+  };
+  for (const f of ['localdb.js', 'engine.js', 'i18n.js', 'app.js']) w.eval(fs.readFileSync(DIR + f, 'utf8'));
+  await new Promise((r) => setTimeout(r, 400));
+  return { w, d: w.document };
+}
+const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4)); // a precedes b
+const mobileBlock = (() => { const m = rawHtml.match(/\/\* mobile tap targets \*\/\s*@media \(max-width: 640px\) \{([\s\S]*?)\n\}/); return m ? m[1] : ''; })();
+
+async function main() {
+  for (const lang of ['en', 'tr', 'nl']) {
+    const { d } = await visit(lang);
+    d.querySelector('.hero .btn.primary').click();
+    d.querySelectorAll('.opts button')[0].click();
+    if (!before(d.querySelector('.verdict'), d.querySelector('.opts'))) fail(lang + ': the verdict must come before the options so it is visible without scrolling');
+    const nb = d.getElementById('next-btn');
+    if (!nb || !nb.parentElement.classList.contains('nextbar')) fail(lang + ': #next-btn must sit in a .nextbar (sticky bar)');
+    const tags = d.querySelectorAll('.opt .opt-tag');
+    if (!tags.length) fail(lang + ': answer tags (correct / your answer) must be their own .opt-tag element');
+    d.querySelectorAll('.opt-why').forEach((el) => { if (/^[a-zà-ÿ]+,\s/.test(el.textContent) && /(correct|doğru|goed)/i.test(el.textContent.slice(0, 12))) fail(lang + ': tag text is glued into the explanation: ' + el.textContent.slice(0, 30)); });
+    if (before(d.getElementById('check-card'), nb) === false) fail(lang + ': the check card must stay above the next bar');
+  }
+  if (!/\.nextbar\s*\{[^}]*position:\s*sticky[^}]*bottom:\s*0/.test(rawHtml)) fail('css: .nextbar must be position: sticky; bottom: 0');
+
+  // header: language always visible, skin + theme in a disclosure that is closed on narrow screens, open on wide ones
+  for (const narrow of [true, false]) {
+    const { d } = await visit('en', { narrow });
+    const det = d.querySelector('details.prefs');
+    if (!det) { fail('header: details.prefs missing (narrow=' + narrow + ')'); continue; }
+    if (det.open === narrow) fail('header: details.prefs open=' + det.open + ' but narrow=' + narrow);
+    if (!det.querySelector('[aria-label="Theme"]') || !det.querySelector('[aria-label="Style"]')) fail('header: skin and theme must live inside details.prefs');
+    if (det.querySelector('[aria-label="Language"]') || !d.querySelector('.top [aria-label="Language"]')) fail('header: the language switch must stay outside the disclosure');
+    if (narrow) {
+      det.open = true; det.dispatchEvent(new d.defaultView.Event('toggle'));
+      [...det.querySelectorAll('.seg-btn')].find((b) => /dark/i.test(b.textContent)).click();
+      if (!d.querySelector('details.prefs').open) fail('header: choosing a theme must not close the disclosure');
+    }
+  }
+  if (!/summary[^{]*\{[^}]*display:\s*none/.test(rawHtml.split('@media (min-width: 640px)')[1] || '')) fail('css: the prefs summary must be hidden on wide screens');
+
+  // first visit: no mastery explanation before anything is seen; shown afterwards
+  {
+    const { d } = await visit('en');
+    if (/Mastered means/.test(d.body.textContent)) fail('home: the mastery explanation must not show before the first answer');
+    d.querySelector('.hero .btn.primary').click(); d.querySelectorAll('.opts button')[0].click();
+    d.querySelector('.round-top .link').click(); // quit round: results, then back to overview
+    [...d.querySelectorAll('.btn.ghost')].pop().click();
+    if (!/Mastered means/.test(d.body.textContent)) fail('home: the mastery explanation must show once a question was seen');
+  }
+
+  // karne singular
+  {
+    const q = bank.find((x) => bank.filter((y) => y.concept === x.concept).length === 1);
+    const keys = { ['lp:db:data/users/local/q-' + q.id]: JSON.stringify({ box: 0, due: 0, hist: ['wrong'], tries: 1, right: 0, lastDay: '2026-12-15' }) };
+    for (const [lang, re] of [['en', /\b1 questions\b/], ['nl', /\b1 vragen\b/]]) {
+      const { d } = await visit(lang, { keys });
+      d.querySelectorAll('.tab')[1].click();
+      const txt = d.querySelector('.teamgrid') ? d.querySelector('.teamgrid').textContent : '';
+      if (!txt) fail(lang + ': karne seed produced no rows'); else if (re.test(txt)) fail(lang + ': karne says "1 questions" (plural for one)');
+    }
+  }
+
+  // topic cards: singular for one question
+  for (const [lang, re] of [['en', /(^|\D)1 questions/], ['nl', /(^|\D)1 vragen/]]) {
+    const { d } = await visit(lang);
+    if (re.test(d.querySelector('.grid').textContent)) fail(lang + ': a topic card says "1 questions" (plural for one)');
+  }
+
+  // hardest rows: the stats and the improve link are their own meta row, not inline after the stem
+  {
+    const { d } = await visit('en', { stats: true });
+    await new Promise((r) => setTimeout(r, 300));
+    d.getElementById('hardest-btn').click();
+    const li = d.querySelector('ol.weaklist li');
+    if (!li || !li.querySelector('.hq-meta') || !li.querySelector('.hq-meta a') || !/missed/.test(li.querySelector('.hq-meta').textContent)) fail('hardest: each row needs a .hq-meta row with the miss rate and the improve link');
+  }
+
+  // machine-translation notice must not point at a button the static site does not have
+  const I = new JSDOM('<p></p>', { runScripts: 'outside-only' }).window; I.eval(fs.readFileSync(DIR + 'i18n.js', 'utf8'));
+  for (const l of ['en', 'tr', 'nl']) {
+    const t = I.I18N.make(l);
+    if (/Report\b|Bildir\b|Bildir'|Melden\b/.test(t('round.machine'))) fail(l + ': round.machine names a Report button that the static site does not show: ' + t('round.machine'));
+    if (t('karne.variantsOne') === 'karne.variantsOne') fail(l + ': karne.variantsOne missing');
+  }
+
+  // CSS: tap targets and topic grid on small screens
+  if (!mobileBlock) fail('css: "/* mobile tap targets */ @media (max-width: 640px)" block missing');
+  for (const sel of ['.chip', '.link', '.seg-btn', '.btn.small', '.tool summary', '.source a']) {
+    const re = new RegExp(sel.replace(/\./g, '\\.') + '[^{]*\\{[^}]*min-height:\\s*44px');
+    if (!re.test(mobileBlock)) fail('css: ' + sel + ' needs min-height: 44px on small screens');
+  }
+  if (!/@media \(max-width: 520px\)[^{]*\{[^}]*\.grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/.test(rawHtml)) fail('css: .grid must be two columns at <= 520px');
+
+  if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
+  console.log('ux tests passed');
+}
+main();
