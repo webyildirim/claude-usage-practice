@@ -36,10 +36,43 @@ async function rotateCheck() {
 const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4)); // a precedes b
 const mobileBlock = (() => { const m = rawHtml.match(/\/\* mobile tap targets \*\/\s*@media \(max-width: 640px\) \{([\s\S]*?)\n\}/); return m ? m[1] : ''; })();
 
+/* glueTails (lone-word class fix) must keep the text intact: spaces survive even inside links that the mobile CSS makes flex boxes,
+ * textContent is unchanged by the wrapper spans, and the middle-dot separator travels with the word after it. */
+async function glueCheck() {
+  const out = [];
+  for (const lang of ['en', 'tr']) {
+    const { w, d } = await visit(lang, { stats: true });
+    const st = d.createElement('style'); st.textContent = '.link, .source a { display: inline-flex; align-items: center; }'; d.head.appendChild(st); // the <= 640px rule, jsdom ignores media queries
+    d.getElementById('hardest-btn').click();
+    const root = d.getElementById('app');
+    if (!root.querySelector('.nw')) out.push(lang + ': glueTails produced no .nw span on the hardest view');
+    root.querySelectorAll('.nw').forEach((nw) => {
+      const par = nw.parentElement;
+      if (/flex|grid/.test(w.getComputedStyle(par).display)) out.push(lang + ': .nw is a direct flex/grid item (space before it is swallowed): ' + par.textContent.slice(0, 50));
+    });
+    // empty text nodes: none left behind by the wrapper
+    const tw = d.createTreeWalker(root, 4); let n;
+    while ((n = tw.nextNode())) if (n.parentElement.closest('.nw, p, li') && n.data === '') { out.push(lang + ': empty text node left behind'); break; }
+    // textContent is unchanged by unwrapping: every .nw replaced by its own text gives the same string
+    const before = root.textContent; root.querySelectorAll('.nw').forEach((nw) => nw.replaceWith(d.createTextNode(nw.textContent)));
+    if (root.textContent !== before) out.push(lang + ': textContent changed by unwrapping .nw');
+  }
+  // separators: a .sep span (textContent keeps " · "), and CSS that stacks the items on narrow screens
+  const { d: hd } = await visit('en', { stats: true });
+  const tot = hd.getElementById('community-totals');
+  if (!tot || !tot.querySelector('.sep') || !/ \u00b7 /.test(tot.textContent)) out.push('en: community totals need a .sep span and keep " · " in the text');
+  const hm = hd.querySelector('.hero-meta');
+  if (!hm || !hm.querySelector('.sep') || !/\S \u00b7 \S/.test(hm.textContent)) out.push('en: hero stats need a .sep span and keep " · " in the text');
+  if (!/@media \(max-width: 800px\) \{ \.sep \{[^}]*display: block/.test(rawHtml)) out.push('css: .sep must become a block (line break) at <= 800px');
+  return out;
+}
+
 async function main() {
+  for (const m of await glueCheck()) fail(m);
   { const r = await rotateCheck(); if (r) fail(r); }
   for (const lang of ['en', 'tr', 'nl']) {
     const { d } = await visit(lang);
+    if (!/\S\s\u00b7\s\S/.test(d.querySelector('.hero-meta').textContent)) fail(lang + ': hero stats need a real separator between mastered and time left (text reads run together): ' + d.querySelector('.hero-meta').textContent);
     d.querySelector('.hero .btn.primary').click();
     d.querySelectorAll('.opts button')[0].click();
     if (!before(d.querySelector('.verdict'), d.querySelector('.opts'))) fail(lang + ': the verdict must come before the options so it is visible without scrolling');
