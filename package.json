@@ -1,0 +1,16 @@
+{
+  "name": "claude-usage-practice",
+  "version": "1.0.0",
+  "description": "A free practice quiz on Claude and Claude Code best practices. Static site, progress stays in the browser.",
+  "private": true,
+  "scripts": {
+    "test": "node test_engine.js && node test_static.js && node test_app.js && node scripts/validate.js",
+    "validate": "node scripts/validate.js",
+    "serve": "python3 -m http.server 8080",
+    "check-links": "node scripts/check-links.js"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  },
+  "license": "MIT"
+}
