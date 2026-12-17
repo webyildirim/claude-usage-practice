@@ -1058,7 +1058,12 @@
     "machine": true
    }
   },
-  "docUrl": "https://code.claude.com/docs/en/hooks"
+  "docUrl": "https://code.claude.com/docs/en/hooks",
+  "check": {
+   "en": "Check every hook definition in this project against https://code.claude.com/docs/en/hooks. Look in .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json and any plugin or skill hooks config. List each hook entry that has no explicit \"type\" field or uses an unknown type, and each \"matcher\" that is an array instead of a string. Report file:line and the corrected entry. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Bu projedeki her hook tanımını https://code.claude.com/docs/en/hooks sayfasına göre kontrol et. .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json ve varsa plugin veya skill hook yapılandırmalarına bak. Açık bir \"type\" alanı olmayan ya da bilinmeyen type kullanan her hook girdisini ve string yerine dizi olan her \"matcher\" değerini listele. Dosya:satır ve düzeltilmiş girdiyi raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt.",
+   "nl": "Controleer elke hook-definitie in dit project aan de hand van https://code.claude.com/docs/en/hooks. Kijk in .claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json en eventuele hooks-config van plugins of skills. Noem elke hook zonder expliciet \"type\"-veld of met een onbekend type, en elke \"matcher\" die een array is in plaats van een string. Meld bestand:regel en de gecorrigeerde invoer. Alleen lezen: pas niets aan, maak of verwijder niets voordat ik akkoord geef. Toon nooit geheime waarden: zie je er een, noem dan alleen het bestand en de regel."
+  }
  },
  {
   "id": "hk-04",
@@ -1412,7 +1417,12 @@
     "machine": true
    }
   },
-  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  "docUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "check": {
+   "en": "Look for prompt-cache breakers in this project, using https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Search system prompts, CLAUDE.md, hook output and any API code for content that changes between calls (timestamps, dates, random ids, shuffled JSON keys) placed before stable content. For each, report file:line and how to move it after the fixed part or remove it. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "Bu projedeki prompt cache bozucularını https://platform.claude.com/docs/en/build-with-claude/prompt-caching sayfasına göre ara. System prompt'larda, CLAUDE.md'de, hook çıktısında ve API kodunda, çağrılar arasında değişen içeriği (zaman damgası, tarih, rastgele id, karışan JSON anahtarları) sabit içeriğin önünde bul. Her biri için dosya:satır ve onu sabit kısmın sonrasına taşıma ya da kaldırma yolunu raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt.",
+   "nl": "Zoek naar prompt-cache-breakers in dit project aan de hand van https://platform.claude.com/docs/en/build-with-claude/prompt-caching. Zoek in system prompts, CLAUDE.md, hook-uitvoer en API-code naar inhoud die per aanroep wisselt (tijdstempels, datums, willekeurige id's, geschudde JSON-sleutels) en vóór stabiele inhoud staat. Meld per vondst bestand:regel en hoe je het na het vaste deel zet of verwijdert. Alleen lezen: pas niets aan, maak of verwijder niets voordat ik akkoord geef. Toon nooit geheime waarden: zie je er een, noem dan alleen het bestand en de regel."
+  }
  },
  {
   "id": "ca-02",
@@ -6072,6 +6082,11 @@
     "status": "live",
     "machine": true
    }
+  },
+  "check": {
+   "en": "Review CLAUDE.md (project, parent and ~/.claude/CLAUDE.md) against https://code.claude.com/docs/en/hooks-guide. Find rules phrased as \"always\" or \"never\" that must happen every time without exception (formatting, linting, tests after edits, blocking a path). For each, say whether a hook would enforce it better than an instruction, and draft the hook entry (event, matcher, type, command). Report file:line. Read-only: do not edit, create or delete anything until I approve. Never print secret values: if you see one, give only the file and line.",
+   "tr": "CLAUDE.md dosyalarını (proje, üst klasör ve ~/.claude/CLAUDE.md) https://code.claude.com/docs/en/hooks-guide sayfasına göre incele. İstisnasız her seferinde olması gereken \"her zaman\" veya \"asla\" kurallarını bul (biçimlendirme, lint, düzenlemeden sonra test, bir yolu engelleme). Her biri için bir hook'un talimattan daha iyi uygulatıp uygulatmayacağını söyle ve hook girdisini (event, matcher, type, command) taslak olarak yaz. Dosya:satır raporla. Salt okunur: ben onaylayana kadar hiçbir şeyi düzenleme, oluşturma veya silme. Gizli değerleri asla yazdırma: görürsen yalnızca dosya ve satırı belirt.",
+   "nl": "Beoordeel CLAUDE.md (project, bovenliggende map en ~/.claude/CLAUDE.md) aan de hand van https://code.claude.com/docs/en/hooks-guide. Zoek regels met \"altijd\" of \"nooit\" die zonder uitzondering elke keer moeten gebeuren (formatteren, linten, tests na wijzigingen, een pad blokkeren). Zeg per regel of een hook dit beter afdwingt dan een instructie en schets de hook-invoer (event, matcher, type, command). Meld bestand:regel. Alleen lezen: pas niets aan, maak of verwijder niets voordat ik akkoord geef. Toon nooit geheime waarden: zie je er een, noem dan alleen het bestand en de regel."
   }
  },
  {

@@ -416,6 +416,21 @@
     return root;
   }
 
+  /* "Check my project": copies a ready-to-paste, read-only prompt for Claude Code. A page cannot type into a terminal, so the prompt is
+   * also shown in a collapsible block (the fallback when the Clipboard API is unavailable or refuses). */
+  function checkBlock(q, tx) {
+    var prompt = E.checkPrompt(t, q, { lang: S.lang, topic: topicName(q.topic), concept: conceptTitle(q.concept), fact: tx.t.why['abc'.indexOf(q.correct)] });
+    var hint = h('p', { class: 'note small', id: 'check-hint', role: 'status' });
+    var box = h('details', { class: 'check-prompt', id: 'check-prompt' }, h('summary', null, t('check.show')), h('pre', { id: 'check-text' }, prompt));
+    function failed() { hint.textContent = t('check.failed'); box.open = true; }
+    function copy() {
+      var cb = navigator.clipboard;
+      if (!cb || typeof cb.writeText !== 'function') { failed(); return; }
+      try { Promise.resolve(cb.writeText(prompt)).then(function () { hint.textContent = t('check.copied'); }, failed); } catch (e) { failed(); }
+    }
+    return h('div', { class: 'check' }, h('button', { type: 'button', id: 'check-btn', class: 'btn small', onclick: copy }, t('check.btn')), hint, box);
+  }
+
   function roundView() {
     var R = S.round, q = currentQ(), tx = textOf(q), order = R.order, correctIdx = 'abc'.indexOf(q.correct);
     var root = h('main', { class: 'view round' });
@@ -454,6 +469,7 @@
       var mp = missPct(q.id);
       if (mp != null) root.appendChild(h('p', { class: 'note small', id: 'miss-line' }, t('stats.missed', { pct: mp, n: S.stats[q.id].answered })));
       if (q.docUrl && /^https:\/\//.test(q.docUrl)) root.appendChild(h('p', { class: 'source' }, h('a', { href: q.docUrl, target: '_blank', rel: 'noopener noreferrer' }, t('round.docs'))));
+      root.appendChild(checkBlock(q, tx));
       var actions = h('div', { class: 'actions' },
         h('button', { type: 'button', id: 'next-btn', class: 'btn primary', onclick: advance }, R.i + 1 >= R.ids.length ? t('round.finish') : t('round.next')));
       if (STATIC) { /* in-app reports need the shared database */ } else if (R.reported[q.id]) actions.appendChild(h('span', { class: 'note small' }, t('round.reported')));
