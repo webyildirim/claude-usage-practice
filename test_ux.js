@@ -13,7 +13,8 @@ async function visit(lang, o) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://x.test/', pretendToBeVisual: true });
   const w = dom.window; w.localStorage.setItem('lp-lang', lang);
   Object.entries(o.keys || {}).forEach(([k, v]) => w.localStorage.setItem(k, v));
-  if (o.narrow != null) w.matchMedia = (q) => ({ matches: /min-width:\s*640px/.test(q) ? !o.narrow : false, media: q, addEventListener() {}, removeEventListener() {} });
+  w.__mq = [];
+  if (o.narrow != null) w.matchMedia = (q) => ({ matches: /min-width:\s*640px/.test(q) ? !o.narrow : false, media: q, addEventListener(_t, fn) { w.__mq.push(fn); }, removeEventListener() {} });
   if (o.stats) w.LP_STATS_URL = '/api';
   w.fetch = (u) => {
     if (/\/stats$/.test(u)) return Promise.resolve({ ok: true, json: () => Promise.resolve({ questions: bank.slice(0, 12).map((q, i) => ({ id: q.id, answered: 30 + i, wrong: 5 + i })) }) });
@@ -24,10 +25,19 @@ async function visit(lang, o) {
   await new Promise((r) => setTimeout(r, 400));
   return { w, d: w.document };
 }
+async function rotateCheck() {
+  // review FIX 2026-12-17: render narrow (closed), then widen without a re-render: the disclosure must open
+  const { w, d } = await visit('en', { narrow: true });
+  const det = d.querySelector('details.prefs');
+  if (!det || det.open) return 'rotate: precondition (closed on narrow) not met';
+  w.__mq.forEach((fn) => fn({ matches: true }));
+  return d.querySelector('details.prefs').open ? null : 'rotate: Appearance stays closed after widening (skin and theme unreachable)';
+}
 const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4)); // a precedes b
 const mobileBlock = (() => { const m = rawHtml.match(/\/\* mobile tap targets \*\/\s*@media \(max-width: 640px\) \{([\s\S]*?)\n\}/); return m ? m[1] : ''; })();
 
 async function main() {
+  { const r = await rotateCheck(); if (r) fail(r); }
   for (const lang of ['en', 'tr', 'nl']) {
     const { d } = await visit(lang);
     d.querySelector('.hero .btn.primary').click();

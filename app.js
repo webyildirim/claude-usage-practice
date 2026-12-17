@@ -352,7 +352,8 @@
     var tabs = [{ id: 'home', label: t('nav.home') }, { id: 'karne', label: t('nav.karne') }];
     if (!STATIC) tabs.push({ id: 'team', label: t('nav.team') });
     if (S.isEditor) tabs.push({ id: 'editors', label: t('nav.editors') });
-    var compact = !(S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors'); /* round, results, hardest: no tagline, the question comes first */
+    var tabbed = S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors';
+    var compact = !tabbed; /* round, results, hardest: no tagline, the question comes first */
     return h('header', { class: 'top' + (compact ? ' compact' : '') },
       h('div', { class: 'brand' }, mark(), h('div', null, h('h1', { class: 'brand-name' }, t('app.title')), h('p', { class: 'brand-tag' }, t('app.tagline')))),
       h('div', { class: 'controls' },
@@ -362,7 +363,7 @@
           h('div', { class: 'prefs-body' },
             segment(t('skin.label'), SKINS.map(function (k) { return { id: k, label: t('skin.' + k) }; }), S.skin, setSkin),
             segment(t('theme.label'), [{ id: 'auto', label: t('theme.auto') }, { id: 'light', label: t('theme.light') }, { id: 'dark', label: t('theme.dark') }], S.theme, setTheme)))),
-      (S.view === 'home' || S.view === 'karne' || S.view === 'team' || S.view === 'editors') ? h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tabs.map(function (tb) {
+      tabbed ? h('nav', { class: 'tabs', 'aria-label': 'Sections' }, tabs.map(function (tb) {
         return h('button', { type: 'button', class: 'tab', 'aria-current': S.view === tb.id ? 'page' : null, onclick: function () { go(tb.id); } }, tb.label);
       })) : null);
   }
@@ -723,6 +724,15 @@
     if (focusId && focusId !== 'q-stem') { var f = document.getElementById(focusId); if (f && f.focus) f.focus({ preventScroll: true }); }
   }
 
+  /* Rotating or widening to >= 640 px hides the Appearance summary (CSS), so open the disclosure or skin and theme would be unreachable. */
+  try {
+    var wideMq = window.matchMedia && window.matchMedia('(min-width: 640px)');
+    if (wideMq && wideMq.addEventListener) wideMq.addEventListener('change', function (e) {
+      if (!e.matches) return;
+      S.prefsOpen = null;
+      var p = document.querySelector('details.prefs'); if (p) p.open = true;
+    });
+  } catch (e) { /* matchMedia is a convenience only */ }
   document.addEventListener('keydown', function (e) {
     if (S.view !== 'round' || !S.round || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key.toLowerCase();
