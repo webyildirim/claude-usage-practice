@@ -339,7 +339,7 @@
     'home.weakCleared': 'Zayıflıklar giderildi 🎉',
     'home.timeDoneClean': 'Her soruyu en az bir kez gördün. Şu an zayıf bir şey yok.',
     'home.topic': 'Konu', 'home.allTopics': 'Tüm konular',
-    'home.level': 'Seviye', 'level.newbie': 'Newbie', 'level.driver': 'Driver', 'level.master': 'Master', 'level.soon': 'yakında',
+    'home.level': 'Seviye', 'level.newbie': 'Başlangıç', 'level.driver': 'Orta', 'level.master': 'İleri', 'level.soon': 'yakında',
     'home.topics': 'Konular',
     'home.topicStat': '{total} sorudan {seen} görüldü, %{acc} doğru',
     'home.topicNew': '{total} soru, henüz başlanmadı', 'home.topicNewOne': '1 soru, henüz başlanmadı',
