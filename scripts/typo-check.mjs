@@ -165,7 +165,7 @@ async function open(lang, theme, w, seed) {
   return { send, ev, close };
 }
 
-const WIDTHS = (process.env.TYPO_WIDTHS || '1600,1280,768,390,360').split(',').map(Number); // 320 is known not clean, see README
+const WIDTHS = (process.env.TYPO_WIDTHS || '1600,1280,801,768,520,390,360').split(',').map(Number); // 320 is known not clean, see README
 // Question order is random in the app, so each run is seeded (reproducible). Seed 1 covers every width; the other seeds add other question
 // samples at the narrow widths (<= 390 px), where wraps are tightest. TYPO_SEEDS=1,2,3 by default.
 const SEEDS = (process.env.TYPO_SEEDS || '1,2,3').split(',').map(Number);

@@ -73,6 +73,7 @@ h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; margin-top: 8px; }
 p { margin: 0; }
 .nw, .sep { white-space: nowrap; }
 @media (max-width: 800px) { .sep { display: block; height: 0; overflow: hidden; font-size: 0; line-height: 0; } } /* stacked items, no dot at either end of a line */
+@media (min-width: 521px) and (max-width: 800px) { .teamrow .sub .sep { display: inline; height: auto; overflow: visible; font-size: inherit; line-height: inherit; } } /* karne meta stays one line on tablets (stacked it left 600 px of empty space); phones (<= 480) stack */
 /* Typography class rules (Mustafa 2026-12-17; enforced by scripts/typo-check.mjs). Prose never ends on a lone word (pretty); short
  * lines, headings and control labels break evenly (balance). Browsers without text-wrap ignore both and wrap as before. */
 p, li, dd, .note, .sub, .source, .verdict, .report, .hero-hint { text-wrap: balance; }
