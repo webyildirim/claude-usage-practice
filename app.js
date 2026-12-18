@@ -403,11 +403,18 @@
     if (!node.data) parent.removeChild(node);
   }
 
+  /* Items joined by a <span class="sep"> middle dot (stacked by CSS on narrow screens, see markSeparator), for text that is built from parts. */
+  function sepJoin(parts) {
+    var out = [];
+    parts.forEach(function (p, i) { if (i) out.push(h('span', { class: 'sep' }, ' \u00b7 ')); out.push(h('span', null, p)); });
+    return out;
+  }
+
   /* Class fix for lone last words, run after every render on prose blocks: the last two words stay together so a block never ends
    * on a lone word (text-wrap: pretty alone leaves some, e.g. across links; pairs over 24 characters are left alone so a long token
    * cannot overflow). Then separators are marked (see markSeparator). */
   function glueTails(root) {
-    root.querySelectorAll('p, li, h1, h2, h3, .opt-text, .opt-why').forEach(function (el) {
+    root.querySelectorAll('p, li, h1, h2, h3, .teamrow strong, .opt-text, .opt-why').forEach(function (el) {
       if (el.closest('pre, summary, .toast')) return;
       var texts = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
       while ((n = w.nextNode())) if (n.data.trim()) texts.push(n);
@@ -415,6 +422,8 @@
       /* the last three words stay together when short enough (a 2-word last line reads as a stub in long paragraphs), else the last two */
       if (m3 && m3[1].length + m3[2].length + m3[3].length <= 26) nowrapRange(last, m3.index, m3.index + m3[1].length + m3[2].length + m3[3].length + 2);
       else if (m && m[1].length + m[2].length <= 24) nowrapRange(last, m.index, m.index + m[1].length + 1 + m[2].length);
+      /* a long hyphenated token (a CLI flag) before the last word: bind only its last hyphen segment to the last word, the token itself may still break at its hyphens */
+      else if (m && /-[^-\s]+$/.test(m[1])) { var seg = /[^-\s]+$/.exec(m[1])[0]; if (seg.length + m[2].length <= 22) nowrapRange(last, m.index + m[1].length - seg.length, m.index + m[1].length + 1 + m[2].length); }
       var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), dots = [];
       while ((n = tw.nextNode())) if (/ \u00b7 /.test(n.data) && !n.parentNode.closest('.opt-tag')) dots.push(n); /* the answer tag ("Correct · your answer") is one short line */
       dots.forEach(markSeparator);
@@ -440,9 +449,8 @@
 
     var started = E.roundDone(S.prefs.secN, E.seenAnyLevel(S.questions, S.qstate, S.hidden)); /* one predicate for every progress element */
     var showWeak = weak || hadWrong;
-    var meta = [h('span', null, t('home.mastered', { n: mastered }))];
     var tail = ml.unseen > 0 ? (ml.min == null ? null : t('home.timeLeft', { min: ml.min })) : t(weak ? 'home.timeDone' : 'home.timeDoneClean');
-    if (tail) meta.push(h('span', { class: 'sep' }, ' \u00b7 '), h('span', null, tail));
+    var meta = sepJoin(tail ? [t('home.mastered', { n: mastered }), tail] : [t('home.mastered', { n: mastered })]);
     var actions = [];
     if (S.level !== 'mixed') actions.push(h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })));
     if (showWeak) actions.push(h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t('home.weakCleared')));
@@ -696,7 +704,7 @@
       return h('div', { class: 'teamrow ' + (c.weak ? 'low' : 'high') },
         h('strong', null, conceptTitle(c.concept)),
         h('span', { class: 'bandtag' }, c.weak ? t('karne.weak') : t('karne.recovered')),
-        h('span', { class: 'sub' }, t('level.' + c.level) + ' · ' + topicName(c.topic) + ' · ' + t('karne.wrong', { n: c.wrong }) + ' · ' + t(c.variants === 1 ? 'karne.variantsOne' : 'karne.variants', { n: c.variants })),
+        h('span', { class: 'sub' }, sepJoin([t('level.' + c.level), topicName(c.topic), t('karne.wrong', { n: c.wrong }), t(c.variants === 1 ? 'karne.variantsOne' : 'karne.variants', { n: c.variants })])),
         h('div', { class: 'actions', style: 'grid-column:1/-1' },
           h('button', { type: 'button', class: 'btn small', onclick: function () { startRound('alt', { concept: c.concept }); } }, t(c.variants > 1 ? 'karne.practise' : 'karne.retry'))));
     })));

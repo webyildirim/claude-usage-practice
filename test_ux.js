@@ -66,6 +66,7 @@ async function glueCheck() {
   const hm = hd.querySelector('.hero-meta');
   if (!hm || !hm.querySelector('.sep') || !/\S \u00b7 \S/.test(hm.textContent)) out.push('en: hero stats need a .sep span and keep " · " in the text');
   if (!/@media \(max-width: 800px\) \{ \.sep \{[^}]*display: block/.test(rawHtml)) out.push('css: .sep must become a block (line break) at <= 800px');
+  if (!/@media \(min-width: 521px\) and \(max-width: 800px\) \{ \.teamrow \.sub \.sep \{[^}]*display: inline/.test(rawHtml)) out.push('css: the karne meta line must stay inline between 521 and 800px (stacked it left a tablet card 186 px tall with 600 px empty)');
   return out;
 }
 
