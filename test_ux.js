@@ -33,6 +33,8 @@ async function rotateCheck() {
   w.__mq.forEach((fn) => fn({ matches: true }));
   return d.querySelector('details.prefs').open ? null : 'rotate: Appearance stays closed after widening (skin and theme unreachable)';
 }
+const PREFS = 'lp:db:data/users/local/prefs';
+const experienced = { [PREFS]: JSON.stringify({ secTotal: 720, secN: 8 }) }; // one full round of timed answers: hero progress shows
 const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4)); // a precedes b
 const mobileBlock = (() => { const m = rawHtml.match(/\/\* mobile tap targets \*\/\s*@media \(max-width: 640px\) \{([\s\S]*?)\n\}/); return m ? m[1] : ''; })();
 
@@ -58,7 +60,7 @@ async function glueCheck() {
     if (root.textContent !== before) out.push(lang + ': textContent changed by unwrapping .nw');
   }
   // separators: a .sep span (textContent keeps " · "), and CSS that stacks the items on narrow screens
-  const { d: hd } = await visit('en', { stats: true });
+  const { d: hd } = await visit('en', { stats: true, keys: experienced });
   const tot = hd.getElementById('community-totals');
   if (!tot || !tot.querySelector('.sep') || !/ \u00b7 /.test(tot.textContent)) out.push('en: community totals need a .sep span and keep " · " in the text');
   const hm = hd.querySelector('.hero-meta');
@@ -71,7 +73,7 @@ async function main() {
   for (const m of await glueCheck()) fail(m);
   { const r = await rotateCheck(); if (r) fail(r); }
   for (const lang of ['en', 'tr', 'nl']) {
-    const { d } = await visit(lang);
+    const { d } = await visit(lang, { keys: experienced });
     if (!/\S\s\u00b7\s\S/.test(d.querySelector('.hero-meta').textContent)) fail(lang + ': hero stats need a real separator between mastered and time left (text reads run together): ' + d.querySelector('.hero-meta').textContent);
     d.querySelector('.hero .btn.primary').click();
     d.querySelectorAll('.opts button')[0].click();
@@ -101,14 +103,10 @@ async function main() {
   }
   if (!/summary[^{]*\{[^}]*display:\s*none/.test(rawHtml.split('@media (min-width: 640px)')[1] || '')) fail('css: the prefs summary must be hidden on wide screens');
 
-  // first visit: no mastery explanation before anything is seen; shown afterwards
+  // first visit: only the welcome until a full round; see test_welcome.js for the pace/progress gates
   {
     const { d } = await visit('en');
-    if (/Mastered means/.test(d.body.textContent)) fail('home: the mastery explanation must not show before the first answer');
-    d.querySelector('.hero .btn.primary').click(); d.querySelectorAll('.opts button')[0].click();
-    d.querySelector('.round-top .link').click(); // quit round: results, then back to overview
-    [...d.querySelectorAll('.btn.ghost')].pop().click();
-    if (!/Mastered means/.test(d.body.textContent)) fail('home: the mastery explanation must show once a question was seen');
+    if (/Mastered means/.test(d.body.textContent)) fail('home: the mastery explanation must not show before a round is done');
   }
 
   // karne singular

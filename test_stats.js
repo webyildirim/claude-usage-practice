@@ -26,7 +26,7 @@ async function visit(o) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://x.test/', pretendToBeVisual: true });
   const w = dom.window; w.localStorage.setItem('lp-lang', o.lang || 'en');
   if (o.url) w.LP_STATS_URL = o.url;
-  if (o.dnt) Object.defineProperty(w.navigator, 'doNotTrack', { value: '1' });
+  if (o.dnt) Object.defineProperty(w.navigator, 'doNotTrack', { value: o.dnt === 'yes' ? 'yes' : '1' });
   if (o.gpc) Object.defineProperty(w.navigator, 'globalPrivacyControl', { value: true });
   const calls = []; const errors = []; w.addEventListener('error', (e) => errors.push(e.message));
   w.fetch = (u, init) => {
@@ -76,7 +76,7 @@ async function answerFirst(v, which) {
   }
 
   // DNT and GPC: nothing sent
-  for (const o of [{ dnt: true }, { gpc: true }]) {
+  for (const o of [{ dnt: true }, { dnt: 'yes' }, { gpc: true }]) {
     v = await visit(Object.assign({ url: '/claude-practice/api' }, o));
     await answerFirst(v, 'wrong');
     check(v.posts().length === 0, JSON.stringify(o) + ': must not send');
@@ -140,7 +140,10 @@ async function answerFirst(v, which) {
     check(!card.querySelector('#community-empty'), 'no empty state when there are rows');
     const help = card.querySelector('#community-help');
     check(help && help.href === 'https://github.com/webyildirim/claude-usage-practice/blob/main/CONTRIBUTING.md' && help.target === '_blank' && /noopener/.test(help.rel) && /noreferrer/.test(help.rel), 'help link');
-    check(card.querySelector('#community-privacy').textContent === require('./i18n.js').make('en')('stats.privacy'), 'privacy footnote inside card');
+    check(help.tagName === 'A' && help.classList.contains('btn') && !help.classList.contains('primary') && card.querySelector('#hardest-btn').classList.contains('btn'), 'external help link is an <a> in the .btn family, same weight as the hardest button');
+    const arrow = help.querySelector('.ext'); check(arrow && arrow.getAttribute('aria-hidden') === 'true' && arrow.textContent === '\u2197' && help.title === require('./i18n.js').make('en')('common.newTab'), 'external arrow is aria-hidden and the title says it opens in a new tab');
+    check(card.querySelector('#community-privacy').textContent === require('./i18n.js').make('en')('stats.privacyShort'), 'privacy short line inside card');
+    const pm = card.querySelector('details#community-privacy-more'); check(pm && pm.querySelector('summary').textContent === require('./i18n.js').make('en')('stats.privacyMore') && pm.querySelector('p').textContent === require('./i18n.js').make('en')('stats.privacy') && !pm.open, 'full privacy text inside closed details');
   }
   check(v.d.querySelectorAll('#hardest-btn').length === 1, 'exactly one hardest button');
   check(v.d.querySelectorAll('.privacy p').length === 0 && !/anonymous per-question tally/.test([...v.d.querySelectorAll('main > *:not(#community-card)')].map((e) => e.textContent).join(' ')), 'old bottom privacy paragraph must not duplicate the card footnote');
@@ -174,7 +177,7 @@ async function answerFirst(v, which) {
   const imp = hrow && [...hrow.querySelectorAll('a')].find((a) => a.href === wantUrl);
   check(!!imp && imp.textContent === require('./i18n.js').make('en')('hardest.improve'), 'hardest row: "Improve this question" link must equal Engine.issueUrl output');
   const cta = v.d.getElementById('hardest-cta');
-  check(cta && cta.querySelector('a') && cta.querySelector('a').href.endsWith('/blob/main/CONTRIBUTING.md') && cta.compareDocumentPosition(v.d.querySelector('.hardest ol') || cta) & 4, 'hardest view: CTA to CONTRIBUTING above the list');
+  check(cta && cta.querySelector('a') && cta.querySelector('a.btn') && cta.querySelector('a').href.endsWith('/blob/main/CONTRIBUTING.md') && /noopener/.test(cta.querySelector('a').rel) && cta.querySelector('a .ext') && cta.compareDocumentPosition(v.d.querySelector('.hardest ol') || cta) & 4, 'hardest view: CTA to CONTRIBUTING above the list');
 
   // prefilled GitHub issue link, also in the static site
   v = await visit({});
