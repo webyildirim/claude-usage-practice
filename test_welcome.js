@@ -45,17 +45,31 @@ const has = (d, sel) => !!d.querySelector(sel);
     ({ d } = await visit(lang, Object.assign({}, prefs(3), seenKeys(9, false))));
     if (!has(d, '.bar') || !has(d, '.hero-meta')) fail(lang + ': migrated user with history must not see the welcome');
     if (/\u00b7/.test(d.querySelector('.hero-meta').textContent) || (t('home.timeLeft', { min: 99 }).split('99')[0].length > 3 && d.querySelector('.hero-meta').textContent.includes(t('home.timeLeft', { min: 99 }).split('99')[0].slice(0, 8)))) fail(lang + ': pace claim shown with secN 3: ' + d.querySelector('.hero-meta').textContent);
-    // mixed chooser: no "your pace" before 8 timed answers, with it after
+    // mixed chooser: count only until 8 timed answers (no hours, no minutes, no pace words); hours + measured minutes after
     for (const [n, claim] of [[0, false], [7, false], [8, true]]) {
       ({ d } = await visit(lang, prefs(n)));
       [...d.querySelectorAll('button.chip')].pop().click();
-      const txt = [...d.querySelectorAll('.grid .topic span')].map((e) => e.textContent).join('|');
+      const txt = [...d.querySelectorAll('.grid .topic')].map((e) => e.textContent).join('|');
       const paceWords = { en: /your pace/, tr: /senin hızınla/, nl: /jouw tempo/ }[lang];
-      if (paceWords.test(txt) !== claim) fail(lang + ': mixed chooser pace claim at secN ' + n + ' should be ' + claim + ': ' + txt);
+      const hourWords = { en: /hour/, tr: /saat/, nl: /uur/ }[lang];
+      if (paceWords.test(txt) !== claim || hourWords.test(txt) !== claim) fail(lang + ': mixed chooser hours/pace claim at secN ' + n + ' should be ' + claim + ': ' + txt);
+      if (lang === 'en' && claim && !/2 hours/.test(txt)) fail('en: plural "2 hours" expected: ' + txt);
+      if (lang === 'en' && /2 hour(?!s)/.test(txt)) fail('en: "2 hour"');
+      if (!claim && !new RegExp(t('mixed.count', { n: '\\d+' })).test(txt)) fail(lang + ': unmeasured chooser must show the question count: ' + txt);
+      if (d.querySelector('.hero-actions')) fail(lang + ': mixed level with nothing to retry must render no empty .hero-actions band');
     }
     // weak button: absent at zero, present after a miss
     ({ d } = await visit(lang, Object.assign({}, prefs(8), seenKeys(9, false))));
     if (has(d, '.hero-actions .btn:not(.primary)')) fail(lang + ': no weak button when nothing was ever missed');
+    // topic facts: one unbreakable unit per comma-separated fact
+    const tf = [...d.querySelectorAll('.grid .topic span')].find((e) => e.querySelector('.nw'));
+    if (!tf || tf.querySelectorAll('.nw').length < 2 || tf.textContent !== tf.textContent.replace(/\s+/g, ' ')) fail(lang + ': topic card facts must be two .nw units');
+  }
+  // privacy wording is true: 'wrong' includes skipped / don't know, in the short and the long text
+  for (const lang of ['en', 'tr', 'nl']) {
+    const t = I.I18N.make(lang), re = { en: /skipped/, tr: /geçilen/, nl: /overgeslagen/ }[lang];
+    if (!re.test(t('stats.privacyShort')) || !re.test(t('stats.privacy'))) fail(lang + ': privacy texts must say skipped answers count as wrong');
+    if (/ IP (adresi|address)|vraag-id|IP-adres|No IP address/.test(t('stats.privacyShort'))) fail(lang + ': privacy short line has a breakable IP/id pair');
   }
   // karne: single-variant concept row button is live and says "Try it again"
   const q = bank.find((x) => served.includes(x) && served.filter((y) => y.concept === x.concept).length === 1);

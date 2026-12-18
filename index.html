@@ -115,6 +115,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.small { padding: 6px 12px; min-height: 36px; font-size: .9rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
 .btn .ext { margin-left: 6px; }
+.privacy-more[open] p { margin-top: var(--s2); }
 .cta { display: grid; gap: var(--s2); }
 .cta > p { margin: 0; }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -157,7 +158,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .tool-actions .link { margin-left: 0; }
 .weaklist .pct { display: block; }
-@media (max-width: 520px) { .tool-actions .btn, .hero-actions .btn { flex: 1 1 100%; } }
+@media (max-width: 520px) { .tool-actions, .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; align-items: stretch; } } /* stacked full-width buttons share one height */
 .tool pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .85rem; user-select: all; }
 .tool summary { color: var(--accent); cursor: pointer; width: fit-content; }
 .keys { color: var(--muted); font-size: .85rem; }

@@ -115,7 +115,7 @@
 
   /* ---------- community statistics (anonymous tallies, see README) ---------- */
   function optedOut() {
-    return navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+    return navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   }
   /* Fire and forget: one { id, correct } per answer, same origin, no cookies, never blocks or breaks the quiz. */
   function sendTally(id, correct) {
@@ -419,6 +419,12 @@
     });
   }
 
+  /* "11 of 20 seen, 55% right": each comma-separated fact is one unbreakable unit, so a wrap can only fall at the comma. */
+  function facts(text) {
+    var out = [];
+    text.split(', ').forEach(function (part, i, all) { if (i) out.push(' '); out.push(h('span', { class: 'nw' }, part + (i < all.length - 1 ? ',' : ''))); });
+    return out;
+  }
   function homeView() {
     var total = E.total(S.questions, lv(), S.hidden), seen = E.seen(S.questions, S.qstate, lv(), S.hidden), mastered = E.mastered(S.questions, S.qstate, lv(), S.hidden);
     var ml = minutesLeft(), weak = weakCount(), hadWrong = everWrong();
@@ -435,6 +441,9 @@
     var meta = [h('span', null, t('home.mastered', { n: mastered }))];
     var tail = ml.unseen > 0 ? (ml.min == null ? null : t('home.timeLeft', { min: ml.min })) : t(weak ? 'home.timeDone' : 'home.timeDoneClean');
     if (tail) meta.push(h('span', { class: 'sep' }, ' \u00b7 '), h('span', null, tail));
+    var actions = [];
+    if (S.level !== 'mixed') actions.push(h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })));
+    if (showWeak) actions.push(h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t('home.weakCleared')));
     root.appendChild(h('section', { class: 'hero' },
       h('div', { class: 'hero-stat' }, started ? [
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
@@ -445,9 +454,7 @@
         h('p', { class: 'big' }, t('home.welcome', { total: total })),
         h('p', { class: 'sub' }, t(S.level === 'mixed' ? 'home.welcomeMixed' : 'home.welcomeSub', { n: ROUND_SIZE }))
       ]),
-      h('div', { class: 'hero-actions' },
-        S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
-        showWeak ? h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t('home.weakCleared')) : null)));
+      actions.length ? h('div', { class: 'hero-actions' }, actions) : null)); /* no empty divider band (mixed level with nothing to retry) */
 
     if (STATS_URL) root.appendChild(communityCard());
 
@@ -458,11 +465,12 @@
     if (S.level === 'mixed') {
       root.appendChild(h('section', { class: 'topics' },
         h('div', { class: 'topics-head' }, h('h2', null, t('mixed.title')), levelBar),
-        h('p', { class: 'note' }, t('mixed.desc')),
+        h('p', { class: 'note' }, t(measuredPace() ? 'mixed.desc' : 'mixed.descCount')),
         h('div', { class: 'grid' }, MIXED_HOURS.map(function (hrs) {
           var n = mixedSize(hrs), pace = measuredPace();
+          /* Hours and minutes are a claim about the person's pace: only after it is measured. Until then the choice is a question count. */
           return h('button', { type: 'button', class: 'topic', onclick: function () { startRound('mixed', { hours: hrs }); } },
-            h('strong', null, t('mixed.hours', { h: hrs })), h('span', null, pace ? t('mixed.size', { n: n, min: Math.round(n * pace / 60) }) : t('mixed.count', { n: n })));
+            pace ? [h('strong', null, t(hrs === 1 ? 'mixed.hours' : 'mixed.hoursPlural', { h: hrs })), h('span', null, t('mixed.size', { n: n, min: Math.round(n * pace / 60) }))] : h('strong', null, t('mixed.count', { n: n })));
         }))));
     } else {
       root.appendChild(h('section', { class: 'topics' },
@@ -473,7 +481,7 @@
               var st = topicStats(tp);
               return h('button', { type: 'button', class: 'topic', 'aria-pressed': S.topic === tp ? 'true' : 'false', onclick: function () { S.topic = S.topic === tp ? null : tp; render(); } },
                 h('strong', null, topicName(tp)),
-                h('span', null, st.seen ? t('home.topicStat', { seen: st.seen, total: st.total, acc: st.acc }) : t(st.total === 1 ? 'home.topicNewOne' : 'home.topicNew', { total: st.total })));
+                h('span', null, facts(st.seen ? t('home.topicStat', { seen: st.seen, total: st.total, acc: st.acc }) : t(st.total === 1 ? 'home.topicNewOne' : 'home.topicNew', { total: st.total }))));
             })))));
     }
 
@@ -500,8 +508,10 @@
     return parts.map(function (p) { return p === '\u0001' ? h('strong', null, String(tot.answers)) : p === '\u0002' ? h('strong', null, String(tot.questions)) : p; });
   }
   /* External link that looks like the .btn family (a stays an <a>, never a fake button); the arrow is decoration, the title says "opens in a new tab". */
-  function extButton(id, text) {
-    return h('a', { class: 'btn', id: id, href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, text, h('span', { class: 'ext', 'aria-hidden': 'true' }, '\u2197'));
+  function extButton(text, id) {
+    var cut = text.lastIndexOf(' ') + 1; /* the arrow stays glued to the last word when the label wraps */
+    return h('a', Object.assign({ class: 'btn', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, id ? { id: id } : {}),
+      h('span', null, text.slice(0, cut), h('span', { class: 'nw' }, text.slice(cut), h('span', { class: 'ext', 'aria-hidden': 'true' }, '\u2197'))));
   }
   function communityCard() {
     var ids = servedIds(), payload = statsPayload(), byId = questionsById();
@@ -519,7 +529,7 @@
       body,
       h('div', { class: 'tool-actions' },
         h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('community.see')),
-        extButton('community-help', t('community.help'))),
+        extButton(t('community.help'), 'community-help')),
       h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacyShort')),
       h('details', { class: 'note small privacy-more', id: 'community-privacy-more' }, h('summary', null, t('stats.privacyMore')), h('p', null, t('stats.privacy'))));
   }
@@ -663,7 +673,7 @@
     var rows = E.hardest(statsPayload(), servedIds(), HARDEST_N);
     root.appendChild(h('h2', null, t('stats.hardestTitle')));
     root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
-    root.appendChild(h('div', { class: 'cta', id: 'hardest-cta' }, h('p', { class: 'note' }, t('hardest.cta')), h('div', { class: 'actions' }, extButton(null, t('hardest.ctaLink')))));
+    root.appendChild(h('div', { class: 'cta', id: 'hardest-cta' }, h('p', { class: 'note' }, t('hardest.cta')), h('div', { class: 'actions' }, extButton(t('hardest.ctaLink')))));
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
       return h('li', null, h('strong', null, textOf(q).t.stem),

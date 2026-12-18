@@ -26,7 +26,7 @@ async function visit(o) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://x.test/', pretendToBeVisual: true });
   const w = dom.window; w.localStorage.setItem('lp-lang', o.lang || 'en');
   if (o.url) w.LP_STATS_URL = o.url;
-  if (o.dnt) Object.defineProperty(w.navigator, 'doNotTrack', { value: '1' });
+  if (o.dnt) Object.defineProperty(w.navigator, 'doNotTrack', { value: o.dnt === 'yes' ? 'yes' : '1' });
   if (o.gpc) Object.defineProperty(w.navigator, 'globalPrivacyControl', { value: true });
   const calls = []; const errors = []; w.addEventListener('error', (e) => errors.push(e.message));
   w.fetch = (u, init) => {
@@ -76,7 +76,7 @@ async function answerFirst(v, which) {
   }
 
   // DNT and GPC: nothing sent
-  for (const o of [{ dnt: true }, { gpc: true }]) {
+  for (const o of [{ dnt: true }, { dnt: 'yes' }, { gpc: true }]) {
     v = await visit(Object.assign({ url: '/claude-practice/api' }, o));
     await answerFirst(v, 'wrong');
     check(v.posts().length === 0, JSON.stringify(o) + ': must not send');

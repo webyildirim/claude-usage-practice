@@ -9,6 +9,9 @@
 //   stub     a 2 or 3 line prose block whose last line is shorter than 35% of its longest line (a few words dangling; the widow rule only sees one word)
 //   rhythm   inside a card (.tool, .hero, .report) the gap between consecutive blocks is not on the spacing scale (8/16/24 px, 1 px tolerance),
 //            or a block does not start at the card's content left edge
+//   oneline  #community-empty (the empty-state sentence) must be a single line at >= 801 px
+//   btnheight the buttons of one action row (.tool-actions, .hero-actions, .actions) have unequal heights
+//   emptyblock an action row (.hero-actions, .tool-actions, .actions) with no visible child
 // Env TYPO_SHOTS=dir saves a PNG of every home/hardest screen. TYPO_DUMP=file writes every card's block positions (left, gap) as JSON, for the layout audit.
 // Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
 // Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
@@ -102,8 +105,16 @@ const MEASURE = `(() => {
       const wd = lines.map(l => l.r - l.l), last = wd[wd.length - 1], longest = Math.max(...wd);
       if (last < 0.35 * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
     }
+    if (W >= 801 && el.id === 'community-empty' && lines.length > 1) out.push({ kind: 'oneline', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines.length + ' lines' });
     if (words.length === 2 && lines.length > 1 && (el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab'))) out.push({ kind: 'btnwrap', sel: sel(el), text });
     if (W >= 1024 && HEAD(el) && text.length <= 40 && lines.length > 1) out.push({ kind: 'wrap', sel: sel(el), text });
+  }
+  for (const row of document.querySelectorAll('#app .tool-actions, #app .hero-actions, #app .actions')) {
+    const hs = [...row.querySelectorAll(':scope > .btn')].filter(b => b.getClientRects().length).map(b => Math.round(b.getBoundingClientRect().height));
+    if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 1) out.push({ kind: 'btnheight', sel: sel(row), text: 'button heights ' + hs.join(' / ') + ' px' });
+  }
+  for (const row of document.querySelectorAll('#app .tool-actions, #app .hero-actions, #app .actions')) {
+    if (![...row.children].some(c => c.getClientRects().length)) out.push({ kind: 'emptyblock', sel: sel(row), text: 'action row with nothing in it (empty bordered band)' });
   }
   // card rhythm: consecutive blocks sit on the spacing scale and share the card's content left edge
   const rows = [];
@@ -117,6 +128,8 @@ const MEASURE = `(() => {
       if (gap !== null && !SCALE.some(g => Math.abs(gap - g) <= 1)) out.push({ kind: 'rhythm', sel: sel(k), text: 'gap ' + gap + ' px above it in ' + sel(card) + ' is not on the 8/16/24 scale' });
     });
   }
+  const ce = document.getElementById('community-empty');
+  if (ce) { const rg = document.createRange(); rg.selectNodeContents(ce); rows.push({ card: 'community-empty', block: 'widest line px / box px', left: Math.round(Math.max(...[...rg.getClientRects()].map(r => r.width))), gap: Math.round(ce.getBoundingClientRect().width) }); }
   if (DUMP) out.push({ kind: 'dump', rows });
   // a nowrap helper span that is a direct flex/grid item has swallowed the space before it ("officialAnthropic docs")
   for (const nw of document.querySelectorAll('#app .nw')) {
@@ -160,6 +173,15 @@ async function session(lang, theme, w, seed) {
     (${JSON.stringify(kind)}==='right'?btns.find(isC):btns.find(b=>!isC(b))).click();return 'ok'})()`);
   const next = async () => { await ev(`document.getElementById('next-btn').click()`); await sleep(250); };
   for (const m of ['low', 'empty', 'rich']) { mode = m; await nav(); await measure('home-' + m); }
+  // states the plain first-visit home never shows: mixed level (no misses, before and after a measured round) and a cleared weak area
+  const store = (key, val) => ev(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(val))})`);
+  const mixed = () => ev(`[...document.querySelectorAll('button.chip')].pop().click()`);
+  mode = 'rich'; await mixed(); await sleep(300); await measure('home-mixed-new');
+  await store('lp:db:data/users/local/prefs', { secTotal: 720, secN: 8 }); await nav(); await mixed(); await sleep(300); await measure('home-mixed-8');
+  const qid = await ev(`fetch('questions.json').then(r => r.json()).then(Q => Q.find(q => q.status === 'live' || q.status === 'reviewed').id)`);
+  await store('lp:db:data/users/local/q-' + qid, { box: 1, due: 0, hist: ['wrong', 'right'], tries: 2, right: 1, lastDay: '2026-12-15' });
+  await nav(); await measure('home-cleared');
+  await ev(`localStorage.removeItem('lp:db:data/users/local/prefs'); localStorage.removeItem('lp:db:data/users/local/q-' + ${JSON.stringify(qid)})`); await nav();
   await ev(`document.querySelector('.hero .btn.primary').click()`); await sleep(350);
   await measure('round-question');
   await answer('right'); await sleep(350); await measure('round-answered');
