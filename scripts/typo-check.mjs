@@ -6,7 +6,7 @@
 //   spaceloss a .nw helper span is a direct flex/grid item (a space before it would be swallowed)
 //   dangling a middle-dot separator ends a line; leading: it starts a line (at <= 800 px CSS stacks the items instead)
 //   overflow horizontal overflow of the page
-//   stub     a 2 or 3 line prose block whose last line is shorter than 35% of its longest line (a few words dangling; the widow rule only sees one word)
+//   stub     a prose block of 2 or more lines whose last line is shorter than 50% of its longest line (35% for blocks of 7+ lines, where text-wrap: balance does nothing) (a few words dangling; the widow rule only sees one word)
 //   rhythm   inside a card (.tool, .hero, .report) the gap between consecutive blocks is not on the spacing scale (8/16/24 px, 1 px tolerance),
 //            or a block does not start at the card's content left edge
 //   oneline  #community-empty (the empty-state sentence) must be a single line at >= 801 px
@@ -64,7 +64,7 @@ for (let i = 0; ; i++) { try { await (await fetch(`http://127.0.0.1:${DP}/json/v
 // Runs inside the page. Returns findings for the current screen.
 const MEASURE = `(() => {
   const out = [];
-  const SCALE = [8, 16, 24], DUMP = ${!!process.env.TYPO_DUMP};
+  const SCALE = [8, 16, 24], STUB = ${process.env.TYPO_STUB || 0.5}, STUB_LONG = ${process.env.TYPO_STUB_LONG || 0.35}, DUMP = ${!!process.env.TYPO_DUMP};
   const W = window.innerWidth;
   const sel = el => { let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (el.className && typeof el.className === 'string') s += '.' + el.className.trim().split(/\\s+/).join('.'); return s; };
   const SKIP = 'pre,code,script,style,svg,.dots,.toast';
@@ -102,9 +102,9 @@ const MEASURE = `(() => {
     for (const x of words) { const l = lines.find(l => Math.abs(l.y - x.y) < 6); if (l) { l.n++; l.t += ' ' + x.w; l.l = Math.min(l.l, x.l); l.r = Math.max(l.r, x.r); } else lines.push({ y: x.y, n: 1, t: x.w, l: x.l, r: x.r }); }
     lines.sort((a, b) => a.y - b.y);
     if (words.length >= 3 && lines.length > 1 && lines[lines.length - 1].n === 1) out.push({ kind: 'widow', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines[lines.length - 2].t });
-    if (lines.length >= 2 && lines.length <= 3 && lines[lines.length - 1].n > 1 && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill'))) {
+    if (lines.length >= 2 && lines[lines.length - 1].n > 1 && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill'))) {
       const wd = lines.map(l => l.r - l.l), last = wd[wd.length - 1], longest = Math.max(...wd);
-      if (last < 0.35 * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
+      if (last < (lines.length <= 6 ? STUB : STUB_LONG) * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
     }
     if (W >= 801 && el.id === 'community-empty' && lines.length > 1) out.push({ kind: 'oneline', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines.length + ' lines' });
     if (words.length === 2 && lines.length > 1 && (el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab'))) out.push({ kind: 'btnwrap', sel: sel(el), text });

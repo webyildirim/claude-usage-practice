@@ -67,7 +67,7 @@ const has = (d, sel) => !!d.querySelector(sel);
   }
   // privacy wording is true: 'wrong' includes skipped / don't know, in the short and the long text
   for (const lang of ['en', 'tr', 'nl']) {
-    const t = I.I18N.make(lang), re = { en: /skipped/, tr: /geçilen/, nl: /overgeslagen/ }[lang];
+    const t = I.I18N.make(lang), re = { en: /skipped/, tr: /boş bırakılan/, nl: /overgeslagen/ }[lang];
     if (!re.test(t('stats.privacyShort')) || !re.test(t('stats.privacy'))) fail(lang + ': privacy texts must say skipped answers count as wrong');
     if (/ IP (adresi|address)|vraag-id|IP-adres|No IP address/.test(t('stats.privacyShort'))) fail(lang + ': privacy short line has a breakable IP/id pair');
   }

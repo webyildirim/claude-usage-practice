@@ -411,8 +411,10 @@
       if (el.closest('pre, summary, .toast')) return;
       var texts = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
       while ((n = w.nextNode())) if (n.data.trim()) texts.push(n);
-      var last = texts[texts.length - 1], m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
-      if (m && m[1].length + m[2].length <= 24) nowrapRange(last, m.index, m.index + m[1].length + 1 + m[2].length);
+      var last = texts[texts.length - 1], m3 = last && /(\S+) (\S+) (\S+)(\s*)$/.exec(last.data), m = last && /(\S+) (\S+)(\s*)$/.exec(last.data);
+      /* the last three words stay together when short enough (a 2-word last line reads as a stub in long paragraphs), else the last two */
+      if (m3 && m3[1].length + m3[2].length + m3[3].length <= 26) nowrapRange(last, m3.index, m3.index + m3[1].length + m3[2].length + m3[3].length + 2);
+      else if (m && m[1].length + m[2].length <= 24) nowrapRange(last, m.index, m.index + m[1].length + 1 + m[2].length);
       var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), dots = [];
       while ((n = tw.nextNode())) if (/ \u00b7 /.test(n.data) && !n.parentNode.closest('.opt-tag')) dots.push(n); /* the answer tag ("Correct · your answer") is one short line */
       dots.forEach(markSeparator);
