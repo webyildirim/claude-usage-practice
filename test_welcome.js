@@ -71,6 +71,15 @@ const has = (d, sel) => !!d.querySelector(sel);
     if (!re.test(t('stats.privacyShort')) || !re.test(t('stats.privacy'))) fail(lang + ': privacy texts must say skipped answers count as wrong');
     if (/ IP (adresi|address)|vraag-id|IP-adres|No IP address/.test(t('stats.privacyShort'))) fail(lang + ': privacy short line has a breakable IP/id pair');
   }
+  // one wording for the wrong counter in all three languages (skipped and blank answers count as wrong)
+  {
+    const want = { en: /wrong or skipped/, tr: /yanlış veya boş bırakılan/, nl: /foute? of overgeslagen/ };
+    for (const lang of ['en', 'tr', 'nl']) {
+      const t = I.I18N.make(lang);
+      for (const k of ['stats.hardestDesc', 'stats.privacyShort']) if (!want[lang].test(t(k, { min: 5 }))) fail(lang + ': ' + k + ' must say "' + want[lang].source + '": ' + t(k, { min: 5 }));
+      if (/geçilen/.test(t('stats.hardestDesc', { min: 5 }))) fail('tr: hardestDesc still says geçilen');
+    }
+  }
   // karne: single-variant concept row button is live and says "Try it again"
   const q = bank.find((x) => served.includes(x) && served.filter((y) => y.concept === x.concept).length === 1);
   const { d } = await visit('en', { [KEY + 'q-' + q.id]: JSON.stringify({ box: 0, due: 0, hist: ['wrong'], tries: 1, right: 0, lastDay: '2026-12-15' }) });
@@ -78,6 +87,11 @@ const has = (d, sel) => !!d.querySelector(sel);
   const rb = [...d.querySelectorAll('.teamgrid .btn.small')];
   if (!rb.length || rb.some((b) => b.disabled)) fail('karne: row buttons must not be disabled');
   if (!rb.some((b) => b.textContent === 'Try it again')) fail('karne: single-variant row must say Try it again: ' + rb.map((b) => b.textContent));
+  // karne meta line: items are .sep-joined spans (CSS stacks them on narrow screens), never a plain ' · ' string
+  const sub = d.querySelector('.teamrow .sub');
+  if (!sub || sub.querySelectorAll('.sep').length !== 3 || sub.textContent.split(' \u00b7 ').length !== 4) fail('karne: .sub must hold 4 items joined by 3 .sep spans: ' + (sub && sub.innerHTML));
+  // karne concept title takes part in the line-break glue (last words never alone)
+  if (!d.querySelector('.teamrow strong .nw') && /\S+ \S+/.test(d.querySelector('.teamrow strong').textContent)) fail('karne: concept title must get a .nw tail glue');
   rb[0].click();
   const stem = d.querySelector('.stem'); if (!stem || stem.textContent !== q.text.en.stem) fail('karne: Try it again must re-ask the missed question');
   console.log(failures ? failures + ' FAILED' : 'welcome tests passed'); process.exit(failures ? 1 : 0);

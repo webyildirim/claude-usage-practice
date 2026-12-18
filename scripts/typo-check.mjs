@@ -6,14 +6,15 @@
 //   spaceloss a .nw helper span is a direct flex/grid item (a space before it would be swallowed)
 //   dangling a middle-dot separator ends a line; leading: it starts a line (at <= 800 px CSS stacks the items instead)
 //   overflow horizontal overflow of the page
-//   stub     a prose block of 2 or more lines whose last line is shorter than 50% of its longest line (35% for blocks of 7+ lines, where text-wrap: balance does nothing) (a few words dangling; the widow rule only sees one word)
+//   stub     (only when avoidable: the previous line's last word would fit on the last line within the box) a prose block of 2 or more lines whose last line is shorter than 50% of its longest line (35% for blocks of 7+ lines, where text-wrap: balance does nothing) (a few words dangling; the widow rule only sees one word)
+//   shortline a prose block of 3 or more lines with a NON-last line under TYPO_SHORTLINE (default 0.45) of its longest line (a short penultimate line; the stub rule only sees the last line). Not enforced unless TYPO_SHORTLINE_GATE=1 (measure-only, reported as a count)
 //   rhythm   inside a card (.tool, .hero, .report) the gap between consecutive blocks is not on the spacing scale (8/16/24 px, 1 px tolerance),
 //            or a block does not start at the card's content left edge
 //   oneline  #community-empty (the empty-state sentence) must be a single line at >= 801 px
 //   btnheight the buttons of one action row (.tool-actions, .hero-actions, .actions) have unequal heights
 //   emptyblock an action row (.hero-actions, .tool-actions, .actions) with no visible child
 //   nwbreak  a .nw (nowrap) helper that still broke across lines (a text-wrap rule on its own selector overrides white-space: nowrap)
-// Env TYPO_SHOTS=dir saves a PNG of every home/hardest screen. TYPO_DUMP=file writes every card's block positions (left, gap) as JSON, for the layout audit.
+// Env TYPO_SHOTS=dir saves a PNG of every home, hardest, karne and walk-q5/a5 screen. TYPO_DUMP=file writes every card's block positions (left, gap) as JSON, for the layout audit.
 // Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
 // Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
 import { spawn } from 'node:child_process';
@@ -64,7 +65,7 @@ for (let i = 0; ; i++) { try { await (await fetch(`http://127.0.0.1:${DP}/json/v
 // Runs inside the page. Returns findings for the current screen.
 const MEASURE = `(() => {
   const out = [];
-  const SCALE = [8, 16, 24], STUB = ${process.env.TYPO_STUB || 0.5}, STUB_LONG = ${process.env.TYPO_STUB_LONG || 0.35}, DUMP = ${!!process.env.TYPO_DUMP};
+  const SCALE = [8, 16, 24], STUB = ${process.env.TYPO_STUB || 0.5}, STUB_LONG = ${process.env.TYPO_STUB_LONG || 0.35}, SHORTLINE = ${process.env.TYPO_SHORTLINE || 0.45}, DUMP = ${!!process.env.TYPO_DUMP};
   const W = window.innerWidth;
   const sel = el => { let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (el.className && typeof el.className === 'string') s += '.' + el.className.trim().split(/\\s+/).join('.'); return s; };
   const SKIP = 'pre,code,script,style,svg,.dots,.toast';
@@ -104,7 +105,13 @@ const MEASURE = `(() => {
     if (words.length >= 3 && lines.length > 1 && lines[lines.length - 1].n === 1) out.push({ kind: 'widow', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines[lines.length - 2].t });
     if (lines.length >= 2 && lines[lines.length - 1].n > 1 && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill')) && !nodes.every(n => n.parentElement.closest('.nw'))) { /* a block made only of author-glued units (topic card facts) can break only between them */
       const wd = lines.map(l => l.r - l.l), last = wd[wd.length - 1], longest = Math.max(...wd);
-      if (last < (lines.length <= 6 ? STUB : STUB_LONG) * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
+      /* a stub is only a finding when it was avoidable: pulling the last word of the previous line down must fit the box */
+      const cs0 = getComputedStyle(el), boxW = el.clientWidth - parseFloat(cs0.paddingLeft) - parseFloat(cs0.paddingRight), pl = words.filter(x => Math.abs(x.y - lines[lines.length - 2].y) < 6), pw = pl.length ? pl[pl.length - 1].r - pl[pl.length - 1].l : 0, avoidable = last + pw + 6 <= boxW;
+      if (avoidable && last < (lines.length <= 6 ? STUB : STUB_LONG) * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
+    }
+    if (lines.length >= 3 && !(W <= 800 && el.querySelector('.sep')) /* stacked on purpose: one item per line */ && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill')) && !nodes.every(n => n.parentElement.closest('.nw'))) {
+      const wd = lines.map(l => l.r - l.l), longest = Math.max(...wd), bad = wd.slice(0, -1).findIndex(x => x < SHORTLINE * longest);
+      if (bad >= 0) out.push({ kind: 'shortline', sel: sel(el), text: text.slice(0, 90), last: lines[bad].t, prev: Math.round(100 * wd[bad] / longest) + '% of the longest line (line ' + (bad + 1) + ' of ' + lines.length + ')' });
     }
     if (W >= 801 && el.id === 'community-empty' && lines.length > 1) out.push({ kind: 'oneline', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines.length + ' lines' });
     if (words.length === 2 && lines.length > 1 && (el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab'))) out.push({ kind: 'btnwrap', sel: sel(el), text });
@@ -139,7 +146,7 @@ const MEASURE = `(() => {
   for (const nw of document.querySelectorAll('#app .nw')) {
     if (/flex|grid/.test(getComputedStyle(nw.parentElement).display)) out.push({ kind: 'spaceloss', sel: sel(nw.parentElement), text: nw.parentElement.textContent.trim().slice(0, 90) });
   }
-  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push({ kind: 'overflow', sel: 'html', text: document.documentElement.scrollWidth + ' > ' + document.documentElement.clientWidth });
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) { const cw = document.documentElement.clientWidth, wide = [...document.querySelectorAll('#app *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > cw + 0.5 && !e.closest('svg')).slice(0, 2).map(e => sel(e) + ' "' + e.textContent.trim().slice(0, 40) + '"'); out.push({ kind: 'overflow', sel: 'html', text: document.documentElement.scrollWidth + ' > ' + cw + (wide.length ? ' by ' + wide.join(', ') : '') }); }
   return out;
 })()`;
 
@@ -165,7 +172,7 @@ const SEEDS = (process.env.TYPO_SEEDS || '1,2,3').split(',').map(Number);
 const findings = [], dump = []; let screens = 0;
 async function session(lang, theme, w, seed) {
   const { send, ev, close } = await open(lang, theme, w, seed);
-  const measure = async screen => { screens++; if (process.env.TYPO_SHOTS && /^home|hardest/.test(screen)) { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); fs.writeFileSync(path.join(process.env.TYPO_SHOTS, `${screen}-${lang}-${theme}-${w}.png`), Buffer.from(r.result.data, 'base64')); } for (const f of (await ev(MEASURE)) || []) { if (f.kind === 'dump') dump.push({ screen, lang, theme, w, rows: f.rows }); else findings.push({ screen, lang, theme, w, seed, ...f }); } };
+  const measure = async screen => { screens++; if (process.env.TYPO_SHOTS && /^home|hardest|karne|walk-q5|walk-a5/.test(screen)) { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); fs.writeFileSync(path.join(process.env.TYPO_SHOTS, `${screen}-${lang}-${theme}-${w}.png`), Buffer.from(r.result.data, 'base64')); } for (const f of (await ev(MEASURE)) || []) { if (f.kind === 'dump') dump.push({ screen, lang, theme, w, rows: f.rows }); else findings.push({ screen, lang, theme, w, seed, ...f }); } };
   const nav = async () => { await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` }); await sleep(1500); };
   const answer = kind => ev(`(async()=>{
     if(${JSON.stringify(kind)}==='dk'){document.querySelector('button.btn.ghost').click();return 'dk'}
@@ -196,6 +203,23 @@ async function session(lang, theme, w, seed) {
   await next(); await sleep(300); await measure('results');
   await ev(`[...document.querySelectorAll('.btn.ghost')].pop().click()`); await sleep(400); await measure('home-after-round');
   await ev(`document.getElementById('hardest-btn').click()`); await sleep(400); await measure('hardest');
+  // mistake card (karne): concepts with 1, 2, 3, 4 and 6 variants, two wrong answers each, some weak and some recovered
+  await ev(`localStorage.clear()`);
+  await ev(`(async () => {
+    const Q = await (await fetch('questions.json')).json(), by = {};
+    Q.filter(q => q.status === 'reviewed' || q.status === 'live').forEach(q => (by[q.concept] = by[q.concept] || []).push(q));
+    const seenN = {}; let i = 0;
+    for (const [c, qs] of Object.entries(by)) {
+      seenN[qs.length] = (seenN[qs.length] || 0) + 1; if (seenN[qs.length] > 3) continue;
+      localStorage.setItem('lp:db:data/users/local/q-' + qs[0].id, JSON.stringify({ box: 0, due: 0, hist: ['wrong', 'wrong'], tries: 2, right: 0, lastDay: '2026-12-15' }));
+      localStorage.setItem('lp:db:data/users/local/c-' + c.replace(/[^A-Za-z0-9_-]/g, '_'), JSON.stringify({ last: [i++ % 2 ? 'right' : 'wrong'] }));
+    }
+  })()`);
+  await nav(); await ev(`document.querySelectorAll('.tab')[1].click()`); await sleep(400); await measure('karne');
+  // every question of one round, in the question and in the answered state
+  await ev(`localStorage.clear()`); await nav();
+  await ev(`document.querySelector('.hero .btn.primary').click()`); await sleep(350);
+  for (let k = 0; k < 8; k++) { await measure('walk-q' + k); await answer(k % 3 === 2 ? 'wrong' : 'right'); await sleep(250); await measure('walk-a' + k); if (k < 7) await next(); }
   await close();
 }
 
@@ -212,11 +236,13 @@ try {
 } finally { await shutdown(); }
 
 if (process.env.TYPO_DUMP) fs.writeFileSync(process.env.TYPO_DUMP, JSON.stringify(dump));
-const seen = new Set(); let n = 0;
+const seen = new Set(); let n = 0, short = 0;
 for (const f of findings) {
   const k = [f.screen, f.lang, f.theme, f.w, f.kind, f.sel, f.text].join('|');
-  if (seen.has(k)) continue; seen.add(k); n++;
+  if (seen.has(k)) continue; seen.add(k);
+  if (f.kind === 'shortline') { short++; if (!process.env.TYPO_SHORTLINE_GATE) { if (process.env.TYPO_SHORTLINE_LIST) console.log('SHORTLINE(measure-only) ' + [f.screen, f.lang, f.theme, f.w, f.sel, JSON.stringify(f.text), f.prev].join(' ')); continue; } }
+  n++;
   console.log(`${f.kind.toUpperCase().padEnd(8)} seed=${f.seed} screen=${f.screen} lang=${f.lang} theme=${f.theme} width=${f.w} selector=${f.sel} text="${f.text}"${f.last ? ` lastline="${f.last}" before="${f.prev}"` : ''}`);
 }
-console.log(`typo-check: ${screens} screens measured, ${n} finding(s)`);
+console.log(`typo-check: ${screens} screens measured, ${n} finding(s)` + (process.env.TYPO_SHORTLINE_GATE ? '' : `, shortline measure-only: ${short} distinct`));
 process.exit(n ? 1 : 0);

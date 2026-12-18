@@ -396,7 +396,7 @@
     'stats.missed': 'Oyuncuların %{pct}\'i bu soruyu yanlış cevapladı ({n} cevap).',
     'stats.hardest': 'En zor sorular',
     'stats.hardestTitle': 'En zor sorular',
-    'stats.hardestDesc': 'En az {min} cevabı olan sorular, yanlış veya geçilen cevap oranına göre sıralanır.',
+    'stats.hardestDesc': 'En az {min} cevabı olan sorular, yanlış veya boş bırakılan cevap oranına göre sıralanır.',
     'stats.hardestEmpty': 'Henüz yeterli cevap yok. Daha fazla kişi çalışınca tekrar bak.',
     'stats.hardestRow': '%{pct} yanlış, {n} cevap',
     'stats.privacy': 'Hesap yok. Soru bazında yalnızca anonim bir sayaç tutuluyor: ilerlemen yalnızca kendi tarayıcında saklanıyor, her cevap ise topluluk istatistiklerine tek bir anonim sayım ekliyor (soru kimliği, cevaplanan sayısı, yanlış veya boş bırakılan sayısı). IP adresi, çerez veya hesap saklanmaz. Tarayıcın Do Not Track ya da Global Privacy Control gönderiyorsa hiçbir cevap gönderilmez.',

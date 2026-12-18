@@ -173,6 +173,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .teamgrid { display: grid; gap: 10px; }
 .teamrow { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--line); }
 .teamrow .sub { grid-column: 1 / -1; }
+@media (max-width: 480px) { .teamrow { grid-template-columns: minmax(0, 1fr); } .teamrow .bandtag { justify-self: start; } } /* phones: the title gets the full row (a glued tail beside the band tag overflowed at 360 px) */
 .teamrow.low { border-left-color: var(--bad); } .teamrow.mid { border-left-color: var(--warm); } .teamrow.high { border-left-color: var(--ok); }
 .teamrow.hidden { opacity: .7; }
 .bandtag { font-weight: 700; font-size: .9rem; }
