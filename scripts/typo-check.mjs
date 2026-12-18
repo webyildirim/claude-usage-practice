@@ -102,7 +102,7 @@ const MEASURE = `(() => {
     for (const x of words) { const l = lines.find(l => Math.abs(l.y - x.y) < 6); if (l) { l.n++; l.t += ' ' + x.w; l.l = Math.min(l.l, x.l); l.r = Math.max(l.r, x.r); } else lines.push({ y: x.y, n: 1, t: x.w, l: x.l, r: x.r }); }
     lines.sort((a, b) => a.y - b.y);
     if (words.length >= 3 && lines.length > 1 && lines[lines.length - 1].n === 1) out.push({ kind: 'widow', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: lines[lines.length - 2].t });
-    if (lines.length >= 2 && lines[lines.length - 1].n > 1 && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill'))) {
+    if (lines.length >= 2 && lines[lines.length - 1].n > 1 && !(el.tagName === 'BUTTON' || el.matches('.btn,.chip,.seg-btn,.tab,.pill')) && !nodes.every(n => n.parentElement.closest('.nw'))) { /* a block made only of author-glued units (topic card facts) can break only between them */
       const wd = lines.map(l => l.r - l.l), last = wd[wd.length - 1], longest = Math.max(...wd);
       if (last < (lines.length <= 6 ? STUB : STUB_LONG) * longest) out.push({ kind: 'stub', sel: sel(el), text: text.slice(0, 90), last: lines[lines.length - 1].t, prev: Math.round(100 * last / longest) + '% of the longest line' });
     }
