@@ -347,7 +347,7 @@
     'home.timeLeft': 'Senin hızınla her soruyu bir kez görmek için yaklaşık {min} dk kaldı',
     'home.timeDone': 'Her soruyu bir kez gördün. Şimdi zayıf olanları tekrar et.',
     'home.start': '{n} soruluk tur başlat',
-    'home.welcome': 'Claude ile çalışmaya dair {total} soru',
+    'home.welcome': 'Claude ile çalışma üzerine {total} soru',
     'home.welcomeSub': '{n} soruluk kısa bir turla başla. Her cevaptan sonra aynı konuyu kendi projende de kontrol edebilirsin.',
     'home.welcomeMixed': 'Aşağıdan ne kadar çalışmak istediğini seç. Her cevaptan sonra aynı konuyu kendi projende de kontrol edebilirsin.',
     'home.weak': 'Zayıf alanları çalış ({n})',
