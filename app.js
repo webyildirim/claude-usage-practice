@@ -6,7 +6,7 @@
   var STATIC = !!window.LP_STATIC; /* static site: progress in localStorage, no team view, editors or reports */
   var SKINS = ['warm', 'classic'];
   var LEVELS = ['newbie', 'driver', 'master'];
-  var ROUND_SIZE = 8;
+  var ROUND_SIZE = E.ROUND_SIZE;
   var MIN_CONTRIB = 3;
   var ALL_TOPICS = ['basics', 'workflows', 'permissions', 'settings', 'claudemd', 'hooks', 'caching', 'models', 'sessions', 'agents', 'tokens', 'cicd', 'security', 'evals'];
   var MIXED_HOURS = [1, 2];
@@ -233,10 +233,10 @@
   }
 
   /* ---------- round ---------- */
-  function paceSec() { return (S.prefs.secN || 0) >= 5 ? S.prefs.secTotal / S.prefs.secN : 90; }
+  function measuredPace() { return E.paceSec(S.prefs.secTotal || 0, S.prefs.secN || 0); } /* null until measured: never claim it before */
   function mixedSize(hours) {
     var pool = E.total(S.questions, null, S.hidden);
-    return Math.max(1, Math.min(pool, Math.round(hours * 3600 / paceSec())));
+    return Math.max(1, Math.min(pool, Math.round(hours * 3600 / (measuredPace() || E.DEFAULT_SEC))));
   }
   function startRound(mode, opts) {
     opts = opts || {};
@@ -430,15 +430,24 @@
     else if (!S.db) root.appendChild(h('p', { class: 'banner' }, t('home.offline')));
     else if (!S.canWrite) root.appendChild(h('p', { class: 'banner' }, t('home.noWrite')));
 
+    var started = E.roundDone(S.prefs.secN, E.seenAnyLevel(S.questions, S.qstate, S.hidden)); /* one predicate for every progress element */
+    var showWeak = weak || hadWrong;
+    var meta = [h('span', null, t('home.mastered', { n: mastered }))];
+    var tail = ml.unseen > 0 ? (ml.min == null ? null : t('home.timeLeft', { min: ml.min })) : t(weak ? 'home.timeDone' : 'home.timeDoneClean');
+    if (tail) meta.push(h('span', { class: 'sep' }, ' \u00b7 '), h('span', null, tail));
     root.appendChild(h('section', { class: 'hero' },
-      h('div', { class: 'hero-stat' },
+      h('div', { class: 'hero-stat' }, started ? [
         h('p', { class: 'big' }, t('home.progress', { seen: seen, total: total })),
         h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(seen) }, h('span', { style: 'width:' + pct + '%' })),
-        h('p', { class: 'sub hero-meta' }, h('span', null, t('home.mastered', { n: mastered })), h('span', { class: 'sep' }, ' \u00b7 '), h('span', null, ml.unseen > 0 ? t('home.timeLeft', { min: ml.min }) : t(weak ? 'home.timeDone' : 'home.timeDoneClean'))),
-        seen > 0 ? h('p', { class: 'hero-hint' }, t('home.masteredHint')) : null), /* nothing to explain before the first answer */
+        h('p', { class: 'sub hero-meta' }, meta),
+        h('p', { class: 'hero-hint' }, t('home.masteredHint'))
+      ] : [
+        h('p', { class: 'big' }, t('home.welcome', { total: total })),
+        h('p', { class: 'sub' }, t(S.level === 'mixed' ? 'home.welcomeMixed' : 'home.welcomeSub', { n: ROUND_SIZE }))
+      ]),
       h('div', { class: 'hero-actions' },
         S.level === 'mixed' ? null : h('button', { type: 'button', class: 'btn primary', onclick: function () { startRound('solo'); } }, t('home.start', { n: ROUND_SIZE })),
-        h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t(hadWrong ? 'home.weakCleared' : 'home.weakNone')))));
+        showWeak ? h('button', { type: 'button', class: 'btn', disabled: weak ? null : true, onclick: function () { startRound('weak'); } }, weak ? t('home.weak', { n: weak }) : t('home.weakCleared')) : null)));
 
     if (STATS_URL) root.appendChild(communityCard());
 
@@ -451,9 +460,9 @@
         h('div', { class: 'topics-head' }, h('h2', null, t('mixed.title')), levelBar),
         h('p', { class: 'note' }, t('mixed.desc')),
         h('div', { class: 'grid' }, MIXED_HOURS.map(function (hrs) {
-          var n = mixedSize(hrs);
+          var n = mixedSize(hrs), pace = measuredPace();
           return h('button', { type: 'button', class: 'topic', onclick: function () { startRound('mixed', { hours: hrs }); } },
-            h('strong', null, t('mixed.hours', { h: hrs })), h('span', null, t('mixed.size', { n: n, min: Math.round(n * paceSec() / 60) })));
+            h('strong', null, t('mixed.hours', { h: hrs })), h('span', null, pace ? t('mixed.size', { n: n, min: Math.round(n * pace / 60) }) : t('mixed.count', { n: n })));
         }))));
     } else {
       root.appendChild(h('section', { class: 'topics' },
@@ -490,6 +499,10 @@
     var parts = t('community.totals', { answers: '\u0001', questions: '\u0002' }).split(/([\u0001\u0002])/);
     return parts.map(function (p) { return p === '\u0001' ? h('strong', null, String(tot.answers)) : p === '\u0002' ? h('strong', null, String(tot.questions)) : p; });
   }
+  /* External link that looks like the .btn family (a stays an <a>, never a fake button); the arrow is decoration, the title says "opens in a new tab". */
+  function extButton(id, text) {
+    return h('a', { class: 'btn', id: id, href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, text, h('span', { class: 'ext', 'aria-hidden': 'true' }, '\u2197'));
+  }
   function communityCard() {
     var ids = servedIds(), payload = statsPayload(), byId = questionsById();
     /* Stats not loaded (pending or failed) is not "zero answers": show neither totals nor the invite. */
@@ -506,8 +519,9 @@
       body,
       h('div', { class: 'tool-actions' },
         h('button', { type: 'button', id: 'hardest-btn', class: 'btn', onclick: function () { go('hardest'); } }, t('community.see')),
-        h('a', { class: 'link', id: 'community-help', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, t('community.help'))),
-      h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacy')));
+        extButton('community-help', t('community.help'))),
+      h('p', { class: 'note small', id: 'community-privacy' }, t('stats.privacyShort')),
+      h('details', { class: 'note small privacy-more', id: 'community-privacy-more' }, h('summary', null, t('stats.privacyMore')), h('p', null, t('stats.privacy'))));
   }
 
   /* "Check my project": copies a ready-to-paste, read-only prompt for Claude Code. A page cannot type into a terminal, so the prompt is
@@ -649,8 +663,7 @@
     var rows = E.hardest(statsPayload(), servedIds(), HARDEST_N);
     root.appendChild(h('h2', null, t('stats.hardestTitle')));
     root.appendChild(h('p', { class: 'note' }, t('stats.hardestDesc', { min: E.MIN_SAMPLE })));
-    root.appendChild(h('p', { class: 'note', id: 'hardest-cta' }, t('hardest.cta'), ' ',
-      h('a', { class: 'link', href: CONTRIBUTING_URL, target: '_blank', rel: 'noopener noreferrer', title: t('common.newTab') }, t('hardest.ctaLink'))));
+    root.appendChild(h('div', { class: 'cta', id: 'hardest-cta' }, h('p', { class: 'note' }, t('hardest.cta')), h('div', { class: 'actions' }, extButton(null, t('hardest.ctaLink')))));
     root.appendChild(rows.length ? h('ol', { class: 'weaklist' }, rows.map(function (r) {
       var q = byId[r.id];
       return h('li', null, h('strong', null, textOf(q).t.stem),
@@ -673,7 +686,7 @@
         h('span', { class: 'bandtag' }, c.weak ? t('karne.weak') : t('karne.recovered')),
         h('span', { class: 'sub' }, t('level.' + c.level) + ' · ' + topicName(c.topic) + ' · ' + t('karne.wrong', { n: c.wrong }) + ' · ' + t(c.variants === 1 ? 'karne.variantsOne' : 'karne.variants', { n: c.variants })),
         h('div', { class: 'actions', style: 'grid-column:1/-1' },
-          h('button', { type: 'button', class: 'btn small', disabled: c.variants > 1 ? null : true, onclick: function () { startRound('alt', { concept: c.concept }); } }, t('karne.practise'))));
+          h('button', { type: 'button', class: 'btn small', onclick: function () { startRound('alt', { concept: c.concept }); } }, t(c.variants > 1 ? 'karne.practise' : 'karne.retry'))));
     })));
     return root;
   }

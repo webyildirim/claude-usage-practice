@@ -48,7 +48,12 @@ assert(!ids.includes('b0'));assert.equal(ids.length,29);
 // short bank
 ids=E.buildRound({questions:qs.slice(0,3),qstate:{},cstate:{},level:'driver',mode:'solo',size:8,now,rng});assert.equal(ids.length,3);
 // time left
-assert.equal(E.minutesLeft(40,0,0),60);assert.equal(E.minutesLeft(40,600,10),40);assert.equal(E.clampSec(900000),300);
+assert.equal(E.ROUND_SIZE,8);
+assert.equal(E.minutesLeft(40,0,0),null);assert.equal(E.minutesLeft(40,700,7),null,'7 timed answers: pace not measured');
+assert.equal(E.minutesLeft(40,720,8),Math.ceil(40*90/60),'8 timed answers: pace measured');assert.equal(E.minutesLeft(40,600,10),40);
+assert.equal(E.paceSec(0,0),null);assert.equal(E.paceSec(700,7),null);assert.equal(E.paceSec(720,8),90);
+assert(!E.roundDone(0,0)&&!E.roundDone(7,3)&&E.roundDone(8,0)&&E.roundDone(2,8),'roundDone: timed answers or seen questions');
+assert.equal(E.clampSec(900000),300);
 // team threshold
 const sh=[{topics:{a:{n:10,c:9}}},{topics:{a:{n:10,c:8}}}];
 assert(!E.aggregate(sh,['a'],3).a.shown);

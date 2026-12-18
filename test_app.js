@@ -108,7 +108,7 @@ async function improvementTest() {
   // another level where nothing was ever answered must not say "cleared"
   const master = [...d.querySelectorAll('button.chip')].find((b) => /^Master$/.test(b.textContent.trim())); master.click();
   const label2 = [...d.querySelectorAll('button.btn')].map((b) => b.textContent).join('|');
-  if (/cleared/.test(label2) || !/Weak areas found \(0\)/.test(label2)) fail('improve: untouched level must say "Weak areas found (0)"; buttons: ' + label2);
+  if (/cleared/i.test(label2) || /weak/i.test(label2)) fail('improve: untouched level must show no weak-areas button at all; buttons: ' + label2);
   console.log('improve test: weak round length', n, ', settings accuracy', before, '->', after);
   if (n < 1 || n > 3) fail('improve: weak round should have 1-3 questions, had ' + n);
   if (!(after > before)) fail('improve: accuracy did not rise (' + before + ' -> ' + after + ')');

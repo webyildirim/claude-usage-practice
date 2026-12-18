@@ -9,7 +9,8 @@
   // Leitner boxes 1..5. A correct answer moves up and the question returns after the interval of its new box.
   var INTERVAL_DAYS = [0, 1, 3, 7, 21];
   var SERVED = ['live', 'reviewed'];
-  var DEFAULT_SEC = 90; // assumed seconds per question until the person's own pace is known
+  var ROUND_SIZE = 8;   // questions per round; also the number of timed answers before the person's pace counts as measured
+  var DEFAULT_SEC = 90; // seconds per question used ONLY to size a mixed round before the pace is measured; never shown as the person's pace
   var MAX_SEC = 300;    // an idle tab must not skew the pace
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -196,14 +197,23 @@
   function total(questions, level, hidden) {
     return questions.filter(function (q) { return served(q, level, null, hidden); }).length;
   }
+  /* Distinct served questions ever seen, at any level (a returning person is not new just because the current level is untouched). */
+  function seenAnyLevel(questions, qstate, hidden) {
+    return questions.filter(function (q) { return served(q, null, null, hidden) && qstate[q.id]; }).length;
+  }
   function mastered(questions, qstate, level, hidden) {
     return questions.filter(function (q) { return served(q, level, null, hidden) && qstate[q.id] && qstate[q.id].box >= 4; }).length;
   }
-  /* Minutes to see every question once more, from the person's own pace. */
+  /* The person's measured seconds per question, or null until ROUND_SIZE timed answers exist. The only place that decides "pace is known". */
+  function paceSec(secTotal, secN) { return secN >= ROUND_SIZE ? secTotal / secN : null; }
+  /* Minutes to see every question once more, from the person's own pace; null while the pace is not measured. */
   function minutesLeft(unseenCount, secTotal, secN) {
-    var avg = secN >= 5 ? secTotal / secN : DEFAULT_SEC;
-    return Math.ceil(unseenCount * avg / 60);
+    var pace = paceSec(secTotal, secN);
+    return pace == null ? null : Math.ceil(unseenCount * pace / 60);
   }
+  /* True once the person has done at least one round's worth of questions (timed answers, or distinct questions already seen:
+   * migrated users may have stored progress but a small timed count). Gates every "progress" element on home. */
+  function roundDone(secN, seenAnyLevel) { return Math.max(secN || 0, seenAnyLevel || 0) >= ROUND_SIZE; }
   function clampSec(ms) { return Math.min(MAX_SEC, Math.max(1, Math.round(ms / 1000))); }
 
   /* Team view: topic totals from per-person shards. Hidden below minContrib people. */
@@ -290,7 +300,7 @@
     dayKey: dayKey, rngFrom: rngFrom, shuffle: shuffle, pickOrder: pickOrder,
     nextState: nextState, nextConcept: nextConcept, isWeak: isWeak, served: served,
     buildRound: buildRound, alternatives: alternatives, mistakeCard: mistakeCard, seen: seen, total: total, mastered: mastered,
-    minutesLeft: minutesLeft, clampSec: clampSec, bandOf: bandOf, aggregate: aggregate,
+    minutesLeft: minutesLeft, paceSec: paceSec, roundDone: roundDone, seenAnyLevel: seenAnyLevel, ROUND_SIZE: ROUND_SIZE, DEFAULT_SEC: DEFAULT_SEC, clampSec: clampSec, bandOf: bandOf, aggregate: aggregate,
     distinctReporters: distinctReporters, MIN_SAMPLE: MIN_SAMPLE, missRate: missRate, statsById: statsById, hardest: hardest, communityTotals: communityTotals
   };
 });
