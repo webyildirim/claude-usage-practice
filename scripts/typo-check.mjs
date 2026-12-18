@@ -12,6 +12,7 @@
 //   oneline  #community-empty (the empty-state sentence) must be a single line at >= 801 px
 //   btnheight the buttons of one action row (.tool-actions, .hero-actions, .actions) have unequal heights
 //   emptyblock an action row (.hero-actions, .tool-actions, .actions) with no visible child
+//   nwbreak  a .nw (nowrap) helper that still broke across lines (a text-wrap rule on its own selector overrides white-space: nowrap)
 // Env TYPO_SHOTS=dir saves a PNG of every home/hardest screen. TYPO_DUMP=file writes every card's block positions (left, gap) as JSON, for the layout audit.
 // Usage: node scripts/typo-check.mjs [filter]   (filter is a substring of "lang-theme-width", e.g. tr-dark-1280)
 // Env: CHROME=/path/to/chrome. Never point this at the live site; it serves the working tree itself.
@@ -115,6 +116,9 @@ const MEASURE = `(() => {
   }
   for (const row of document.querySelectorAll('#app .tool-actions, #app .hero-actions, #app .actions')) {
     if (![...row.children].some(c => c.getClientRects().length)) out.push({ kind: 'emptyblock', sel: sel(row), text: 'action row with nothing in it (empty bordered band)' });
+  }
+  for (const nw of document.querySelectorAll('#app .nw')) {
+    if (nw.getClientRects().length > 1) out.push({ kind: 'nwbreak', sel: sel(nw.parentElement) + ' > .nw', text: nw.textContent.slice(0, 60) });
   }
   // card rhythm: consecutive blocks sit on the spacing scale and share the card's content left edge
   const rows = [];

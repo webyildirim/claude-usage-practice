@@ -76,7 +76,7 @@ p { margin: 0; }
 /* Typography class rules (Mustafa 2026-12-17; enforced by scripts/typo-check.mjs). Prose never ends on a lone word (pretty); short
  * lines, headings and control labels break evenly (balance). Browsers without text-wrap ignore both and wrap as before. */
 p, li, dd, .note, .sub, .source, .verdict, .report, .hero-hint { text-wrap: balance; } /* short prose (<= 6 lines) breaks evenly, never a stub last line; longer text falls back to normal wrapping */
-h1, h2, h3, .big, .brand-name, .tool-title, .tool-lead, .brand-tag, .btn, .chip, .topic strong, .topic span, .pill, .tab, .seg-btn, summary, a.link, .source a, .stem, .opt-text, .opt-why, .weaklist li, .weaklist .pct { text-wrap: balance; }
+h1, h2, h3, .big, .brand-name, .tool-title, .tool-lead, .brand-tag, .btn, .chip, .topic strong, .topic > span, .pill, .tab, .seg-btn, summary, a.link, .source a, .stem, .opt-text, .opt-why, .weaklist li, .weaklist .pct { text-wrap: balance; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
