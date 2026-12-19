@@ -2,7 +2,7 @@
 
 Generated daily from the anonymous community tally (see the privacy section of the README). Only questions with at least 20 answers are ranked. "Missed" counts wrong answers and "I don't know".
 
-Total answers counted: 30
+Total answers counted: 53
 
 Not enough answers yet.
 
